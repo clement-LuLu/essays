@@ -399,6 +399,73 @@
     @keyframes bokehFloat { 0% { transform: scale(0.90) translate(0, 14px); opacity: 0.62; } 100% { transform: scale(1.16) translate(12px, -22px); opacity: 1; } }
 
     /* ========================================
+       EDITORIAL MASKED SLIDE-UP REVEAL (纸缝切出)
+       ======================================== */
+    .mask-line {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding: 0.09em 0.04em 0.14em;
+      margin: -0.09em -0.04em -0.14em;
+    }
+    .mask-line.block {
+      display: block;
+    }
+    .mask-inner {
+      display: inline-block;
+      transform: translate3d(0, 118%, 0);
+      opacity: 0.001;
+      will-change: transform, opacity;
+    }
+    .is-entered .mask-inner {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition:
+        transform 0.86s cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms),
+        opacity 0.48s ease var(--reveal-delay, 0ms);
+    }
+
+    /* Hairline & rule draw-in synchronized with masked text */
+    .rule-grow-x {
+      transform: scaleX(0);
+      opacity: 0;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+    .is-entered .rule-grow-x {
+      transform: scaleX(1);
+      opacity: 1;
+      transition:
+        transform 0.72s cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms),
+        opacity 0.45s ease var(--reveal-delay, 0ms);
+    }
+    .rule-grow-y {
+      transform: scaleY(0);
+      opacity: 0;
+      transform-origin: top center;
+      will-change: transform, opacity;
+    }
+    .is-entered .rule-grow-y {
+      transform: scaleY(1);
+      opacity: 0.78;
+      transition:
+        transform 0.76s cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms),
+        opacity 0.5s ease var(--reveal-delay, 0ms);
+    }
+    .hud-enter {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      will-change: transform, opacity;
+    }
+    .is-entered .hud-enter {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        transform 0.82s cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms),
+        opacity 0.62s ease var(--reveal-delay, 0ms);
+    }
+
+    /* ========================================
        SHARED CONTROLS
        ======================================== */
     .ctrl-btn {
@@ -1032,7 +1099,6 @@
       text-align: center;
       position: relative;
       z-index: 10;
-      animation: fadeUp 0.65s var(--ease) both;
     }
     .cover.hidden { display: none; }
 
@@ -1150,7 +1216,6 @@
     .chapter-head {
       text-align: center;
       margin-bottom: 3.5rem;
-      animation: fadeUp 0.6s var(--ease) both;
     }
     .chapter-num {
       font-size: 0.88rem;
@@ -1381,7 +1446,7 @@
       .wind-stream, .bokeh-dot {
         animation: none !important;
       }
-      .reveal-item {
+      .reveal-item, .mask-inner, .rule-grow-x, .rule-grow-y, .hud-enter {
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
@@ -1481,10 +1546,10 @@
   <section class="gallery-view" id="galleryView" aria-label="随笔录目录">
     <header class="gallery-header">
       <div class="site-brand">
-        <h1 class="site-title">随笔录</h1>
-        <span class="site-sub">安静存放一些走过的路与晚风</span>
+        <h1 class="site-title"><span class="mask-line"><span class="mask-inner" style="--reveal-delay: 80ms">随笔录</span></span></h1>
+        <span class="site-sub"><span class="mask-line"><span class="mask-inner" style="--reveal-delay: 190ms">安静存放一些走过的路与晚风</span></span></span>
       </div>
-      <div class="gallery-top-right">
+      <div class="gallery-top-right hud-enter" style="--reveal-delay: 220ms">
         <button class="ctrl-btn" id="galleryThemeBtn" title="切换日夜模式" aria-label="切换日夜模式"></button>
         <button class="preface-trigger" id="prefaceBtn" aria-expanded="false" aria-controls="prefaceDrawer">
           <span class="preface-mask">
@@ -1499,7 +1564,7 @@
 
     <div class="curtain-stage" id="curtainStage" aria-label="故事幕布长廊"></div>
 
-    <div class="gallery-bottom-hud">
+    <div class="gallery-bottom-hud hud-enter" style="--reveal-delay: 520ms">
       <svg class="arc-indicator" viewBox="0 0 124 22" aria-hidden="true">
         <path class="arc-track" d="M 8 18 Q 62 2 116 18" />
         <path class="arc-progress" id="arcProgress" d="M 8 18 Q 62 2 116 18" />
@@ -1536,16 +1601,16 @@
        VIEW 2: ESSAY FULL-SCREEN COVER
        ======================================== -->
   <section class="cover hidden" id="coverView" aria-label="篇目封面">
-    <button class="cover-back-btn" id="coverBackBtn" title="合上回到幕布目录">← 随笔录</button>
-    <div class="cover-corner-controls">
+    <button class="cover-back-btn hud-enter" id="coverBackBtn" style="--reveal-delay: 120ms" title="合上回到幕布目录">← 随笔录</button>
+    <div class="cover-corner-controls hud-enter" style="--reveal-delay: 120ms">
       <button class="ctrl-btn" id="coverMusicBtn" title="播放音乐" aria-label="播放或暂停音乐"></button>
       <button class="ctrl-btn" id="coverThemeBtn" title="切换日夜模式" aria-label="切换日夜模式"></button>
     </div>
-    <div class="cover-hairline" aria-hidden="true"></div>
+    <div class="cover-hairline rule-grow-y" style="--reveal-delay: 60ms" aria-hidden="true"></div>
     <p class="cover-epigraph" id="coverEpigraph"></p>
-    <div class="cover-divider" aria-hidden="true"></div>
+    <div class="cover-divider rule-grow-x" style="--reveal-delay: 390ms" aria-hidden="true"></div>
     <div class="cover-chapters" id="coverChapters"></div>
-    <button class="open-btn" id="openBookBtn">翻开阅读</button>
+    <button class="open-btn hud-enter" id="openBookBtn" style="--reveal-delay: 640ms"><span class="mask-line"><span class="mask-inner" style="--reveal-delay: 680ms">翻开阅读</span></span></button>
   </section>
 
   <!-- ========================================
@@ -1563,12 +1628,12 @@
 
   <main class="reader hidden" id="readerView">
     <article class="page-stage" id="pageStage">
-      <header class="chapter-head">
-        <div class="chapter-num" id="chapterNum"></div>
-        <h2 class="chapter-title" id="chapterTitle"></h2>
-        <nav class="ep-rail hidden" id="epRail" aria-label="旧夏情节导航"></nav>
+      <header class="chapter-head" id="chapterHead">
+        <div class="chapter-num"><span class="mask-line"><span class="mask-inner" id="chapterNum" style="--reveal-delay: 50ms"></span></span></div>
+        <h2 class="chapter-title"><span class="mask-line"><span class="mask-inner" id="chapterTitle" style="--reveal-delay: 160ms"></span></span></h2>
+        <nav class="ep-rail hidden hud-enter" id="epRail" style="--reveal-delay: 240ms" aria-label="旧夏情节导航"></nav>
         <div class="ep-heading-tag hidden" id="epHeadingTag"></div>
-        <div class="chapter-rule" id="chapterRule" aria-hidden="true"></div>
+        <div class="chapter-rule rule-grow-x" id="chapterRule" style="--reveal-delay: 280ms" aria-hidden="true"></div>
       </header>
 
       <div class="prose" id="proseContainer"></div>
@@ -1647,6 +1712,7 @@
 
       readerView: document.getElementById("readerView"),
       pageStage: document.getElementById("pageStage"),
+      chapterHead: document.getElementById("chapterHead"),
       chapterNum: document.getElementById("chapterNum"),
       chapterTitle: document.getElementById("chapterTitle"),
       epRail: document.getElementById("epRail"),
@@ -1893,10 +1959,10 @@
           <div class="curtain-wash"></div>
           ${CARD_LEAF_SVG}
           <div class="curtain-content">
-            <div class="curtain-badge">${essay.num} · ${essay.tag}</div>
-            <div class="curtain-title">${essay.cardTitle}</div>
-            <div class="curtain-rule"></div>
-            <p class="curtain-excerpt">${essay.cardExcerpt}</p>
+            <div class="curtain-badge"><span class="mask-line"><span class="mask-inner" style="--reveal-delay: 220ms">${essay.num} · ${essay.tag}</span></span></div>
+            <div class="curtain-title"><span class="mask-line"><span class="mask-inner" style="--reveal-delay: 330ms">${essay.cardTitle}</span></span></div>
+            <div class="curtain-rule rule-grow-x" style="--reveal-delay: 430ms"></div>
+            <p class="curtain-excerpt"><span class="mask-line"><span class="mask-inner" style="--reveal-delay: 480ms">${essay.cardExcerpt}</span></span></p>
           </div>
         `;
         card.addEventListener("click", () => {
@@ -2260,7 +2326,7 @@
       });
 
       setTimeout(() => {
-        showCover(true);
+        showCover(true, 110);
         veil.style.transition = "opacity 0.38s ease";
         veil.style.opacity = "0";
         setTimeout(() => {
@@ -2472,8 +2538,29 @@
       localStorage.setItem("huigan_size", state.size);
     }
 
+    function triggerMaskedEnter(el, delayMs = 0) {
+      if (!el) return;
+      el.classList.remove("is-entered");
+      if (reduceMotion) {
+        el.classList.add("is-entered");
+        return;
+      }
+      void el.offsetWidth;
+      const run = () => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            el.classList.add("is-entered");
+          });
+        });
+      };
+      if (delayMs > 0) setTimeout(run, delayMs);
+      else run();
+    }
+
     function hydrateEssayChrome(essay) {
-      els.coverEpigraph.innerHTML = essay.epigraphLines.join("<br />");
+      els.coverEpigraph.innerHTML = essay.epigraphLines
+        .map((line, i) => `<span class="mask-line block"><span class="mask-inner" style="--reveal-delay: ${140 + i * 135}ms">${line}</span></span>`)
+        .join("");
       els.colophonDedication.innerHTML = essay.dedicationLines.join("<br />");
 
       els.actNav.innerHTML = "";
@@ -2490,7 +2577,8 @@
       essay.acts.forEach((act, idx) => {
         const btn = document.createElement("button");
         btn.className = "cover-ch-btn";
-        btn.textContent = act.title;
+        const delay = 440 + idx * 65;
+        btn.innerHTML = `<span class="mask-line"><span class="mask-inner" style="--reveal-delay: ${delay}ms">${act.title}</span></span>`;
         btn.addEventListener("click", () => {
           if (!bgmPlaying && !bgmUserPaused) startBgm();
           goToPage(act.firstPage);
@@ -2498,7 +2586,8 @@
         els.coverChapters.appendChild(btn);
         if (idx < essay.acts.length - 1) {
           const dot = document.createElement("span");
-          dot.className = "cover-dot";
+          dot.className = "cover-dot hud-enter";
+          dot.style.setProperty("--reveal-delay", `${delay + 30}ms`);
           dot.textContent = "·";
           els.coverChapters.appendChild(dot);
         }
@@ -2586,7 +2675,9 @@
       });
     }
 
-    function showGallery(pushHash = true) {
+    let galleryHasEnteredOnce = false;
+
+    function showGallery(pushHash = true, replayEnter = false) {
       state.view = "gallery";
       leaveBookBgm();
       document.body.classList.add("gallery-lock");
@@ -2600,6 +2691,13 @@
       updateGalleryHUD(galleryPos, true);
       renderCurtainTransforms();
 
+      if (!galleryHasEnteredOnce || replayEnter) {
+        galleryHasEnteredOnce = true;
+        triggerMaskedEnter(els.galleryView, 30);
+      } else {
+        els.galleryView.classList.add("is-entered");
+      }
+
       if (pushHash && location.hash !== "" && location.hash !== "#gallery") {
         history.pushState(null, "", "#gallery");
       }
@@ -2607,7 +2705,7 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function showCover(pushHash = true) {
+    function showCover(pushHash = true, enterDelayMs = 20) {
       const essay = currentEssay();
       hydrateEssayChrome(essay);
       state.view = "cover";
@@ -2619,6 +2717,7 @@
       els.topbar.classList.add("hidden");
       els.progressTrack.classList.remove("visible");
       syncBookBgm(essay, false);
+      triggerMaskedEnter(els.coverView, enterDelayMs);
 
       if (pushHash) {
         const target = `#${essay.id}/cover`;
@@ -2645,11 +2744,6 @@
       els.readerView.classList.remove("hidden");
       els.topbar.classList.remove("hidden", "quiet", "scrolled");
 
-      const head = els.pageStage.querySelector(".chapter-head");
-      head.style.animation = "none";
-      void head.offsetWidth;
-      head.style.animation = "";
-
       els.chapterNum.textContent = pg.actNum;
       els.chapterTitle.textContent = pg.actTitle;
 
@@ -2663,7 +2757,7 @@
           b.classList.toggle("active", Number(b.dataset.ep) === pg.epIndex);
         });
         if (pg.subTitle && pg.subTitle !== "序") {
-          els.epHeadingTag.textContent = pg.subTitle;
+          els.epHeadingTag.innerHTML = `<span class="mask-line"><span class="mask-inner" style="--reveal-delay: 280ms">${pg.subTitle}</span></span>`;
           els.epHeadingTag.classList.remove("hidden");
           els.chapterRule.classList.add("hidden");
         } else {
@@ -2675,6 +2769,8 @@
         els.epHeadingTag.classList.add("hidden");
         els.chapterRule.classList.remove("hidden");
       }
+
+      triggerMaskedEnter(els.chapterHead, 20);
 
       els.proseContainer.innerHTML = "";
       const revealTargets = [];
