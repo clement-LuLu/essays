@@ -1,15 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-scene="cover">
+<html lang="zh-CN" data-scene="gallery">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>咖啡 · 旧夏 · 远风 · 回甘</title>
+  <title>随笔录</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/lxgwwenkaiscreen.css" />
   <style>
     :root {
       --bg: #F6F1E7;
       --bg-bar: rgba(246, 241, 231, 0.84);
+      --card-bg: rgba(251, 248, 242, 0.88);
+      --card-bg-placeholder: rgba(251, 248, 242, 0.62);
+      --card-border: rgba(139, 90, 60, 0.17);
+      --card-shadow: 0 26px 64px rgba(72, 50, 32, 0.11), 0 3px 12px rgba(72, 50, 32, 0.05);
+      --card-shadow-hover: 0 34px 78px rgba(72, 50, 32, 0.16), 0 6px 18px rgba(72, 50, 32, 0.07);
+      --pill-bg: rgba(250, 246, 239, 0.82);
+      --drawer-bg: rgba(249, 245, 238, 0.96);
       --bg-hover: rgba(139, 90, 60, 0.08);
       --ink: #2C2622;
       --ink-secondary: #685D54;
@@ -23,7 +30,7 @@
       --measure: 46.5rem;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Richer, clearly visible poetic backdrop colors (Day) */
+      /* Poetic backdrop colors (Day) */
       --orb1-color: rgba(232, 178, 108, 0.52);
       --orb2-color: rgba(176, 118, 72, 0.28);
       --orb3-color: rgba(245, 212, 158, 0.38);
@@ -38,6 +45,11 @@
     }
 
     /* Scene variations (Day) */
+    [data-scene="gallery"] {
+      --orb1-color: rgba(234, 184, 116, 0.48);
+      --orb2-color: rgba(186, 134, 88, 0.24);
+      --orb3-color: rgba(242, 216, 170, 0.36);
+    }
     [data-scene="summer-noon"] {
       --orb1-color: rgba(242, 196, 104, 0.54);
       --orb2-color: rgba(206, 156, 86, 0.28);
@@ -78,6 +90,13 @@
     [data-theme="dark"] {
       --bg: #181513;
       --bg-bar: rgba(24, 21, 19, 0.84);
+      --card-bg: rgba(34, 29, 26, 0.86);
+      --card-bg-placeholder: rgba(34, 29, 26, 0.56);
+      --card-border: rgba(208, 162, 122, 0.18);
+      --card-shadow: 0 28px 72px rgba(0, 0, 0, 0.52), 0 4px 16px rgba(0, 0, 0, 0.3);
+      --card-shadow-hover: 0 36px 86px rgba(0, 0, 0, 0.64), 0 6px 20px rgba(0, 0, 0, 0.38);
+      --pill-bg: rgba(32, 28, 25, 0.84);
+      --drawer-bg: rgba(26, 23, 20, 0.96);
       --bg-hover: rgba(198, 152, 114, 0.10);
       --ink: #DDD4C8;
       --ink-secondary: #A69A8D;
@@ -150,6 +169,10 @@
       position: relative;
       overflow-x: hidden;
     }
+    body.gallery-lock {
+      overflow: hidden;
+      height: 100dvh;
+    }
 
     /* Cotton book paper grain */
     body::before {
@@ -157,7 +180,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 90;
+      z-index: 95;
       opacity: var(--grain-opacity);
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
@@ -168,7 +191,7 @@
     }
 
     /* ========================================
-       LIVELIER PURE-CODE ATMOSPHERIC BACKDROP
+       LIVELY PURE-CODE ATMOSPHERIC BACKDROP
        ======================================== */
     .ambient-stage {
       position: fixed;
@@ -218,7 +241,7 @@
       pointer-events: none;
     }
 
-    /* 1. Cover & Cafe: lively swaying foliage + coffee ring + rising steam wisps */
+    [data-scene="gallery"] .ornament-cafe,
     [data-scene="cover"] .ornament-cafe,
     [data-scene="cafe"] .ornament-cafe {
       opacity: 1;
@@ -270,14 +293,9 @@
       stroke-dashoffset: 220;
       animation: steamRise 7.5s ease-in-out infinite;
     }
-    .steam-path.s2 {
-      animation-delay: -3.6s;
-    }
+    .steam-path.s2 { animation-delay: -3.6s; }
 
-    /* 2. Old Summer: sweeping slanted sunbeams + swaying summer branch */
-    [data-scene^="summer"] .ornament-summer {
-      opacity: 1;
-    }
+    [data-scene^="summer"] .ornament-summer { opacity: 1; }
     .sunbeam-wrap {
       position: absolute;
       top: -12%;
@@ -300,9 +318,7 @@
     .sunbeam.b1 { width: clamp(72px, 9.5vw, 148px); }
     .sunbeam.b2 { width: clamp(44px, 6vw, 96px); opacity: 0.78; }
     .sunbeam.b3 { width: clamp(58px, 7.5vw, 118px); opacity: 0.6; }
-    [data-scene="summer-night"] .sunbeam-wrap {
-      opacity: 0.30;
-    }
+    [data-scene="summer-night"] .sunbeam-wrap { opacity: 0.30; }
     .summer-leaf-svg {
       position: absolute;
       bottom: -18px;
@@ -315,10 +331,7 @@
       animation: leafSwayMain 9s ease-in-out infinite alternate-reverse;
     }
 
-    /* 3. Distant Wind: visibly flowing breeze ribbons */
-    [data-scene="wind"] .ornament-wind {
-      opacity: 1;
-    }
+    [data-scene="wind"] .ornament-wind { opacity: 1; }
     .wind-lines-svg {
       position: absolute;
       inset: 0;
@@ -331,86 +344,24 @@
       stroke-dashoffset: 1820;
       animation: windFlow 9.5s linear infinite;
     }
-    .wind-stream.w2 {
-      stroke-dasharray: 320 1500;
-      animation-duration: 12s;
-      animation-delay: -3.2s;
-    }
-    .wind-stream.w3 {
-      stroke-dasharray: 480 1350;
-      animation-duration: 11s;
-      animation-delay: -6.4s;
-    }
-    .wind-stream.w4 {
-      stroke-dasharray: 290 1520;
-      animation-duration: 13.5s;
-      animation-delay: -1.8s;
-    }
+    .wind-stream.w2 { stroke-dasharray: 320 1500; animation-duration: 12s; animation-delay: -3.2s; }
+    .wind-stream.w3 { stroke-dasharray: 480 1350; animation-duration: 11s; animation-delay: -6.4s; }
+    .wind-stream.w4 { stroke-dasharray: 290 1520; animation-duration: 13.5s; animation-delay: -1.8s; }
 
-    /* 4. Evening / 回甘: pulsing & drifting warm streetlight bokeh */
-    [data-scene="evening"] .ornament-evening {
-      opacity: 1;
-    }
+    [data-scene="evening"] .ornament-evening { opacity: 1; }
     .bokeh-dot {
       position: absolute;
       border-radius: 50%;
       filter: blur(22px);
       animation: bokehFloat 7.5s ease-in-out infinite alternate;
     }
-    .bokeh-dot.k1 {
-      width: clamp(160px, 18vw, 260px);
-      height: clamp(160px, 18vw, 260px);
-      bottom: 4%;
-      left: 3%;
-      background: radial-gradient(circle, var(--bokeh-1) 0%, transparent 68%);
-    }
-    .bokeh-dot.k2 {
-      width: clamp(115px, 12vw, 180px);
-      height: clamp(115px, 12vw, 180px);
-      bottom: 20%;
-      left: 11%;
-      background: radial-gradient(circle, var(--bokeh-2) 0%, transparent 68%);
-      animation-delay: -2.4s;
-      animation-duration: 9s;
-    }
-    .bokeh-dot.k3 {
-      width: clamp(180px, 20vw, 280px);
-      height: clamp(180px, 20vw, 280px);
-      bottom: 6%;
-      right: 4%;
-      background: radial-gradient(circle, var(--bokeh-1) 0%, transparent 68%);
-      animation-delay: -4.2s;
-      animation-duration: 8.5s;
-    }
-    .bokeh-dot.k4 {
-      width: clamp(110px, 12vw, 175px);
-      height: clamp(110px, 12vw, 175px);
-      bottom: 26%;
-      right: 12%;
-      background: radial-gradient(circle, var(--bokeh-2) 0%, transparent 68%);
-      animation-delay: -1.5s;
-      animation-duration: 10s;
-    }
-    .bokeh-dot.k5 {
-      width: clamp(95px, 10vw, 145px);
-      height: clamp(95px, 10vw, 145px);
-      top: 18%;
-      right: 7%;
-      background: radial-gradient(circle, var(--bokeh-2) 0%, transparent 68%);
-      animation-delay: -3.2s;
-      animation-duration: 11s;
-    }
-    .bokeh-dot.k6 {
-      width: clamp(90px, 9.5vw, 140px);
-      height: clamp(90px, 9.5vw, 140px);
-      top: 24%;
-      left: 6%;
-      background: radial-gradient(circle, var(--bokeh-1) 0%, transparent 68%);
-      animation-delay: -5.1s;
-      animation-duration: 9.5s;
-    }
+    .bokeh-dot.k1 { width: clamp(160px, 18vw, 260px); height: clamp(160px, 18vw, 260px); bottom: 4%; left: 3%; background: radial-gradient(circle, var(--bokeh-1) 0%, transparent 68%); }
+    .bokeh-dot.k2 { width: clamp(115px, 12vw, 180px); height: clamp(115px, 12vw, 180px); bottom: 20%; left: 11%; background: radial-gradient(circle, var(--bokeh-2) 0%, transparent 68%); animation-delay: -2.4s; animation-duration: 9s; }
+    .bokeh-dot.k3 { width: clamp(180px, 20vw, 280px); height: clamp(180px, 20vw, 280px); bottom: 6%; right: 4%; background: radial-gradient(circle, var(--bokeh-1) 0%, transparent 68%); animation-delay: -4.2s; animation-duration: 8.5s; }
+    .bokeh-dot.k4 { width: clamp(110px, 12vw, 175px); height: clamp(110px, 12vw, 175px); bottom: 26%; right: 12%; background: radial-gradient(circle, var(--bokeh-2) 0%, transparent 68%); animation-delay: -1.5s; animation-duration: 10s; }
+    .bokeh-dot.k5 { width: clamp(95px, 10vw, 145px); height: clamp(95px, 10vw, 145px); top: 18%; right: 7%; background: radial-gradient(circle, var(--bokeh-2) 0%, transparent 68%); animation-delay: -3.2s; animation-duration: 11s; }
+    .bokeh-dot.k6 { width: clamp(90px, 9.5vw, 140px); height: clamp(90px, 9.5vw, 140px); top: 24%; left: 6%; background: radial-gradient(circle, var(--bokeh-1) 0%, transparent 68%); animation-delay: -5.1s; animation-duration: 9.5s; }
 
-    /* Central reading clarity veil */
     .reading-veil {
       position: fixed;
       top: 0;
@@ -421,7 +372,10 @@
       background: radial-gradient(ellipse at center, var(--shield-bg) 38%, transparent 100%);
       pointer-events: none;
       z-index: 2;
-      transition: background 0.55s var(--ease);
+      transition: background 0.55s var(--ease), opacity 0.5s ease;
+    }
+    body.gallery-lock .reading-veil {
+      opacity: 0.25;
     }
 
     #ambientCanvas {
@@ -433,171 +387,26 @@
       z-index: 1;
     }
 
-    @keyframes orbBreathA {
-      0% { transform: translate(0, 0) scale(0.96); }
-      100% { transform: translate(-58px, 42px) scale(1.12); }
-    }
-    @keyframes orbBreathB {
-      0% { transform: translate(0, 0) scale(0.96); }
-      100% { transform: translate(54px, -38px) scale(1.11); }
-    }
-    @keyframes orbBreathC {
-      0% { transform: translate(0, 0) scale(0.95); }
-      100% { transform: translate(-42px, -46px) scale(1.13); }
-    }
-    @keyframes leafSwayMain {
-      0% { transform: rotate(-2.4deg) translate(0, 0); }
-      100% { transform: rotate(4.2deg) translate(-16px, 12px); }
-    }
-    @keyframes leafSwayLeft {
-      0% { transform: rotate(2.2deg) translate(0, 0); }
-      100% { transform: rotate(-4.5deg) translate(12px, 10px); }
-    }
-    @keyframes ringDrift {
-      0% { transform: translate(0, 0) rotate(-2deg) scale(0.98); }
-      100% { transform: translate(16px, -18px) rotate(5deg) scale(1.04); }
-    }
-    @keyframes steamRise {
-      0% { stroke-dashoffset: 220; opacity: 0; transform: translateY(14px); }
-      25% { opacity: 0.9; }
-      75% { opacity: 0.65; }
-      100% { stroke-dashoffset: -220; opacity: 0; transform: translateY(-28px); }
-    }
-    @keyframes beamSweep {
-      0% { transform: rotate(-20deg) translateX(18px); opacity: 0.72; }
-      100% { transform: rotate(-14.5deg) translateX(-34px); opacity: 1; }
-    }
-    @keyframes windFlow {
-      0% { stroke-dashoffset: 1820; opacity: 0; }
-      12% { opacity: 1; }
-      85% { opacity: 0.9; }
-      100% { stroke-dashoffset: -420; opacity: 0; }
-    }
-    @keyframes bokehFloat {
-      0% { transform: scale(0.90) translate(0, 14px); opacity: 0.62; }
-      100% { transform: scale(1.16) translate(12px, -22px); opacity: 1; }
-    }
+    @keyframes orbBreathA { 0% { transform: translate(0, 0) scale(0.96); } 100% { transform: translate(-58px, 42px) scale(1.12); } }
+    @keyframes orbBreathB { 0% { transform: translate(0, 0) scale(0.96); } 100% { transform: translate(54px, -38px) scale(1.11); } }
+    @keyframes orbBreathC { 0% { transform: translate(0, 0) scale(0.95); } 100% { transform: translate(-42px, -46px) scale(1.13); } }
+    @keyframes leafSwayMain { 0% { transform: rotate(-2.4deg) translate(0, 0); } 100% { transform: rotate(4.2deg) translate(-16px, 12px); } }
+    @keyframes leafSwayLeft { 0% { transform: rotate(2.2deg) translate(0, 0); } 100% { transform: rotate(-4.5deg) translate(12px, 10px); } }
+    @keyframes ringDrift { 0% { transform: translate(0, 0) rotate(-2deg) scale(0.98); } 100% { transform: translate(16px, -18px) rotate(5deg) scale(1.04); } }
+    @keyframes steamRise { 0% { stroke-dashoffset: 220; opacity: 0; transform: translateY(14px); } 25% { opacity: 0.9; } 75% { opacity: 0.65; } 100% { stroke-dashoffset: -220; opacity: 0; transform: translateY(-28px); } }
+    @keyframes beamSweep { 0% { transform: rotate(-20deg) translateX(18px); opacity: 0.72; } 100% { transform: rotate(-14.5deg) translateX(-34px); opacity: 1; } }
+    @keyframes windFlow { 0% { stroke-dashoffset: 1820; opacity: 0; } 12% { opacity: 1; } 85% { opacity: 0.9; } 100% { stroke-dashoffset: -420; opacity: 0; } }
+    @keyframes bokehFloat { 0% { transform: scale(0.90) translate(0, 14px); opacity: 0.62; } 100% { transform: scale(1.16) translate(12px, -22px); opacity: 1; } }
 
     /* ========================================
-       CORE UI & TYPOGRAPHY
+       SHARED CONTROLS
        ======================================== */
-    .progress-track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      z-index: 60;
-      background: transparent;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.4s var(--ease);
-    }
-    .progress-track.visible {
-      opacity: 1;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      opacity: 0.76;
-      transition: width 0.25s ease-out;
-    }
-
-    .topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 66px;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(1.25rem, 4.5vw, 3rem);
-      background: var(--bg-bar);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid transparent;
-      transition: opacity 0.45s var(--ease), border-color 0.35s ease, background-color 0.45s var(--ease), transform 0.45s var(--ease);
-    }
-    .topbar.scrolled {
-      border-bottom-color: var(--border);
-    }
-    .topbar.quiet {
-      opacity: 0.22;
-    }
-    .topbar.quiet:hover,
-    .topbar.quiet:focus-within {
-      opacity: 1;
-    }
-    .topbar.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-6px);
-    }
-
-    .brand-btn {
-      background: none;
-      border: none;
-      color: var(--ink);
-      font-family: var(--font-serif);
-      font-size: 1.08rem;
-      letter-spacing: 0.22em;
-      cursor: pointer;
-      padding: 6px 4px;
-      transition: color 0.25s ease;
-    }
-    .brand-btn:hover {
-      color: var(--accent);
-    }
-
-    .act-nav {
-      display: flex;
-      align-items: center;
-      gap: clamp(1rem, 3.2vw, 2.2rem);
-    }
-    .act-nav-btn {
-      background: none;
-      border: none;
-      font-family: var(--font-serif);
-      font-size: 1rem;
-      letter-spacing: 0.16em;
-      color: var(--ink-muted);
-      cursor: pointer;
-      padding: 6px 3px;
-      position: relative;
-      transition: color 0.25s ease;
-    }
-    .act-nav-btn:hover {
-      color: var(--ink);
-    }
-    .act-nav-btn.active {
-      color: var(--accent);
-      font-weight: 500;
-    }
-    .act-nav-btn.active::after {
-      content: "";
-      position: absolute;
-      left: 15%;
-      right: 15%;
-      bottom: 1px;
-      height: 1px;
-      background: var(--accent);
-      opacity: 0.72;
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
     .ctrl-btn {
       background: none;
       border: none;
       color: var(--ink-secondary);
       font-family: var(--font-serif);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       cursor: pointer;
       min-width: 36px;
       height: 36px;
@@ -625,30 +434,569 @@
       stroke-linejoin: round;
     }
 
-    /* Breathing 3-bar soundwave icon */
-    .wave-icon {
-      display: inline-flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 2.5px;
-      height: 14px;
-      width: 16px;
+    /* ========================================
+       VIEW 1: WARM CURVED CURTAIN DIRECTORY (随笔录)
+       ======================================== */
+    .gallery-view {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
     }
-    .wave-icon span {
-      width: 2px;
-      background: currentColor;
-      border-radius: 2px;
-      height: 5px;
-      animation: eqBar 1.15s ease-in-out infinite;
+    .gallery-view.hidden {
+      display: none;
     }
-    .wave-icon span:nth-child(2) { animation-delay: -0.35s; }
-    .wave-icon span:nth-child(3) { animation-delay: -0.7s; }
-    @keyframes eqBar {
-      0%, 100% { height: 4px; opacity: 0.65; }
-      50% { height: 13px; opacity: 1; }
+    .gallery-view.fading-out {
+      opacity: 0;
+      pointer-events: none;
     }
 
-    /* Cover Screen */
+    /* Gallery Top HUD */
+    .gallery-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: clamp(1.35rem, 3.2vw, 2.2rem) clamp(1.4rem, 4.5vw, 3.2rem) 0;
+      z-index: 25;
+    }
+
+    .site-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .site-title {
+      font-size: clamp(1.22rem, 2.2vw, 1.48rem);
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .site-sub {
+      font-size: 0.84rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
+    .gallery-top-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Masked vertical-swap button (序 ↔ 合上) inspired by mathiasadolfsson.dev */
+    .preface-trigger {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0 1.05rem;
+      height: 36px;
+      cursor: pointer;
+      color: var(--ink-secondary);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      letter-spacing: 0.16em;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pill-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+    .preface-trigger:hover {
+      border-color: var(--accent-line);
+      color: var(--accent);
+    }
+    .preface-mask {
+      display: block;
+      height: 1.4em;
+      overflow: hidden;
+      line-height: 1.4em;
+    }
+    .preface-reel {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.42s var(--ease);
+    }
+    .preface-trigger.open .preface-reel {
+      transform: translateY(-50%);
+    }
+
+    /* 3D Cylindrical Curtain Stage */
+    .curtain-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1500px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .curtain-stage.grabbing {
+      cursor: grabbing;
+    }
+
+    .curtain-card {
+      position: absolute;
+      width: min(74vw, 660px);
+      height: min(56vh, 450px);
+      min-height: 330px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(2rem, 4.5vw, 3.4rem) clamp(1.6rem, 4vw, 3.2rem);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+      transition: box-shadow 0.4s var(--ease), border-color 0.4s ease;
+    }
+    .curtain-card.is-placeholder {
+      background: var(--card-bg-placeholder);
+      border-style: dashed;
+    }
+    .curtain-card.is-center {
+      cursor: pointer;
+    }
+    .curtain-card.is-center:hover {
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--accent-line);
+    }
+    .curtain-card.shake {
+      animation: gentleShake 0.42s var(--ease);
+    }
+
+    /* Soft tone-matched inner wash inside each curtain card */
+    .curtain-wash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.72;
+      transition: opacity 0.5s ease;
+    }
+    .curtain-card[data-tone="cafe"] .curtain-wash {
+      background:
+        radial-gradient(circle at 86% 14%, rgba(232, 178, 108, 0.28) 0%, transparent 52%),
+        radial-gradient(circle at 12% 88%, rgba(164, 112, 68, 0.16) 0%, transparent 50%);
+    }
+    .curtain-card[data-tone="wind"] .curtain-wash {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(128, 174, 204, 0.24) 0%, transparent 54%),
+        radial-gradient(circle at 84% 84%, rgba(212, 184, 146, 0.16) 0%, transparent 50%);
+    }
+    .curtain-card[data-tone="evening"] .curtain-wash {
+      background:
+        radial-gradient(circle at 80% 82%, rgba(232, 162, 88, 0.24) 0%, transparent 52%),
+        radial-gradient(circle at 18% 22%, rgba(132, 144, 180, 0.16) 0%, transparent 50%);
+    }
+
+    /* Subtle curtain corner botanical line art */
+    .curtain-corner-svg {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 170px;
+      height: auto;
+      color: var(--shadow-ink);
+      opacity: 0.52;
+      pointer-events: none;
+    }
+
+    .curtain-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 28rem;
+    }
+
+    .curtain-badge {
+      font-size: 0.84rem;
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
+      color: var(--ink-muted);
+      margin-bottom: 1.45rem;
+    }
+
+    .curtain-title {
+      font-size: clamp(1.38rem, 3vw, 1.92rem);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      padding-left: 0.2em;
+      color: var(--ink);
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+    .curtain-card.is-placeholder .curtain-title {
+      color: var(--ink-secondary);
+      font-weight: 400;
+    }
+
+    .curtain-rule {
+      width: 28px;
+      height: 1px;
+      background: var(--accent-line);
+      margin-bottom: 1.35rem;
+    }
+
+    .curtain-excerpt {
+      font-size: clamp(0.95rem, 1.6vw, 1.06rem);
+      line-height: 1.95;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      margin-bottom: 2rem;
+    }
+    .curtain-card.is-placeholder .curtain-excerpt {
+      color: var(--ink-muted);
+    }
+
+    .curtain-footer-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+    .curtain-open-hint {
+      color: var(--accent);
+      transition: transform 0.3s var(--ease);
+    }
+    .curtain-card.is-center:hover .curtain-open-hint {
+      transform: translateX(4px);
+    }
+
+    /* Bottom Curved SVG Arc & Frosted Title Pill (mathiasadolfsson.dev signature) */
+    .gallery-bottom-hud {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 1.2rem clamp(1.5rem, 3.6vh, 2.5rem);
+      gap: 0.55rem;
+      z-index: 25;
+    }
+
+    .arc-indicator {
+      width: 124px;
+      height: 22px;
+      overflow: visible;
+    }
+    .arc-track {
+      fill: none;
+      stroke: var(--ink-muted);
+      stroke-opacity: 0.28;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+    .arc-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.18s ease-out;
+    }
+
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--pill-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.5rem;
+      box-shadow: 0 8px 26px rgba(52, 36, 22, 0.08);
+    }
+    .pill-arrow {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      transition: color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+    }
+    .pill-arrow:hover:not(:disabled) {
+      color: var(--accent);
+      background: var(--bg-hover);
+    }
+    .pill-arrow:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+    .pill-title-mask {
+      height: 1.55em;
+      overflow: hidden;
+      padding: 0 0.7rem;
+      min-width: 11.5rem;
+      text-align: center;
+    }
+    .pill-title-text {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.55em;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: transform 0.36s var(--ease), opacity 0.28s ease;
+    }
+
+    .gallery-hint {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      opacity: 0.72;
+      margin-top: 0.15rem;
+    }
+
+    /* Right-hand Slide-Over Preface Drawer (序) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(24, 19, 15, 0.22);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease);
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .preface-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 430px);
+      z-index: 75;
+      background: var(--drawer-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-left: 1px solid var(--border);
+      box-shadow: -18px 0 60px rgba(32, 22, 14, 0.12);
+      padding: 5.5rem clamp(1.8rem, 4vw, 2.8rem) 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.52s var(--ease);
+      overflow-y: auto;
+    }
+    .preface-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.6rem;
+    }
+    .drawer-kicker {
+      font-size: 0.82rem;
+      letter-spacing: 0.28em;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+    .drawer-heading {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--ink);
+      margin-bottom: 1.8rem;
+    }
+    .drawer-copy {
+      font-size: 1.02rem;
+      line-height: 2.15;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .drawer-index {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .drawer-index-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+    .drawer-index-item {
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 6px 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: color 0.25s ease;
+    }
+    .drawer-index-item:hover {
+      color: var(--accent);
+    }
+    .drawer-index-item.pending {
+      color: var(--ink-muted);
+      cursor: default;
+    }
+    .drawer-index-item.pending:hover {
+      color: var(--ink-muted);
+    }
+    .drawer-foot {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
+    /* Smooth Expand / Fold Curtain Transition Overlay */
+    .expand-veil {
+      position: fixed;
+      z-index: 68;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      pointer-events: none;
+      opacity: 0;
+      display: none;
+      will-change: left, top, width, height, border-radius, opacity;
+    }
+
+    /* ========================================
+       VIEW 2 & 3: COVER & READER (PRESERVED!)
+       ======================================== */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 60;
+      background: transparent;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+    }
+    .progress-track.visible { opacity: 1; }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      opacity: 0.76;
+      transition: width 0.25s ease-out;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 66px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.25rem, 4.5vw, 3rem);
+      background: var(--bg-bar);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: opacity 0.45s var(--ease), border-color 0.35s ease, background-color 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .topbar.scrolled { border-bottom-color: var(--border); }
+    .topbar.quiet { opacity: 0.22; }
+    .topbar.quiet:hover, .topbar.quiet:focus-within { opacity: 1; }
+    .topbar.hidden { opacity: 0; pointer-events: none; transform: translateY(-6px); }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: color 0.25s ease;
+    }
+    .brand-btn:hover { color: var(--accent); }
+
+    .act-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 3.2vw, 2.2rem);
+    }
+    .act-nav-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 6px 3px;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .act-nav-btn:hover { color: var(--ink); }
+    .act-nav-btn.active { color: var(--accent); font-weight: 500; }
+    .act-nav-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 15%;
+      right: 15%;
+      bottom: 1px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.72;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Essay Cover Screen */
     .cover {
       min-height: 100dvh;
       display: flex;
@@ -659,10 +1007,30 @@
       text-align: center;
       position: relative;
       z-index: 10;
-      animation: fadeUp 0.75s var(--ease) both;
+      animation: fadeUp 0.65s var(--ease) both;
     }
-    .cover.hidden {
-      display: none;
+    .cover.hidden { display: none; }
+
+    .cover-back-btn {
+      position: fixed;
+      top: 18px;
+      left: clamp(1rem, 4vw, 2.4rem);
+      z-index: 40;
+      background: none;
+      border: none;
+      color: var(--ink-secondary);
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .cover-back-btn:hover {
+      color: var(--accent);
+      background: var(--bg-hover);
+      transform: translateX(-2px);
     }
 
     .cover-corner-controls {
@@ -682,14 +1050,12 @@
       opacity: 0.78;
       margin-bottom: 2.5rem;
     }
-
     .cover-divider {
       width: 36px;
       height: 1px;
       background: var(--accent-line);
       margin: 0 auto 2.4rem;
     }
-
     .cover-epigraph {
       max-width: 36rem;
       font-size: clamp(1.18rem, 2.4vw, 1.4rem);
@@ -698,7 +1064,6 @@
       color: var(--ink);
       margin-bottom: 2.5rem;
     }
-
     .cover-chapters {
       display: flex;
       align-items: center;
@@ -719,16 +1084,8 @@
       border-radius: 4px;
       transition: color 0.25s ease, background-color 0.25s ease;
     }
-    .cover-ch-btn:hover {
-      color: var(--accent);
-      background: var(--bg-hover);
-    }
-    .cover-dot {
-      color: var(--ink-muted);
-      opacity: 0.45;
-      font-size: 0.88rem;
-      user-select: none;
-    }
+    .cover-ch-btn:hover { color: var(--accent); background: var(--bg-hover); }
+    .cover-dot { color: var(--ink-muted); opacity: 0.45; font-size: 0.88rem; user-select: none; }
 
     .open-btn {
       background: rgba(246, 241, 231, 0.35);
@@ -743,9 +1100,7 @@
       cursor: pointer;
       transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.3s var(--ease);
     }
-    [data-theme="dark"] .open-btn {
-      background: rgba(24, 21, 19, 0.35);
-    }
+    [data-theme="dark"] .open-btn { background: rgba(24, 21, 19, 0.35); }
     .open-btn:hover {
       border-color: var(--accent);
       background: var(--bg-hover);
@@ -764,14 +1119,9 @@
       position: relative;
       z-index: 10;
     }
-    .reader.hidden {
-      display: none;
-    }
+    .reader.hidden { display: none; }
 
-    .page-stage {
-      flex: 1;
-    }
-
+    .page-stage { flex: 1; }
     .chapter-head {
       text-align: center;
       margin-bottom: 3.5rem;
@@ -803,9 +1153,7 @@
       padding-top: 1.4rem;
       border-top: 1px solid var(--border);
     }
-    .ep-rail.hidden {
-      display: none;
-    }
+    .ep-rail.hidden { display: none; }
     .ep-btn {
       background: none;
       border: none;
@@ -819,14 +1167,8 @@
       position: relative;
       transition: color 0.25s ease, background-color 0.25s ease;
     }
-    .ep-btn:hover {
-      color: var(--ink);
-      background: var(--bg-hover);
-    }
-    .ep-btn.active {
-      color: var(--accent);
-      font-weight: 500;
-    }
+    .ep-btn:hover { color: var(--ink); background: var(--bg-hover); }
+    .ep-btn.active { color: var(--accent); font-weight: 500; }
     .ep-btn.active::after {
       content: "";
       position: absolute;
@@ -848,16 +1190,13 @@
       align-items: center;
       gap: 0.85rem;
     }
-    .ep-heading-tag::before,
-    .ep-heading-tag::after {
+    .ep-heading-tag::before, .ep-heading-tag::after {
       content: "";
       width: 18px;
       height: 1px;
       background: var(--accent-line);
     }
-    .ep-heading-tag.hidden {
-      display: none;
-    }
+    .ep-heading-tag.hidden { display: none; }
 
     .chapter-rule {
       width: 24px;
@@ -865,11 +1204,8 @@
       background: var(--accent-line);
       margin: 1.65rem auto 0;
     }
-    .chapter-rule.hidden {
-      display: none;
-    }
+    .chapter-rule.hidden { display: none; }
 
-    /* Prose Body */
     .prose {
       font-size: var(--font-size);
       line-height: 2.12;
@@ -882,12 +1218,8 @@
       text-justify: inter-ideograph;
       word-break: break-word;
     }
-    .prose p.short-line {
-      text-align: left;
-    }
-    .prose p:last-child {
-      margin-bottom: 0;
-    }
+    .prose p.short-line { text-align: left; }
+    .prose p:last-child { margin-bottom: 0; }
 
     /* Mist-clearing scroll reveal */
     .reveal-item {
@@ -906,7 +1238,6 @@
       filter: blur(0px);
     }
 
-    /* Dedication Colophon */
     .colophon {
       margin-top: 4.5rem;
       padding-top: 3rem;
@@ -916,9 +1247,7 @@
       flex-direction: column;
       align-items: center;
     }
-    .colophon.hidden {
-      display: none;
-    }
+    .colophon.hidden { display: none; }
     .dedication {
       font-size: 1.08rem;
       line-height: 2.2;
@@ -926,7 +1255,6 @@
       color: var(--ink-secondary);
     }
 
-    /* Bottom Page-Turn Navigation */
     .pager {
       margin-top: 4.5rem;
       padding-top: 2rem;
@@ -950,19 +1278,10 @@
       gap: 0.45rem;
       transition: color 0.25s ease, transform 0.25s var(--ease);
     }
-    .pager-btn:hover {
-      color: var(--accent);
-    }
-    .pager-btn.prev:hover {
-      transform: translateX(-2px);
-    }
-    .pager-btn.next:hover {
-      transform: translateX(2px);
-    }
-    .pager-btn.next {
-      color: var(--ink);
-      font-weight: 500;
-    }
+    .pager-btn:hover { color: var(--accent); }
+    .pager-btn.prev:hover { transform: translateX(-2px); }
+    .pager-btn.next:hover { transform: translateX(2px); }
+    .pager-btn.next { color: var(--ink); font-weight: 500; }
     .pager-meta {
       font-size: 0.88rem;
       letter-spacing: 0.14em;
@@ -970,21 +1289,21 @@
       user-select: none;
     }
 
-    /* Floating toast for BGM feedback */
+    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 28px;
       transform: translateX(-50%) translateY(14px);
-      z-index: 80;
-      background: var(--bg-bar);
+      z-index: 85;
+      background: var(--pill-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       color: var(--ink-secondary);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       letter-spacing: 0.08em;
-      padding: 0.6rem 1.25rem;
+      padding: 0.6rem 1.3rem;
       border-radius: 999px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
       opacity: 0;
@@ -1001,57 +1320,40 @@
     }
 
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleShake {
+      0%, 100% { margin-left: 0; }
+      25% { margin-left: -6px; }
+      75% { margin-left: 6px; }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       [data-size="sm"] { --font-size: 17.5px; }
       [data-size="md"] { --font-size: 19px; }
       [data-size="lg"] { --font-size: 21px; }
-      .topbar {
-        height: 58px;
-        padding: 0 0.85rem;
+      .curtain-card {
+        width: 82vw;
+        height: min(52vh, 390px);
+        min-height: 300px;
       }
-      .brand-btn {
-        font-size: 0.92rem;
-        letter-spacing: 0.12em;
-      }
-      .act-nav {
-        gap: 0.62rem;
-      }
-      .act-nav-btn {
-        font-size: 0.86rem;
-        letter-spacing: 0.06em;
-      }
-      .reader {
-        padding-top: 5.5rem;
-        padding-bottom: 4.2rem;
-      }
-      .chapter-head {
-        margin-bottom: 2.4rem;
-      }
-      .prose {
-        line-height: 2.0;
-      }
-      .pager-meta {
-        display: none;
-      }
-      .leaf-branch-svg, .leaf-sprig-left, .coffee-ring-svg, .summer-leaf-svg {
-        opacity: 0.55;
-      }
+      .site-sub { display: none; }
+      .topbar { height: 58px; padding: 0 0.85rem; }
+      .brand-btn { font-size: 0.92rem; letter-spacing: 0.12em; }
+      .act-nav { gap: 0.62rem; }
+      .act-nav-btn { font-size: 0.86rem; letter-spacing: 0.06em; }
+      .reader { padding-top: 5.5rem; padding-bottom: 4.2rem; }
+      .chapter-head { margin-bottom: 2.4rem; }
+      .prose { line-height: 2.02; }
+      .pager-meta { display: none; }
+      .leaf-branch-svg, .leaf-sprig-left, .coffee-ring-svg, .summer-leaf-svg { opacity: 0.55; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .cover, .chapter-head, .ambient-orb, .leaf-branch-svg, .leaf-sprig-left,
       .coffee-ring-svg, .steam-path, .sunbeam-wrap, .summer-leaf-svg,
-      .wind-stream, .bokeh-dot, .wave-icon span {
+      .wind-stream, .bokeh-dot {
         animation: none !important;
       }
       .reveal-item {
@@ -1060,20 +1362,17 @@
         filter: none !important;
         transition: none !important;
       }
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
-<body>
-  <!-- Livelier Pure-Code Poetic Atmospheric Backdrop -->
+<body class="gallery-lock">
+  <!-- Poetic Pure-Code Atmospheric Backdrop -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
     <div class="ambient-orb orb-3"></div>
 
-    <!-- Cover & Cafe: swaying window tree shadows + coffee ring + gently rising steam -->
     <div class="scene-ornament ornament-cafe">
       <svg class="leaf-branch-svg" viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M415 10 C350 65, 290 120, 210 175 C160 210, 115 248, 65 295" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
@@ -1104,7 +1403,6 @@
       </svg>
     </div>
 
-    <!-- Old Summer: sweeping slanted classroom light shafts + swaying lower corner foliage -->
     <div class="scene-ornament ornament-summer">
       <div class="sunbeam-wrap">
         <div class="sunbeam b1"></div>
@@ -1119,7 +1417,6 @@
       </svg>
     </div>
 
-    <!-- Distant Wind: flowing animated wind ribbons -->
     <div class="scene-ornament ornament-wind">
       <svg class="wind-lines-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path class="wind-stream" d="M-120 190 C220 100, 480 280, 820 180 C1100 100, 1310 185, 1560 110" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -1129,7 +1426,6 @@
       </svg>
     </div>
 
-    <!-- Evening / 回甘: pulsing & floating warm streetlight bokeh -->
     <div class="scene-ornament ornament-evening">
       <div class="bokeh-dot k1"></div>
       <div class="bokeh-dot k2"></div>
@@ -1143,41 +1439,104 @@
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
   <div class="reading-veil" aria-hidden="true"></div>
 
-  <div class="progress-track" id="progressTrack" aria-hidden="true">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
+  <!-- Curtain Expand / Fold Transition Layer -->
+  <div class="expand-veil" id="expandVeil" aria-hidden="true"></div>
 
   <!-- Local BGM Audio -->
   <audio id="bgmAudio" loop preload="auto" src="./bgm.mp3"></audio>
 
-  <!-- Minimal Top Bar -->
-  <header class="topbar hidden" id="topbar">
-    <button class="brand-btn" id="brandBtn" title="回到封面">封面</button>
-    <nav class="act-nav" id="actNav" aria-label="章节目录"></nav>
-    <div class="controls">
-      <button class="ctrl-btn" id="musicBtn" title="播放背景音乐" aria-label="播放或暂停背景音乐"></button>
-      <button class="ctrl-btn" id="sizeBtn" title="切换字号" aria-label="切换字号">字</button>
-      <button class="ctrl-btn" id="themeBtn" title="切换日夜模式" aria-label="切换日夜模式"></button>
-    </div>
-  </header>
+  <!-- Top Reading Progress Line -->
+  <div class="progress-track" id="progressTrack" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
 
-  <!-- Cover Screen -->
-  <section class="cover" id="coverView" aria-label="封面">
+  <!-- ========================================
+       VIEW 1: WARM CURTAIN DIRECTORY HOMEPAGE
+       ======================================== -->
+  <section class="gallery-view" id="galleryView" aria-label="随笔录目录">
+    <header class="gallery-header">
+      <div class="site-brand">
+        <h1 class="site-title">随笔录</h1>
+        <span class="site-sub">安静存放一些走过的路与晚风</span>
+      </div>
+      <div class="gallery-top-right">
+        <button class="ctrl-btn" id="galleryMusicBtn" title="播放音乐" aria-label="播放或暂停音乐"></button>
+        <button class="ctrl-btn" id="galleryThemeBtn" title="切换日夜模式" aria-label="切换日夜模式"></button>
+        <button class="preface-trigger" id="prefaceBtn" aria-expanded="false" aria-controls="prefaceDrawer">
+          <span class="preface-mask">
+            <span class="preface-reel">
+              <span>序</span>
+              <span>合上</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <div class="curtain-stage" id="curtainStage" aria-label="故事幕布长廊"></div>
+
+    <div class="gallery-bottom-hud">
+      <svg class="arc-indicator" viewBox="0 0 124 22" aria-hidden="true">
+        <path class="arc-track" d="M 8 18 Q 62 2 116 18" />
+        <path class="arc-progress" id="arcProgress" d="M 8 18 Q 62 2 116 18" />
+      </svg>
+      <div class="title-pill">
+        <button class="pill-arrow" id="pillPrevBtn" aria-label="上一篇">←</button>
+        <div class="pill-title-mask">
+          <span class="pill-title-text" id="pillTitleText"></span>
+        </div>
+        <button class="pill-arrow" id="pillNextBtn" aria-label="下一篇">→</button>
+      </div>
+      <div class="gallery-hint">滚轮或左右滑动挑选幕布 · 轻点展开</div>
+    </div>
+  </section>
+
+  <!-- Right-hand Slide-Over Preface Drawer (序) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="preface-drawer" id="prefaceDrawer" aria-label="序言">
+    <button class="ctrl-btn drawer-close-btn" id="drawerCloseBtn" title="合上" aria-label="合上序言">✕</button>
+    <div>
+      <div class="drawer-kicker">随笔录 · 序</div>
+      <h2 class="drawer-heading">写给慢下来的时间</h2>
+      <div class="drawer-copy">
+        <p>这里存放一些安静的记忆、走过的路，与尚未写完的随笔。</p>
+        <p>有些情绪在当时说不清楚，要走过很长一段路、站在安稳的灯火里以后，才敢轻轻回头看一眼。</p>
+        <p>每一张幕布都是一段独立的时光。慢慢翻，不必赶路。</p>
+      </div>
+      <div class="drawer-index" id="drawerIndex"></div>
+    </div>
+    <div class="drawer-foot">已收录 1 篇 · 持续记录中</div>
+  </aside>
+
+  <!-- ========================================
+       VIEW 2: ESSAY FULL-SCREEN COVER
+       ======================================== -->
+  <section class="cover hidden" id="coverView" aria-label="篇目封面">
+    <button class="cover-back-btn" id="coverBackBtn" title="合上回到幕布目录">← 随笔录</button>
     <div class="cover-corner-controls">
-      <button class="ctrl-btn" id="coverMusicBtn" title="播放背景音乐" aria-label="播放或暂停背景音乐"></button>
+      <button class="ctrl-btn" id="coverMusicBtn" title="播放音乐" aria-label="播放或暂停音乐"></button>
       <button class="ctrl-btn" id="coverThemeBtn" title="切换日夜模式" aria-label="切换日夜模式"></button>
     </div>
     <div class="cover-hairline" aria-hidden="true"></div>
-    <p class="cover-epigraph">
-      我们走了很远，才终于敢回头。<br />
-      原来长大，是与年少的自己重逢。
-    </p>
+    <p class="cover-epigraph" id="coverEpigraph"></p>
     <div class="cover-divider" aria-hidden="true"></div>
     <div class="cover-chapters" id="coverChapters"></div>
     <button class="open-btn" id="openBookBtn">翻开阅读</button>
   </section>
 
-  <!-- Reader Screen -->
+  <!-- ========================================
+       VIEW 3: ESSAY READING STAGE
+       ======================================== -->
+  <header class="topbar hidden" id="topbar">
+    <button class="brand-btn" id="brandBtn" title="回到本篇封面">封面</button>
+    <nav class="act-nav" id="actNav" aria-label="章节目录"></nav>
+    <div class="controls">
+      <button class="ctrl-btn" id="musicBtn" title="播放音乐" aria-label="播放或暂停音乐"></button>
+      <button class="ctrl-btn" id="sizeBtn" title="切换字号" aria-label="切换字号">字</button>
+      <button class="ctrl-btn" id="themeBtn" title="切换日夜模式" aria-label="切换日夜模式"></button>
+    </div>
+  </header>
+
   <main class="reader hidden" id="readerView">
     <article class="page-stage" id="pageStage">
       <header class="chapter-head">
@@ -1191,10 +1550,7 @@
       <div class="prose" id="proseContainer"></div>
 
       <footer class="colophon hidden" id="colophon">
-        <p class="dedication">
-          献给每天都能见到的你，<br />
-          愿往后余生，灯火常暖，晚风如常。
-        </p>
+        <p class="dedication" id="colophonDedication"></p>
       </footer>
     </article>
 
@@ -1208,7 +1564,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORY = {"pages": [{"id": "act1", "actIndex": 0, "actNum": "第一幕", "actTitle": "咖啡", "subTitle": null, "scene": "cafe", "paras": ["咖啡馆总是很静谧。", "他将二人的外套叠好，放在旁边的空椅上，坐下后，很自然地牵起了她的手。", "安稳其实是一件很具体的事情，具体到每天都能见到她，具体到只要像现在这样，在温柔的空气里并肩依偎，掌心贴着掌心，时间仿佛就会慢下来。", "桌上的光影被窗外的树叶切得细碎。", "她空着的另一只手在手机屏幕上划动，正琢磨着晚上去吃什么。每个周末出去痛痛快快地吃上一顿，早已成了两人之间不成文的约定。她偶尔偏过头问他吃不吃火锅，要不要提前取号，眉眼间总带着几分商量的笑意。", "他大多时候只是说好。吃什么其实已经没那么重要了，重要的是推开门以后，傍晚的路灯一盏盏亮起来，将两个人的身影拉得很长。", "趁她低头看菜单的间隙，他端起桌上那杯已经温下来的咖啡，轻轻抿了一口。", "淡淡的苦味先在舌尖散开，随后被温和的香气慢慢托住。顺着喉咙咽下时，胸口也浮起一点踏实的暖意。杯壁贴着指腹，不烫，刚刚好。", "他看着杯沿那一圈浅浅的褐色痕迹，忽然有些走神。", "他已经很久没有这样平静地想起从前了。甚至有些记不清，自己第一次喝咖啡究竟是什么时候。那些说过的话、走过的路、遇见的人，都渐渐在时间里失去了原本的模样，唯独当时的那份情绪，仍像潮湿的空气，漫过心头，久久不散。", "以前的他总是在赶路，好像只要停下来回头看一眼，向前的脚步就会慢下来。", "直到此刻，手心里还留着她的温度，唇齿间还残留着咖啡温和的苦味，他才忽然想起，那个最早开始喝咖啡的年纪。", "或许，他就是从那时起，慢慢习惯了咖啡的味道。"]}, {"id": "act2-0", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "序", "epIndex": 0, "scene": "summer-noon", "paras": ["小镇的少年时代，是被一轮又一轮铃声切得极细的慢时光。", "日子就像缓缓流淌的河，绕过教室的门窗，穿过细长的走廊，又在铺开的一张张试卷间悄然分叉。", "每天都会有新的期待，但似乎又像昨天那样重演。风从窗外轻轻吹来，吹起一页页无人留意的诗篇，似乎在诉说着那苦涩的眷恋。", "那时候总觉得日子过得太慢，慢到一个普通的午后都没有尽头。"]}, {"id": "act2-1", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "午后", "epIndex": 1, "scene": "summer-noon", "paras": ["课桌窄得可怜，堆叠的书和做过的旧卷围在四周，像一座少年心里的大山。他把脸埋进校服袖口，枕着一截被压得发皱的手臂，在教室嘈杂的余音里，试着偷来片刻睡眠。窗外的蝉鸣断断续续，阳光越过窗框，在书页上缓缓移动。", "梦还没有来得及成形，上课铃总是那么绝情，响了一遍又一遍。", "少年抬起头，脸上还留着袖口的褶皱，眼前的黑板已经被午后的光照得发白。困意像一场迟迟不肯散去的雾，沉沉地压在眼皮上，而下一堂课，已经开始等他。", "咖啡似乎就是在那样的午后，悄悄成为了习惯。", "最普通的速溶咖啡，薄薄的一只纸袋，撕开，倒进杯底，再用热水冲开。没有奶，也没有糖。深褐色的液体在杯中慢慢旋开，热气升起来，又很快散在教室的空气里。", "他端起杯子，一口一口喝下去，任由苦涩沿着舌尖蔓延。", "那时还不懂得什么叫品味，也不知道苦涩之后是否真的会有回甘。他只知道这杯微苦的咖啡，能够驱散眼前的困意，好让他重新埋进那些看不完的公式、单词与题目里，继续走过一个又一个漫长的午后。", "后来才发现，青春里有些东西并不是因为喜欢才留下的。只是陪伴得太久，久到多年以后，连那一点苦味，也成了记忆里再也无法复制的温度。"]}, {"id": "act2-2", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "下午", "epIndex": 2, "scene": "summer-breeze", "paras": ["哨声响起，操场很快热闹起来。有人追逐，有人打球，有人趁着难得的空闲，在树荫下说着与考试毫无关系的话。风从操场另一端吹过来，带着夏天特有的燥热，吹动跑道边的树叶，也吹散了教室里积攒了一整周的沉闷。", "他却常常留在楼上。", "教室里只剩下零星几个人。阳光斜斜地落在桌角，静静地陪伴着少年。偶尔能听见楼下传来的笑声，遥远得像另一个世界。他大部分时间都会伏在桌上补觉，但也有时会翻出习题册，继续做那些似乎永远也做不完的题。", "一页又一页。", "写到某个地方，笔尖停顿片刻，窗外的风恰好吹过，卷起桌上的一角草稿纸。少年抬头望了一眼。小镇的屋檐安静地排列在远处，天空很蓝，云走得很慢。", "那时候，他还不知道自己将来会去哪里，也不知道远方究竟有多远。", "只是隐约觉得，眼前的生活不该就是全部。那些写不完的题、背不熟的单词，以及一个又一个被闹钟叫醒的清晨，或许终有一天，会把他送到一个很远的地方。", "少年并没有为此许下什么宏大的愿望。他只是继续低下了头，重新握起了笔。"]}, {"id": "act2-3", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "傍晚", "epIndex": 3, "scene": "summer-dusk", "paras": ["傍晚的铃声响起，晚读声渐渐低了下去，教室又恢复了一如既往的沉寂。远处的天边褪去了最后一点蓝，窗玻璃映着灯光，挽留着白日的最后一点余晖。", "不久，前门便会被轻轻推开。", "老师抱着一摞厚厚的试卷走上讲台，纸页在手中一张张翻动，发出细碎的沙沙声。那声音总是那么的刺耳，像某种准时赴约的雨，一滴一滴落下来，落在桌面，也落在每个人还没来得及松弛的神经上。", "少年似乎已然习惯，自觉地收起了摊开的课本，听着试卷被分发到每一排。窗外的暮色一点点沉下去，教室里的灯一盏接一盏亮起来。那一刻，他偶尔也会想，如果时间能在这里停一会儿就好了。可是，时间永远不会等人，新的试卷永远会如约而至。"]}, {"id": "act2-4", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "深夜", "epIndex": 4, "scene": "summer-night", "paras": ["一天最大的慰藉，莫过于回到温暖的家。", "少年的家里总有那么一盏黄色的灯光，桌上时常摆着刚买的鸡蛋饼，或者一碗热气腾腾的方便面，一旁还摆着洗净切好的水果，安安静静地待在那里。母亲很少问他考了多少分，也不着急催他睡觉，只是平和地坐在一旁，看着他吃上几口。", "那是一天里少有的、不必急着赶往下一件事情的时刻。", "他喜欢戴上耳机，靠在椅背上，暂时放空脑袋，把一天的压抑和苦楚藏进旋律。和弦在耳边缓缓流淌，仿佛窗外那些遥远的风声，带着一点说不清的自由。那时候，世界好像终于从试卷和排名里退了出去，只剩下一盏没有熄灭的灯，和一个不必向任何人解释疲惫的夜晚。", "可他也知道，这样的时间总是很短。", "等碗筷收好，他又回到书桌前。台灯在纸页上投下一圈安静的光，笔尖重新落下。窗外的小镇早已睡去，偶尔有一辆晚归的车从街道尽头驶过，车灯一闪，很快又消失在夜色里。", "指针不知不觉已经过了零点。", "那几年，他似乎总在和睡眠做一场漫长的拉锯。", "明明已经疲惫得睁不开眼，熄灯以后，脑海却依然清醒。白天没有解出的题，尚未揭晓的排名，还有那些被推迟到明天的事情，轮番浮现在黑暗里。夜色最浓的时候，反而有一种奇异的安静，仿佛整个小镇都在期待着一件即将发生、却又无人能够说清的事情。", "他翻过身，又翻回来。", "好不容易等到意识渐渐沉下去，清晨的闹钟却已经响了。", "每次从浅眠中醒来，他都会有一瞬间的恍惚。天还没有完全亮，窗外是薄薄的灰蓝色，昨夜的疲惫仍然留在身体里。他总会想，昨晚要是能再早一点睡着就好了。", "可这样的念头，第二天还是会出现。", "于是少年洗了把脸，又是熟悉的黑咖啡，又是数不清的试卷，日子就像一张张反反复复的草稿纸，写满了，就匆忙翻到下一页。"]}, {"id": "act2-5", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "剧终", "epIndex": 5, "scene": "summer-end", "paras": ["日子就这样被翻了一页又一页，少年也不清楚过了多久，只记得过了很久，很久。", "那天似乎没有天气。没有风，也没有什么特别的光景，一切都平静得像无数个寻常的日子。", "少年答完最后一道题，轻轻合上笔盖。离交卷还有几分钟，他忽然不想再看试卷了，于是抬起头，望向教室的窗外。", "那是他最后一次，隔着这扇熟悉的窗户，望向这个生活了许多年的小镇。", "他原以为自己会很开心的。或许会如释重负，或许会有一种终于逃离漫长岁月的畅快。可真正到了这一刻，心里却意外地平静，甚至有些空落落的。", "窗外的日光一点一点地落下来，落在熟悉的街道，落在远处的屋檐，也落在那些再也不会重来的寻常日子里。", "他望了很久，忽然意识到，原来夜晚真的会结束。", "那些曾经以为望不到头的清晨，那些在困倦中熬过的午后，那些一遍遍写下又擦去的答案，那些咬着牙告诉自己再坚持一天的日子，竟然真的有了尽头。", "多年以后，再回想起那个小镇，很多细节都已经模糊了。", "原来青春并不总是盛大的。", "它也可以是小镇上一个寻常的夏天，是一段漫长到近乎重复的日子，是一个总觉得自己还不够好、却依然认真努力着的少年。", "那时的他并不知道，自己正在经历一生中再也不会有第二次的时光。", "他只知道明天还有课，桌上还有没写完的题，杯子里还剩一点没有喝完的咖啡。他想赶紧到达终点。", "于是他继续低下头，继续向前走。", "而多年以后，当他终于走过那些漫长的路，再偶然想起那个少年，才恍然明白：", "原来那杯没有加糖的黑咖啡，喝下去的从来不只是苦涩。", "还有一个小镇的夏天，一整个不知疲倦的少年时代，和那个曾经以为远方永远不会到来的自己。"]}, {"id": "act3", "actIndex": 2, "actNum": "第三幕", "actTitle": "远风", "subTitle": null, "scene": "wind", "paras": ["大学校园的树比小镇的高，风也似乎自由得多。", "那些曾经被围墙和课桌圈住的日子，终于在一张录取通知书之后，缓缓向远处铺展开来。道路变宽了，天空也变得开阔，陌生的城市里有许多从未见过的街道、灯火和人群。少年终于开始有了自己的时间。", "也是在刚离开家的那一年里，他认真地喜欢上了一个人。", "那是他第一次不再只盯着试卷与远方，而是试着把一颗毫无保留的心，轻轻地交到另外一个人手里。只是少年后来才明白，有些相遇并不是为了抵达圆满。那时的他们都曾认真，只是年少的真诚里，终究掺着太多不成熟。", "他开始期待假期，期待见面，期待那些能够真正触碰到彼此的日子。", "只是两个人的城市隔得太远。", "一年里大多数时候，他们见不到彼此，只能数着日历等寒假，再等暑假。那些被拉长的日子，全被装进一块发亮的手机屏幕里。隔着屏幕，他们分享各自的三餐、天气、琐碎的心情，也分享那些只有彼此才懂的小事。", "后来，许多争吵也从那方寸大小的微光里生了出来。", "隔着几千公里，文字渐渐变得不可靠。没有语气的句子，常常被读出另一种意思；一个迟迟没有到来的回复，也足以让人胡思乱想很久。明明只是极小的一件事，也容易被攒在心底，变成下一次争吵时解不开的结。", "有些夜晚，聊天会在两个人都筋疲力尽时结束。", "屏幕暗下去，房间重新归于寂静。他握着手机，听见窗外偶尔驶过的车辆声，心里像是忽然空出了一小块地方。明明几个小时前还在认真地说着喜欢，到了最后，却连一句好好告别的话都说不完整。", "其实他们谁都没有错。", "没有背叛，也没有刻意的伤害。有的只是两个同样认真、却还不懂得如何跨越距离的年轻人。他想证明自己在意，她也只是在等一份触手可及的安稳。或许命运就是这样，刻意让两条线相交，又让他们终归平行。", "他们曾经以为，足够真诚与喜欢就能让距离变得很近。", "后来才知道，距离并不只存在于地图上。它也藏在没有及时说出口的话里，藏在无法拥抱的时刻里，藏在一个人需要安慰时，另一个人恰好不在身边的那些夜晚。", "那些说不清的矛盾，像一场下不完的细雨，起初只是偶尔打湿衣角，后来却渐渐漫过了整段原本澄澈的喜欢。", "他们也曾努力修补。", "有过争吵后的道歉，有过重新开始的约定，也有过某个瞬间，明明已经很疲惫，却还是舍不得挂断电话。每一次和好，都像是重新把散落的东西拾起来，小心翼翼地放回原处。他们以为只要再耐心一点，再多坚持一会儿，就能重新回到最初的样子。", "可是有些东西，一旦在漫长的等待里积攒了太多失落，便很难再像从前那样轻易地被抚平。", "后来，这段路还是走到了尽头。", "没有歇斯底里的告别，也没有谁真正说清楚了所有的遗憾。只是某一个寻常的夜晚，两个人都疲惫地明白，原来当初认真许下的那些誓言，大概这一生都不会兑现了。", "那天之后，手机依然会亮起，校园里的风也依然照常吹过。食堂的人声、傍晚的树影、宿舍楼下的灯光，都没有因为一段感情的结束而改变。只是他偶尔经过某个熟悉的地方，还是会有一瞬间的恍惚，仿佛下一秒，那个曾经熟悉的名字就会重新出现在屏幕上。", "少年花了好久，才慢慢习惯那些不再需要分享的日子。", "多年后再想起那段时光，他并不觉得当时的自己有多么笨拙，也从未后悔过那样认真地喜欢一个人。", "那时候的他，不过是刚走出试卷的阴影，太过于年轻。", "年轻到以为只要足够真诚，就可以抵过漫长的距离，只要两个人都不放手，所有的问题便总能找到答案；却还没有学会，怎样在爱一个人的同时，也理解她的沉默、她的不安，以及那些与自己不同的期待。", "后来，他终于明白，喜欢一个人和好好爱一个人，原来是两件需要慢慢学会的事。", "只是那时的他不知道。", "他只知道，曾经有一个人，真实地走进过自己的青春。她陪他度过了一段很长的远距离，也让那个习惯独自赶路的少年，第一次认真地期待过另一个人的明天。", "青春大概就是这样吧。", "它让一个人第一次满怀欢喜地走向另一个人，也让他第一次明白，有些相遇并不一定会抵达永远。", "但那些曾经交付出去的真心，并不会因为故事有了结尾，就变得不再珍贵。", "就像大学校园里每年都会落下的叶子，风吹过以后，树仍会重新长出新绿。只是有些季节，终究只能留在记忆里了。", "而那个曾经在小镇里盼望远方的少年，也终于在远方，学会了另一种成长。"]}, {"id": "act4", "actIndex": 3, "actNum": "第四幕", "actTitle": "回甘", "subTitle": null, "scene": "evening", "isFinal": true, "paras": ["掌心里忽然轻轻动了一下。", "他回过神来，窗外的天色已经比方才暖了些，斜阳把木桌染成柔和的浅金色。身旁的她把手机往他这边偏了偏，笑着说前面只剩三桌了，再坐一会儿就可以过去。", "他点点头，反手将她的手指轻轻握紧。", "他突然觉得好幸福。", "在这座城市里，他们还没有属于自己的小屋。平日里能待在一起的地方，不过是安静的图书馆、街角的咖啡馆、飘着热气的餐厅，或是灯光暗下来的电影院。没有什么轰轰烈烈的仪式，只是每天都能见到彼此，不必数着日历等假期，也不必隔着屏幕猜测一句话背后的情绪。", "原来，喜欢一个人，也可以是这样平常的事情。", "听她讲起今天遇到的趣事，在人群里牵着手，或者只是安静地坐在一起。那些曾经觉得遥不可及的安稳，如今竟成了日子里最寻常的部分。", "他低下头，把杯底最后一口咖啡喝完。", "咖啡已经微凉，入口仍有淡淡的苦涩，只是咽下去以后，唇齿间多了一点温和的回甘。", "他忽然觉得，自己是真的走了很远。", "远到终于有一天，可以停下来，回头看看那个曾经埋头赶路的少年。看看小镇的夏天，看看那些写不完的试卷、失眠的夜晚，还有那个隔着遥远距离，年轻却认真爱过一场的自己。", "那个不成熟的少年终于找到了方向，也找到了想要相伴一生的人。", "“走吧？”她站起身，顺手拿起搭在椅背上的外套。", "“嗯，走吧。”", "推开咖啡馆的门，傍晚的风迎面吹来。街边的路灯次第亮起，远处的晚餐香气混在人群的喧闹里。", "他牵起她的手，和她并肩走进渐渐亮起的灯火中。影子越拉越长，两个人的手也越拉越紧。", "这一次，他不必再一个人赶路了。"]}], "acts": [{"index": 0, "num": "第一幕", "title": "咖啡", "firstPage": 0}, {"index": 1, "num": "第二幕", "title": "旧夏", "firstPage": 1}, {"index": 2, "num": "第三幕", "title": "远风", "firstPage": 7}, {"index": 3, "num": "第四幕", "title": "回甘", "firstPage": 8}], "episodes": [{"index": 0, "label": "序", "pageIndex": 1}, {"index": 1, "label": "午后", "pageIndex": 2}, {"index": 2, "label": "下午", "pageIndex": 3}, {"index": 3, "label": "傍晚", "pageIndex": 4}, {"index": 4, "label": "深夜", "pageIndex": 5}, {"index": 5, "label": "剧终", "pageIndex": 6}]};
+    const DATA = {"essays": [{"id": "essay-1", "num": "序一", "tag": "短篇", "pillTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardExcerpt": "关于小镇的夏天、远方的风，与灯火里的重逢。", "cardMeta": "四幕 · 约五千五百字", "tone": "cafe", "ready": true, "epigraphLines": ["我们走了很远，才终于敢回头。", "原来长大，是与年少的自己重逢。"], "dedicationLines": ["献给每天都能见到的你，", "愿往后余生，灯火常暖，晚风如常。"], "pages": [{"id": "act1", "actIndex": 0, "actNum": "第一幕", "actTitle": "咖啡", "subTitle": null, "scene": "cafe", "paras": ["咖啡馆总是很静谧。", "他将二人的外套叠好，放在旁边的空椅上，坐下后，很自然地牵起了她的手。", "安稳其实是一件很具体的事情，具体到每天都能见到她，具体到只要像现在这样，在温柔的空气里并肩依偎，掌心贴着掌心，时间仿佛就会慢下来。", "桌上的光影被窗外的树叶切得细碎。", "她空着的另一只手在手机屏幕上划动，正琢磨着晚上去吃什么。每个周末出去痛痛快快地吃上一顿，早已成了两人之间不成文的约定。她偶尔偏过头问他吃不吃火锅，要不要提前取号，眉眼间总带着几分商量的笑意。", "他大多时候只是说好。吃什么其实已经没那么重要了，重要的是推开门以后，傍晚的路灯一盏盏亮起来，将两个人的身影拉得很长。", "趁她低头看菜单的间隙，他端起桌上那杯已经温下来的咖啡，轻轻抿了一口。", "淡淡的苦味先在舌尖散开，随后被温和的香气慢慢托住。顺着喉咙咽下时，胸口也浮起一点踏实的暖意。杯壁贴着指腹，不烫，刚刚好。", "他看着杯沿那一圈浅浅的褐色痕迹，忽然有些走神。", "他已经很久没有这样平静地想起从前了。甚至有些记不清，自己第一次喝咖啡究竟是什么时候。那些说过的话、走过的路、遇见的人，都渐渐在时间里失去了原本的模样，唯独当时的那份情绪，仍像潮湿的空气，漫过心头，久久不散。", "以前的他总是在赶路，好像只要停下来回头看一眼，向前的脚步就会慢下来。", "直到此刻，手心里还留着她的温度，唇齿间还残留着咖啡温和的苦味，他才忽然想起，那个最早开始喝咖啡的年纪。", "或许，他就是从那时起，慢慢习惯了咖啡的味道。"]}, {"id": "act2-0", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "序", "epIndex": 0, "scene": "summer-noon", "paras": ["小镇的少年时代，是被一轮又一轮铃声切得极细的慢时光。", "日子就像缓缓流淌的河，绕过教室的门窗，穿过细长的走廊，又在铺开的一张张试卷间悄然分叉。", "每天都会有新的期待，但似乎又像昨天那样重演。风从窗外轻轻吹来，吹起一页页无人留意的诗篇，似乎在诉说着那苦涩的眷恋。", "那时候总觉得日子过得太慢，慢到一个普通的午后都没有尽头。"]}, {"id": "act2-1", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "午后", "epIndex": 1, "scene": "summer-noon", "paras": ["课桌窄得可怜，堆叠的书和做过的旧卷围在四周，像一座少年心里的大山。他把脸埋进校服袖口，枕着一截被压得发皱的手臂，在教室嘈杂的余音里，试着偷来片刻睡眠。窗外的蝉鸣断断续续，阳光越过窗框，在书页上缓缓移动。", "梦还没有来得及成形，上课铃总是那么绝情，响了一遍又一遍。", "少年抬起头，脸上还留着袖口的褶皱，眼前的黑板已经被午后的光照得发白。困意像一场迟迟不肯散去的雾，沉沉地压在眼皮上，而下一堂课，已经开始等他。", "咖啡似乎就是在那样的午后，悄悄成为了习惯。", "最普通的速溶咖啡，薄薄的一只纸袋，撕开，倒进杯底，再用热水冲开。没有奶，也没有糖。深褐色的液体在杯中慢慢旋开，热气升起来，又很快散在教室的空气里。", "他端起杯子，一口一口喝下去，任由苦涩沿着舌尖蔓延。", "那时还不懂得什么叫品味，也不知道苦涩之后是否真的会有回甘。他只知道这杯微苦的咖啡，能够驱散眼前的困意，好让他重新埋进那些看不完的公式、单词与题目里，继续走过一个又一个漫长的午后。", "后来才发现，青春里有些东西并不是因为喜欢才留下的。只是陪伴得太久，久到多年以后，连那一点苦味，也成了记忆里再也无法复制的温度。"]}, {"id": "act2-2", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "下午", "epIndex": 2, "scene": "summer-breeze", "paras": ["哨声响起，操场很快热闹起来。有人追逐，有人打球，有人趁着难得的空闲，在树荫下说着与考试毫无关系的话。风从操场另一端吹过来，带着夏天特有的燥热，吹动跑道边的树叶，也吹散了教室里积攒了一整周的沉闷。", "他却常常留在楼上。", "教室里只剩下零星几个人。阳光斜斜地落在桌角，静静地陪伴着少年。偶尔能听见楼下传来的笑声，遥远得像另一个世界。他大部分时间都会伏在桌上补觉，但也有时会翻出习题册，继续做那些似乎永远也做不完的题。", "一页又一页。", "写到某个地方，笔尖停顿片刻，窗外的风恰好吹过，卷起桌上的一角草稿纸。少年抬头望了一眼。小镇的屋檐安静地排列在远处，天空很蓝，云走得很慢。", "那时候，他还不知道自己将来会去哪里，也不知道远方究竟有多远。", "只是隐约觉得，眼前的生活不该就是全部。那些写不完的题、背不熟的单词，以及一个又一个被闹钟叫醒的清晨，或许终有一天，会把他送到一个很远的地方。", "少年并没有为此许下什么宏大的愿望。他只是继续低下了头，重新握起了笔。"]}, {"id": "act2-3", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "傍晚", "epIndex": 3, "scene": "summer-dusk", "paras": ["傍晚的铃声响起，晚读声渐渐低了下去，教室又恢复了一如既往的沉寂。远处的天边褪去了最后一点蓝，窗玻璃映着灯光，挽留着白日的最后一点余晖。", "不久，前门便会被轻轻推开。", "老师抱着一摞厚厚的试卷走上讲台，纸页在手中一张张翻动，发出细碎的沙沙声。那声音总是那么的刺耳，像某种准时赴约的雨，一滴一滴落下来，落在桌面，也落在每个人还没来得及松弛的神经上。", "少年似乎已然习惯，自觉地收起了摊开的课本，听着试卷被分发到每一排。窗外的暮色一点点沉下去，教室里的灯一盏接一盏亮起来。那一刻，他偶尔也会想，如果时间能在这里停一会儿就好了。可是，时间永远不会等人，新的试卷永远会如约而至。"]}, {"id": "act2-4", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "深夜", "epIndex": 4, "scene": "summer-night", "paras": ["一天最大的慰藉，莫过于回到温暖的家。", "少年的家里总有那么一盏黄色的灯光，桌上时常摆着刚买的鸡蛋饼，或者一碗热气腾腾的方便面，一旁还摆着洗净切好的水果，安安静静地待在那里。母亲很少问他考了多少分，也不着急催他睡觉，只是平和地坐在一旁，看着他吃上几口。", "那是一天里少有的、不必急着赶往下一件事情的时刻。", "他喜欢戴上耳机，靠在椅背上，暂时放空脑袋，把一天的压抑和苦楚藏进旋律。和弦在耳边缓缓流淌，仿佛窗外那些遥远的风声，带着一点说不清的自由。那时候，世界好像终于从试卷和排名里退了出去，只剩下一盏没有熄灭的灯，和一个不必向任何人解释疲惫的夜晚。", "可他也知道，这样的时间总是很短。", "等碗筷收好，他又回到书桌前。台灯在纸页上投下一圈安静的光，笔尖重新落下。窗外的小镇早已睡去，偶尔有一辆晚归的车从街道尽头驶过，车灯一闪，很快又消失在夜色里。", "指针不知不觉已经过了零点。", "那几年，他似乎总在和睡眠做一场漫长的拉锯。", "明明已经疲惫得睁不开眼，熄灯以后，脑海却依然清醒。白天没有解出的题，尚未揭晓的排名，还有那些被推迟到明天的事情，轮番浮现在黑暗里。夜色最浓的时候，反而有一种奇异的安静，仿佛整个小镇都在期待着一件即将发生、却又无人能够说清的事情。", "他翻过身，又翻回来。", "好不容易等到意识渐渐沉下去，清晨的闹钟却已经响了。", "每次从浅眠中醒来，他都会有一瞬间的恍惚。天还没有完全亮，窗外是薄薄的灰蓝色，昨夜的疲惫仍然留在身体里。他总会想，昨晚要是能再早一点睡着就好了。", "可这样的念头，第二天还是会出现。", "于是少年洗了把脸，又是熟悉的黑咖啡，又是数不清的试卷，日子就像一张张反反复复的草稿纸，写满了，就匆忙翻到下一页。"]}, {"id": "act2-5", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "剧终", "epIndex": 5, "scene": "summer-end", "paras": ["日子就这样被翻了一页又一页，少年也不清楚过了多久，只记得过了很久，很久。", "那天似乎没有天气。没有风，也没有什么特别的光景，一切都平静得像无数个寻常的日子。", "少年答完最后一道题，轻轻合上笔盖。离交卷还有几分钟，他忽然不想再看试卷了，于是抬起头，望向教室的窗外。", "那是他最后一次，隔着这扇熟悉的窗户，望向这个生活了许多年的小镇。", "他原以为自己会很开心的。或许会如释重负，或许会有一种终于逃离漫长岁月的畅快。可真正到了这一刻，心里却意外地平静，甚至有些空落落的。", "窗外的日光一点一点地落下来，落在熟悉的街道，落在远处的屋檐，也落在那些再也不会重来的寻常日子里。", "他望了很久，忽然意识到，原来夜晚真的会结束。", "那些曾经以为望不到头的清晨，那些在困倦中熬过的午后，那些一遍遍写下又擦去的答案，那些咬着牙告诉自己再坚持一天的日子，竟然真的有了尽头。", "多年以后，再回想起那个小镇，很多细节都已经模糊了。", "原来青春并不总是盛大的。", "它也可以是小镇上一个寻常的夏天，是一段漫长到近乎重复的日子，是一个总觉得自己还不够好、却依然认真努力着的少年。", "那时的他并不知道，自己正在经历一生中再也不会有第二次的时光。", "他只知道明天还有课，桌上还有没写完的题，杯子里还剩一点没有喝完的咖啡。他想赶紧到达终点。", "于是他继续低下头，继续向前走。", "而多年以后，当他终于走过那些漫长的路，再偶然想起那个少年，才恍然明白：", "原来那杯没有加糖的黑咖啡，喝下去的从来不只是苦涩。", "还有一个小镇的夏天，一整个不知疲倦的少年时代，和那个曾经以为远方永远不会到来的自己。"]}, {"id": "act3", "actIndex": 2, "actNum": "第三幕", "actTitle": "远风", "subTitle": null, "scene": "wind", "paras": ["大学校园的树比小镇的高，风也似乎自由得多。", "那些曾经被围墙和课桌圈住的日子，终于在一张录取通知书之后，缓缓向远处铺展开来。道路变宽了，天空也变得开阔，陌生的城市里有许多从未见过的街道、灯火和人群。少年终于开始有了自己的时间。", "也是在刚离开家的那一年里，他认真地喜欢上了一个人。", "那是他第一次不再只盯着试卷与远方，而是试着把一颗毫无保留的心，轻轻地交到另外一个人手里。只是少年后来才明白，有些相遇并不是为了抵达圆满。那时的他们都曾认真，只是年少的真诚里，终究掺着太多不成熟。", "他开始期待假期，期待见面，期待那些能够真正触碰到彼此的日子。", "只是两个人的城市隔得太远。", "一年里大多数时候，他们见不到彼此，只能数着日历等寒假，再等暑假。那些被拉长的日子，全被装进一块发亮的手机屏幕里。隔着屏幕，他们分享各自的三餐、天气、琐碎的心情，也分享那些只有彼此才懂的小事。", "后来，许多争吵也从那方寸大小的微光里生了出来。", "隔着几千公里，文字渐渐变得不可靠。没有语气的句子，常常被读出另一种意思；一个迟迟没有到来的回复，也足以让人胡思乱想很久。明明只是极小的一件事，也容易被攒在心底，变成下一次争吵时解不开的结。", "有些夜晚，聊天会在两个人都筋疲力尽时结束。", "屏幕暗下去，房间重新归于寂静。他握着手机，听见窗外偶尔驶过的车辆声，心里像是忽然空出了一小块地方。明明几个小时前还在认真地说着喜欢，到了最后，却连一句好好告别的话都说不完整。", "其实他们谁都没有错。", "没有背叛，也没有刻意的伤害。有的只是两个同样认真、却还不懂得如何跨越距离的年轻人。他想证明自己在意，她也只是在等一份触手可及的安稳。或许命运就是这样，刻意让两条线相交，又让他们终归平行。", "他们曾经以为，足够真诚与喜欢就能让距离变得很近。", "后来才知道，距离并不只存在于地图上。它也藏在没有及时说出口的话里，藏在无法拥抱的时刻里，藏在一个人需要安慰时，另一个人恰好不在身边的那些夜晚。", "那些说不清的矛盾，像一场下不完的细雨，起初只是偶尔打湿衣角，后来却渐渐漫过了整段原本澄澈的喜欢。", "他们也曾努力修补。", "有过争吵后的道歉，有过重新开始的约定，也有过某个瞬间，明明已经很疲惫，却还是舍不得挂断电话。每一次和好，都像是重新把散落的东西拾起来，小心翼翼地放回原处。他们以为只要再耐心一点，再多坚持一会儿，就能重新回到最初的样子。", "可是有些东西，一旦在漫长的等待里积攒了太多失落，便很难再像从前那样轻易地被抚平。", "后来，这段路还是走到了尽头。", "没有歇斯底里的告别，也没有谁真正说清楚了所有的遗憾。只是某一个寻常的夜晚，两个人都疲惫地明白，原来当初认真许下的那些誓言，大概这一生都不会兑现了。", "那天之后，手机依然会亮起，校园里的风也依然照常吹过。食堂的人声、傍晚的树影、宿舍楼下的灯光，都没有因为一段感情的结束而改变。只是他偶尔经过某个熟悉的地方，还是会有一瞬间的恍惚，仿佛下一秒，那个曾经熟悉的名字就会重新出现在屏幕上。", "少年花了好久，才慢慢习惯那些不再需要分享的日子。", "多年后再想起那段时光，他并不觉得当时的自己有多么笨拙，也从未后悔过那样认真地喜欢一个人。", "那时候的他，不过是刚走出试卷的阴影，太过于年轻。", "年轻到以为只要足够真诚，就可以抵过漫长的距离，只要两个人都不放手，所有的问题便总能找到答案；却还没有学会，怎样在爱一个人的同时，也理解她的沉默、她的不安，以及那些与自己不同的期待。", "后来，他终于明白，喜欢一个人和好好爱一个人，原来是两件需要慢慢学会的事。", "只是那时的他不知道。", "他只知道，曾经有一个人，真实地走进过自己的青春。她陪他度过了一段很长的远距离，也让那个习惯独自赶路的少年，第一次认真地期待过另一个人的明天。", "青春大概就是这样吧。", "它让一个人第一次满怀欢喜地走向另一个人，也让他第一次明白，有些相遇并不一定会抵达永远。", "但那些曾经交付出去的真心，并不会因为故事有了结尾，就变得不再珍贵。", "就像大学校园里每年都会落下的叶子，风吹过以后，树仍会重新长出新绿。只是有些季节，终究只能留在记忆里了。", "而那个曾经在小镇里盼望远方的少年，也终于在远方，学会了另一种成长。"]}, {"id": "act4", "actIndex": 3, "actNum": "第四幕", "actTitle": "回甘", "subTitle": null, "scene": "evening", "isFinal": true, "paras": ["掌心里忽然轻轻动了一下。", "他回过神来，窗外的天色已经比方才暖了些，斜阳把木桌染成柔和的浅金色。身旁的她把手机往他这边偏了偏，笑着说前面只剩三桌了，再坐一会儿就可以过去。", "他点点头，反手将她的手指轻轻握紧。", "他突然觉得好幸福。", "在这座城市里，他们还没有属于自己的小屋。平日里能待在一起的地方，不过是安静的图书馆、街角的咖啡馆、飘着热气的餐厅，或是灯光暗下来的电影院。没有什么轰轰烈烈的仪式，只是每天都能见到彼此，不必数着日历等假期，也不必隔着屏幕猜测一句话背后的情绪。", "原来，喜欢一个人，也可以是这样平常的事情。", "听她讲起今天遇到的趣事，在人群里牵着手，或者只是安静地坐在一起。那些曾经觉得遥不可及的安稳，如今竟成了日子里最寻常的部分。", "他低下头，把杯底最后一口咖啡喝完。", "咖啡已经微凉，入口仍有淡淡的苦涩，只是咽下去以后，唇齿间多了一点温和的回甘。", "他忽然觉得，自己是真的走了很远。", "远到终于有一天，可以停下来，回头看看那个曾经埋头赶路的少年。看看小镇的夏天，看看那些写不完的试卷、失眠的夜晚，还有那个隔着遥远距离，年轻却认真爱过一场的自己。", "那个不成熟的少年终于找到了方向，也找到了想要相伴一生的人。", "“走吧？”她站起身，顺手拿起搭在椅背上的外套。", "“嗯，走吧。”", "推开咖啡馆的门，傍晚的风迎面吹来。街边的路灯次第亮起，远处的晚餐香气混在人群的喧闹里。", "他牵起她的手，和她并肩走进渐渐亮起的灯火中。影子越拉越长，两个人的手也越拉越紧。", "这一次，他不必再一个人赶路了。"]}], "acts": [{"index": 0, "num": "第一幕", "title": "咖啡", "firstPage": 0}, {"index": 1, "num": "第二幕", "title": "旧夏", "firstPage": 1}, {"index": 2, "num": "第三幕", "title": "远风", "firstPage": 7}, {"index": 3, "num": "第四幕", "title": "回甘", "firstPage": 8}], "episodes": [{"index": 0, "label": "序", "pageIndex": 1}, {"index": 1, "label": "午后", "pageIndex": 2}, {"index": 2, "label": "下午", "pageIndex": 3}, {"index": 3, "label": "傍晚", "pageIndex": 4}, {"index": 4, "label": "深夜", "pageIndex": 5}, {"index": 5, "label": "剧终", "pageIndex": 6}]}, {"id": "essay-2", "num": "序二", "tag": "待续", "pillTitle": "序二 · 正在路上", "cardTitle": "下一段故事，正在路上", "cardExcerpt": "留给某个起风的傍晚，慢慢写下。", "cardMeta": "尚未落笔", "tone": "wind", "ready": false}, {"id": "essay-3", "num": "序三", "tag": "待续", "pillTitle": "序三 · 未完页码", "cardTitle": "留给往后的安静页码", "cardExcerpt": "时光还长，以后的随笔会一篇篇停在这里。", "cardMeta": "尚未落笔", "tone": "evening", "ready": false}]};
+    const ESSAYS = DATA.essays;
 
     const SIZES = ["sm", "md", "lg"];
     const SIZE_LABELS = { sm: "小", md: "中", lg: "大" };
@@ -1218,15 +1575,33 @@
     const ICON_PLAY = `<svg viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/></svg>`;
     const ICON_PAUSE = `<svg viewBox="0 0 24 24"><rect x="6" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/></svg>`;
 
+    const CARD_LEAF_SVG = `<svg class="curtain-corner-svg" viewBox="0 0 220 180" fill="none"><path d="M218 6 C178 44, 140 78, 96 112" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M180 38 C160 22, 136 22, 126 38 C144 52, 168 54, 180 38 Z" fill="currentColor"/><path d="M148 68 C170 64, 188 76, 190 96 C170 98, 152 86, 148 68 Z" fill="currentColor" opacity="0.8"/><path d="M120 90 C102 72, 78 72, 68 88 C86 104, 108 106, 120 90 Z" fill="currentColor" opacity="0.7"/></svg>`;
+
     let state = {
-      view: "cover",
+      view: "gallery", // "gallery" | "cover" | "page"
+      essayIndex: 0,
       pageIndex: 0,
-      scene: "cover",
+      scene: "gallery",
+      drawerOpen: false,
+      transitioning: false,
       theme: localStorage.getItem("huigan_theme") || "light",
       size: localStorage.getItem("huigan_size") || "md"
     };
 
     const els = {
+      galleryView: document.getElementById("galleryView"),
+      curtainStage: document.getElementById("curtainStage"),
+      arcProgress: document.getElementById("arcProgress"),
+      pillPrevBtn: document.getElementById("pillPrevBtn"),
+      pillNextBtn: document.getElementById("pillNextBtn"),
+      pillTitleText: document.getElementById("pillTitleText"),
+      prefaceBtn: document.getElementById("prefaceBtn"),
+      drawerBackdrop: document.getElementById("drawerBackdrop"),
+      prefaceDrawer: document.getElementById("prefaceDrawer"),
+      drawerCloseBtn: document.getElementById("drawerCloseBtn"),
+      drawerIndex: document.getElementById("drawerIndex"),
+      expandVeil: document.getElementById("expandVeil"),
+
       progressTrack: document.getElementById("progressTrack"),
       progressFill: document.getElementById("progressFill"),
       topbar: document.getElementById("topbar"),
@@ -1234,13 +1609,19 @@
       actNav: document.getElementById("actNav"),
       musicBtn: document.getElementById("musicBtn"),
       coverMusicBtn: document.getElementById("coverMusicBtn"),
+      galleryMusicBtn: document.getElementById("galleryMusicBtn"),
       bgmAudio: document.getElementById("bgmAudio"),
       sizeBtn: document.getElementById("sizeBtn"),
       themeBtn: document.getElementById("themeBtn"),
       coverThemeBtn: document.getElementById("coverThemeBtn"),
+      galleryThemeBtn: document.getElementById("galleryThemeBtn"),
+
       coverView: document.getElementById("coverView"),
+      coverBackBtn: document.getElementById("coverBackBtn"),
+      coverEpigraph: document.getElementById("coverEpigraph"),
       coverChapters: document.getElementById("coverChapters"),
       openBookBtn: document.getElementById("openBookBtn"),
+
       readerView: document.getElementById("readerView"),
       pageStage: document.getElementById("pageStage"),
       chapterNum: document.getElementById("chapterNum"),
@@ -1250,37 +1631,41 @@
       chapterRule: document.getElementById("chapterRule"),
       proseContainer: document.getElementById("proseContainer"),
       colophon: document.getElementById("colophon"),
+      colophonDedication: document.getElementById("colophonDedication"),
       prevBtn: document.getElementById("prevBtn"),
       nextBtn: document.getElementById("nextBtn"),
       pagerMeta: document.getElementById("pagerMeta"),
       toast: document.getElementById("toast")
     };
 
+    function currentEssay() {
+      return ESSAYS[state.essayIndex] || ESSAYS[0];
+    }
+
     /* ========================================
-       SUBTLE TOAST
+       TOAST
        ======================================== */
     let toastTimer = null;
     function showToast(msg) {
       els.toast.textContent = msg;
       els.toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 3200);
+      toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2600);
     }
 
     /* ========================================
-       LOCAL BGM PLAYER (卡农 · 暂停 / 继续播放)
+       BGM PLAYER (卡农 · 自动播放 + 暂停/继续)
        ======================================== */
     const TARGET_VOL = 0.42;
     let bgmPlaying = false;
     let bgmUserPaused = false;
     let fadeFrame = null;
-
     els.bgmAudio.volume = 0;
 
     function renderMusicButtons() {
       const html = bgmPlaying ? ICON_PAUSE : ICON_PLAY;
       const tip = bgmPlaying ? "暂停音乐" : "继续播放";
-      [els.musicBtn, els.coverMusicBtn].forEach((btn) => {
+      [els.musicBtn, els.coverMusicBtn, els.galleryMusicBtn].forEach((btn) => {
         btn.innerHTML = html;
         btn.title = tip;
         btn.setAttribute("aria-label", tip);
@@ -1296,9 +1681,8 @@
         const t = Math.min(1, (now - start) / durationMs);
         const eased = 1 - Math.pow(1 - t, 3);
         els.bgmAudio.volume = Math.max(0, Math.min(1, fromVol + (toVol - fromVol) * eased));
-        if (t < 1) {
-          fadeFrame = requestAnimationFrame(step);
-        } else {
+        if (t < 1) fadeFrame = requestAnimationFrame(step);
+        else {
           fadeFrame = null;
           if (onDone) onDone();
         }
@@ -1335,20 +1719,17 @@
       else startBgm();
     }
 
-    [els.musicBtn, els.coverMusicBtn].forEach((btn) => {
+    [els.musicBtn, els.coverMusicBtn, els.galleryMusicBtn].forEach((btn) => {
       btn.addEventListener("click", toggleBgm);
     });
 
-    // Auto-play on page entry, with seamless first-interaction fallback if browser blocks immediate autoplay
     function tryAutoplayOnLoad() {
       startBgm().then((ok) => {
         if (ok) return;
         const unlock = (e) => {
-          if (e.target && (e.target.closest("#musicBtn") || e.target.closest("#coverMusicBtn"))) return;
+          if (e.target && (e.target.closest("#musicBtn") || e.target.closest("#coverMusicBtn") || e.target.closest("#galleryMusicBtn"))) return;
           if (!bgmPlaying && !bgmUserPaused) {
-            startBgm().then((started) => {
-              if (started) removeUnlock();
-            });
+            startBgm().then((started) => { if (started) removeUnlock(); });
           } else {
             removeUnlock();
           }
@@ -1365,7 +1746,339 @@
     }
 
     /* ========================================
-       LIVELIER EDGE-BIASED CANVAS PARTICLES
+       CURVED HORIZONTAL CURTAIN GALLERY PHYSICS
+       ======================================== */
+    let galleryPos = 0;       // continuous smoothed float index
+    let galleryTarget = 0;    // target index
+    let gallerySnapped = 0;   // currently centered integer index
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartTarget = 0;
+    let dragMoved = false;
+    let wheelSnapTimer = null;
+    let curtainCards = [];
+    let arcTotalLen = 120;
+
+    function buildGalleryCurtains() {
+      els.curtainStage.innerHTML = "";
+      curtainCards = [];
+
+      ESSAYS.forEach((essay, idx) => {
+        const card = document.createElement("div");
+        card.className = "curtain-card" + (essay.ready ? "" : " is-placeholder");
+        card.dataset.index = idx;
+        card.dataset.tone = essay.tone;
+        card.innerHTML = `
+          <div class="curtain-wash"></div>
+          ${CARD_LEAF_SVG}
+          <div class="curtain-content">
+            <div class="curtain-badge">${essay.num} · ${essay.tag}</div>
+            <div class="curtain-title">${essay.cardTitle}</div>
+            <div class="curtain-rule"></div>
+            <p class="curtain-excerpt">${essay.cardExcerpt}</p>
+            <div class="curtain-footer-meta">
+              <span>${essay.cardMeta}</span>
+              ${essay.ready ? '<span class="curtain-open-hint">轻点展开 →</span>' : ''}
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", (e) => {
+          if (dragMoved || state.transitioning) return;
+          if (Math.round(galleryTarget) !== idx) {
+            snapGalleryTo(idx);
+            return;
+          }
+          if (!essay.ready) {
+            card.classList.remove("shake");
+            void card.offsetWidth;
+            card.classList.add("shake");
+            showToast(`「${essay.num}」尚未落笔，留给往后的时光`);
+            return;
+          }
+          expandCurtainToCover(idx, card);
+        });
+        els.curtainStage.appendChild(card);
+        curtainCards.push(card);
+      });
+
+      // Build drawer index list
+      els.drawerIndex.innerHTML = `<div class="drawer-index-title">目录</div>`;
+      ESSAYS.forEach((essay, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "drawer-index-item" + (essay.ready ? "" : " pending");
+        btn.innerHTML = `<span>${essay.num}　${essay.cardTitle}</span><span style="font-size:0.8rem;color:var(--ink-muted)">${essay.tag}</span>`;
+        btn.addEventListener("click", () => {
+          closePrefaceDrawer();
+          if (essay.ready) {
+            snapGalleryTo(idx);
+            setTimeout(() => {
+              if (state.view === "gallery" && curtainCards[idx]) {
+                expandCurtainToCover(idx, curtainCards[idx]);
+              }
+            }, 260);
+          } else {
+            snapGalleryTo(idx);
+          }
+        });
+        els.drawerIndex.appendChild(btn);
+      });
+
+      arcTotalLen = els.arcProgress.getTotalLength();
+      els.arcProgress.style.strokeDasharray = `${arcTotalLen * 0.34} ${arcTotalLen}`;
+      updateGalleryHUD(0, true);
+    }
+
+    function clampGallery(val) {
+      return Math.max(0, Math.min(ESSAYS.length - 1, val));
+    }
+
+    function snapGalleryTo(idx) {
+      galleryTarget = clampGallery(Math.round(idx));
+      updateGalleryHUD(galleryTarget, false);
+    }
+
+    function updateGalleryHUD(idx, immediate) {
+      const clamped = Math.max(0, Math.min(ESSAYS.length - 1, Math.round(idx)));
+      const essay = ESSAYS[clamped];
+      els.pillPrevBtn.disabled = clamped <= 0;
+      els.pillNextBtn.disabled = clamped >= ESSAYS.length - 1;
+
+      if (immediate) {
+        gallerySnapped = clamped;
+        els.pillTitleText.textContent = essay.pillTitle;
+      } else if (clamped !== gallerySnapped) {
+        const dir = clamped > gallerySnapped ? 1 : -1;
+        gallerySnapped = clamped;
+        els.pillTitleText.style.opacity = "0";
+        els.pillTitleText.style.transform = `translateY(${dir * -12}px)`;
+        setTimeout(() => {
+          els.pillTitleText.textContent = essay.pillTitle;
+          els.pillTitleText.style.transition = "none";
+          els.pillTitleText.style.transform = `translateY(${dir * 12}px)`;
+          void els.pillTitleText.offsetWidth;
+          els.pillTitleText.style.transition = "";
+          els.pillTitleText.style.opacity = "1";
+          els.pillTitleText.style.transform = "translateY(0)";
+        }, 130);
+      }
+
+      // Sync subtle backdrop mood on gallery hover/selection
+      if (state.view === "gallery") {
+        const toneScene = essay.tone === "wind" ? "wind" : (essay.tone === "evening" ? "evening" : "gallery");
+        setScene(toneScene);
+      }
+    }
+
+    function renderCurtainTransforms() {
+      const maxIdx = Math.max(1, ESSAYS.length - 1);
+      const spacing = Math.min(window.innerWidth * 0.72, 740);
+      const velocity = Math.abs(galleryTarget - galleryPos);
+
+      curtainCards.forEach((card, i) => {
+        const offset = i - galleryPos;
+        const absOff = Math.abs(offset);
+        const tx = offset * spacing;
+        const tz = -absOff * 165;
+        const rotY = Math.max(-28, Math.min(28, -offset * 16));
+        const scale = Math.max(0.82, 1 - absOff * 0.11);
+        const opacity = Math.max(0.28, 1 - absOff * 0.42);
+        const blurPx = Math.min(2.4, velocity * 1.8) + (absOff > 0.35 ? Math.min(1.6, absOff * 0.8) : 0);
+
+        card.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : "none";
+        card.style.zIndex = String(20 - Math.round(absOff * 5));
+        card.classList.toggle("is-center", absOff < 0.35);
+      });
+
+      // Update curved SVG arc highlight smoothly
+      const ratio = galleryPos / maxIdx;
+      const segLen = arcTotalLen * 0.34;
+      const offsetArc = -(ratio * (arcTotalLen - segLen));
+      els.arcProgress.style.strokeDashoffset = offsetArc.toFixed(2);
+    }
+
+    function tickGalleryLoop() {
+      if (state.view === "gallery") {
+        const easeFactor = isDragging ? 0.22 : 0.10;
+        galleryPos += (galleryTarget - galleryPos) * easeFactor;
+        if (Math.abs(galleryTarget - galleryPos) < 0.0008) {
+          galleryPos = galleryTarget;
+        }
+        renderCurtainTransforms();
+      }
+      requestAnimationFrame(tickGalleryLoop);
+    }
+
+    // Pointer drag / swipe on curtain stage
+    els.curtainStage.addEventListener("pointerdown", (e) => {
+      if (state.view !== "gallery" || state.drawerOpen || state.transitioning) return;
+      isDragging = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartTarget = galleryTarget;
+      els.curtainStage.classList.add("grabbing");
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      const stepPx = Math.min(window.innerWidth * 0.62, 540);
+      const raw = dragStartTarget - dx / stepPx;
+      // Soft rubber-band resistance at edges
+      if (raw < 0) galleryTarget = raw * 0.25;
+      else if (raw > ESSAYS.length - 1) galleryTarget = (ESSAYS.length - 1) + (raw - (ESSAYS.length - 1)) * 0.25;
+      else galleryTarget = raw;
+      updateGalleryHUD(galleryTarget, false);
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      els.curtainStage.classList.remove("grabbing");
+      snapGalleryTo(galleryTarget);
+      setTimeout(() => { dragMoved = false; }, 60);
+    });
+
+    // Mouse wheel scrubbing in gallery mode
+    els.curtainStage.addEventListener("wheel", (e) => {
+      if (state.view !== "gallery" || state.drawerOpen || state.transitioning) return;
+      e.preventDefault();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      galleryTarget = Math.max(-0.2, Math.min(ESSAYS.length - 0.8, galleryTarget + delta * 0.0022));
+      updateGalleryHUD(galleryTarget, false);
+      clearTimeout(wheelSnapTimer);
+      wheelSnapTimer = setTimeout(() => snapGalleryTo(galleryTarget), 140);
+    }, { passive: false });
+
+    els.pillPrevBtn.addEventListener("click", () => snapGalleryTo(gallerySnapped - 1));
+    els.pillNextBtn.addEventListener("click", () => snapGalleryTo(gallerySnapped + 1));
+
+    /* ========================================
+       PREFACE DRAWER (序)
+       ======================================== */
+    function openPrefaceDrawer() {
+      state.drawerOpen = true;
+      els.prefaceBtn.classList.add("open");
+      els.prefaceBtn.setAttribute("aria-expanded", "true");
+      els.drawerBackdrop.classList.add("open");
+      els.prefaceDrawer.classList.add("open");
+    }
+    function closePrefaceDrawer() {
+      state.drawerOpen = false;
+      els.prefaceBtn.classList.remove("open");
+      els.prefaceBtn.setAttribute("aria-expanded", "false");
+      els.drawerBackdrop.classList.remove("open");
+      els.prefaceDrawer.classList.remove("open");
+    }
+    els.prefaceBtn.addEventListener("click", () => {
+      if (state.drawerOpen) closePrefaceDrawer();
+      else openPrefaceDrawer();
+    });
+    els.drawerCloseBtn.addEventListener("click", closePrefaceDrawer);
+    els.drawerBackdrop.addEventListener("click", closePrefaceDrawer);
+
+    /* ========================================
+       CURTAIN EXPAND & FOLD TRANSITIONS
+       ======================================== */
+    function expandCurtainToCover(essayIdx, cardEl) {
+      if (state.transitioning) return;
+      state.transitioning = true;
+      state.essayIndex = essayIdx;
+      closePrefaceDrawer();
+
+      if (reduceMotion || !cardEl) {
+        state.transitioning = false;
+        showCover(true);
+        return;
+      }
+
+      const rect = cardEl.getBoundingClientRect();
+      const veil = els.expandVeil;
+      veil.style.transition = "none";
+      veil.style.display = "block";
+      veil.style.left = `${rect.left}px`;
+      veil.style.top = `${rect.top}px`;
+      veil.style.width = `${rect.width}px`;
+      veil.style.height = `${rect.height}px`;
+      veil.style.borderRadius = "18px";
+      veil.style.opacity = "0.96";
+
+      els.galleryView.classList.add("fading-out");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          veil.style.transition = "left 0.56s cubic-bezier(0.22,1,0.36,1), top 0.56s cubic-bezier(0.22,1,0.36,1), width 0.56s cubic-bezier(0.22,1,0.36,1), height 0.56s cubic-bezier(0.22,1,0.36,1), border-radius 0.56s cubic-bezier(0.22,1,0.36,1), opacity 0.36s ease";
+          veil.style.left = "0px";
+          veil.style.top = "0px";
+          veil.style.width = "100vw";
+          veil.style.height = "100dvh";
+          veil.style.borderRadius = "0px";
+          veil.style.opacity = "1";
+        });
+      });
+
+      setTimeout(() => {
+        showCover(true);
+        veil.style.transition = "opacity 0.38s ease";
+        veil.style.opacity = "0";
+        setTimeout(() => {
+          veil.style.display = "none";
+          els.galleryView.classList.remove("fading-out");
+          state.transitioning = false;
+        }, 380);
+      }, 520);
+    }
+
+    function foldCoverBackToGallery() {
+      if (state.transitioning) return;
+      if (reduceMotion) {
+        showGallery(true);
+        return;
+      }
+      state.transitioning = true;
+
+      // Measure target centered card geometry cleanly
+      const targetW = Math.min(window.innerWidth * (window.innerWidth <= 640 ? 0.82 : 0.74), 660);
+      const targetH = Math.max(window.innerWidth <= 640 ? 300 : 330, Math.min(window.innerHeight * (window.innerWidth <= 640 ? 0.52 : 0.56), window.innerWidth <= 640 ? 390 : 450));
+      const targetL = (window.innerWidth - targetW) / 2;
+      const targetT = (window.innerHeight - targetH) / 2;
+
+      const veil = els.expandVeil;
+      veil.style.transition = "none";
+      veil.style.display = "block";
+      veil.style.left = "0px";
+      veil.style.top = "0px";
+      veil.style.width = "100vw";
+      veil.style.height = "100dvh";
+      veil.style.borderRadius = "0px";
+      veil.style.opacity = "0.96";
+
+      galleryPos = state.essayIndex;
+      galleryTarget = state.essayIndex;
+      showGallery(true);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          veil.style.transition = "left 0.52s cubic-bezier(0.22,1,0.36,1), top 0.52s cubic-bezier(0.22,1,0.36,1), width 0.52s cubic-bezier(0.22,1,0.36,1), height 0.52s cubic-bezier(0.22,1,0.36,1), border-radius 0.52s cubic-bezier(0.22,1,0.36,1), opacity 0.42s ease";
+          veil.style.left = `${targetL}px`;
+          veil.style.top = `${targetT}px`;
+          veil.style.width = `${targetW}px`;
+          veil.style.height = `${targetH}px`;
+          veil.style.borderRadius = "18px";
+          veil.style.opacity = "0";
+        });
+      });
+
+      setTimeout(() => {
+        veil.style.display = "none";
+        state.transitioning = false;
+      }, 540);
+    }
+
+    /* ========================================
+       EDGE-BIASED CANVAS PARTICLES
        ======================================== */
     const canvas = document.getElementById("ambientCanvas");
     const ctx = canvas.getContext("2d");
@@ -1429,9 +2142,7 @@
       if (cw < 760) return 0.58;
       const centerDist = Math.abs(x - cw / 2);
       const safeHalf = Math.min(cw * 0.31, 350);
-      if (centerDist < safeHalf) {
-        return 0.24 + 0.76 * (centerDist / safeHalf);
-      }
+      if (centerDist < safeHalf) return 0.24 + 0.76 * (centerDist / safeHalf);
       return 1;
     }
 
@@ -1502,13 +2213,12 @@
     }
 
     /* ========================================
-       APP LOGIC & MISTY SCROLL REVEAL
+       ESSAY READER & MISTY SCROLL REVEAL
        ======================================== */
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
       const icon = state.theme === "dark" ? ICON_SUN : ICON_MOON;
-      els.themeBtn.innerHTML = icon;
-      els.coverThemeBtn.innerHTML = icon;
+      [els.themeBtn, els.coverThemeBtn, els.galleryThemeBtn].forEach((b) => { b.innerHTML = icon; });
       localStorage.setItem("huigan_theme", state.theme);
     }
 
@@ -1518,9 +2228,12 @@
       localStorage.setItem("huigan_size", state.size);
     }
 
-    function buildStaticNavs() {
+    function hydrateEssayChrome(essay) {
+      els.coverEpigraph.innerHTML = essay.epigraphLines.join("<br />");
+      els.colophonDedication.innerHTML = essay.dedicationLines.join("<br />");
+
       els.actNav.innerHTML = "";
-      STORY.acts.forEach((act) => {
+      essay.acts.forEach((act) => {
         const btn = document.createElement("button");
         btn.className = "act-nav-btn";
         btn.textContent = act.title;
@@ -1530,7 +2243,7 @@
       });
 
       els.coverChapters.innerHTML = "";
-      STORY.acts.forEach((act, idx) => {
+      essay.acts.forEach((act, idx) => {
         const btn = document.createElement("button");
         btn.className = "cover-ch-btn";
         btn.textContent = act.title;
@@ -1539,7 +2252,7 @@
           goToPage(act.firstPage);
         });
         els.coverChapters.appendChild(btn);
-        if (idx < STORY.acts.length - 1) {
+        if (idx < essay.acts.length - 1) {
           const dot = document.createElement("span");
           dot.className = "cover-dot";
           dot.textContent = "·";
@@ -1548,7 +2261,7 @@
       });
 
       els.epRail.innerHTML = "";
-      STORY.episodes.forEach((ep) => {
+      (essay.episodes || []).forEach((ep) => {
         const btn = document.createElement("button");
         btn.className = "ep-btn";
         btn.textContent = ep.label;
@@ -1564,7 +2277,8 @@
         return;
       }
       els.progressTrack.classList.add("visible");
-      const total = STORY.pages.length;
+      const essay = currentEssay();
+      const total = essay.pages.length;
       const scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const intra = Math.min(1, Math.max(0, window.scrollY / scrollMax));
       const pct = ((state.pageIndex + (scrollMax <= 2 ? 1 : intra)) / total) * 100;
@@ -1607,10 +2321,7 @@
             batchIdx++;
           }
         });
-      }, {
-        threshold: 0.08,
-        rootMargin: "0px 0px -6% 0px"
-      });
+      }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -1631,29 +2342,58 @@
       });
     }
 
+    function showGallery(pushHash = true) {
+      state.view = "gallery";
+      document.body.classList.add("gallery-lock");
+      els.galleryView.classList.remove("hidden", "fading-out");
+      els.coverView.classList.add("hidden");
+      els.readerView.classList.add("hidden");
+      els.topbar.classList.add("hidden");
+      els.progressTrack.classList.remove("visible");
+
+      const essay = ESSAYS[gallerySnapped] || ESSAYS[0];
+      setScene(essay.tone === "wind" ? "wind" : (essay.tone === "evening" ? "evening" : "gallery"));
+      renderCurtainTransforms();
+
+      if (pushHash && location.hash !== "" && location.hash !== "#gallery") {
+        history.pushState(null, "", "#gallery");
+      }
+      document.title = "随笔录";
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
     function showCover(pushHash = true) {
+      const essay = currentEssay();
+      hydrateEssayChrome(essay);
       state.view = "cover";
+      document.body.classList.remove("gallery-lock");
       setScene("cover");
+      els.galleryView.classList.add("hidden");
       els.coverView.classList.remove("hidden");
       els.readerView.classList.add("hidden");
       els.topbar.classList.add("hidden");
       els.progressTrack.classList.remove("visible");
 
-      if (pushHash && location.hash !== "#cover") {
-        history.replaceState(null, "", "#cover");
+      if (pushHash) {
+        const target = `#${essay.id}/cover`;
+        if (location.hash !== target) history.pushState(null, "", target);
       }
-      document.title = "咖啡 · 旧夏 · 远风 · 回甘";
+      document.title = `${essay.pillTitle} — 随笔录`;
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function goToPage(idx, pushHash = true) {
-      if (idx < 0 || idx >= STORY.pages.length) return;
+      const essay = currentEssay();
+      if (idx < 0 || idx >= essay.pages.length) return;
+      hydrateEssayChrome(essay);
       state.view = "page";
       state.pageIndex = idx;
+      document.body.classList.remove("gallery-lock");
 
-      const pg = STORY.pages[idx];
+      const pg = essay.pages[idx];
       setScene(pg.scene);
 
+      els.galleryView.classList.add("hidden");
       els.coverView.classList.add("hidden");
       els.readerView.classList.remove("hidden");
       els.topbar.classList.remove("hidden", "quiet", "scrolled");
@@ -1670,7 +2410,7 @@
         b.classList.toggle("active", Number(b.dataset.act) === pg.actIndex);
       });
 
-      if (pg.actIndex === 1) {
+      if (pg.actIndex === 1 && essay.episodes && essay.episodes.length) {
         els.epRail.classList.remove("hidden");
         els.epRail.querySelectorAll(".ep-btn").forEach((b) => {
           b.classList.toggle("active", Number(b.dataset.ep) === pg.epIndex);
@@ -1713,37 +2453,31 @@
       if (idx === 0) {
         els.prevBtn.textContent = "← 回到封面";
       } else {
-        const prevPg = STORY.pages[idx - 1];
-        if (prevPg.actIndex === pg.actIndex && prevPg.subTitle) {
-          els.prevBtn.textContent = `← ${prevPg.subTitle}`;
-        } else {
-          els.prevBtn.textContent = `← ${prevPg.actTitle}`;
-        }
+        const prevPg = essay.pages[idx - 1];
+        els.prevBtn.textContent = (prevPg.actIndex === pg.actIndex && prevPg.subTitle)
+          ? `← ${prevPg.subTitle}`
+          : `← ${prevPg.actTitle}`;
       }
 
-      if (idx === STORY.pages.length - 1) {
+      if (idx === essay.pages.length - 1) {
         els.nextBtn.textContent = "回到封面";
       } else {
-        const nextPg = STORY.pages[idx + 1];
-        if (nextPg.actIndex === pg.actIndex && nextPg.subTitle) {
-          els.nextBtn.textContent = `${nextPg.subTitle} →`;
-        } else {
-          els.nextBtn.textContent = `下一幕 · ${nextPg.actTitle} →`;
-        }
+        const nextPg = essay.pages[idx + 1];
+        els.nextBtn.textContent = (nextPg.actIndex === pg.actIndex && nextPg.subTitle)
+          ? `${nextPg.subTitle} →`
+          : `下一幕 · ${nextPg.actTitle} →`;
       }
 
       els.pagerMeta.textContent = pg.subTitle
-        ? `${pg.actTitle} · ${pg.epIndex + 1} / ${STORY.episodes.length}`
+        ? `${pg.actTitle} · ${pg.epIndex + 1} / ${essay.episodes.length}`
         : `${pg.actNum}`;
 
       const pageLabel = pg.subTitle ? `${pg.actTitle} · ${pg.subTitle}` : pg.actTitle;
-      document.title = `${pageLabel}`;
+      document.title = `${pageLabel} — 随笔录`;
 
       if (pushHash) {
-        const targetHash = `#${pg.id}`;
-        if (location.hash !== targetHash) {
-          history.pushState(null, "", targetHash);
-        }
+        const target = `#${essay.id}/${pg.id}`;
+        if (location.hash !== target) history.pushState(null, "", target);
       }
 
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1751,6 +2485,7 @@
       requestAnimationFrame(updateProgress);
     }
 
+    /* Scroll handling */
     let lastScrollY = 0;
     window.addEventListener("scroll", () => {
       if (state.view !== "page") return;
@@ -1772,16 +2507,15 @@
       state.theme = state.theme === "dark" ? "light" : "dark";
       applyTheme();
     }
-    els.themeBtn.addEventListener("click", toggleTheme);
-    els.coverThemeBtn.addEventListener("click", toggleTheme);
+    [els.themeBtn, els.coverThemeBtn, els.galleryThemeBtn].forEach((b) => b.addEventListener("click", toggleTheme));
 
     els.sizeBtn.addEventListener("click", () => {
-      const next = SIZES[(SIZES.indexOf(state.size) + 1) % SIZES.length];
-      state.size = next;
+      state.size = SIZES[(SIZES.indexOf(state.size) + 1) % SIZES.length];
       applySize();
       requestAnimationFrame(updateProgress);
     });
 
+    els.coverBackBtn.addEventListener("click", foldCoverBackToGallery);
     els.brandBtn.addEventListener("click", () => showCover(true));
     els.openBookBtn.addEventListener("click", () => {
       if (!bgmPlaying && !bgmUserPaused) startBgm();
@@ -1793,24 +2527,41 @@
       else goToPage(state.pageIndex - 1);
     });
     els.nextBtn.addEventListener("click", () => {
-      if (state.pageIndex === STORY.pages.length - 1) showCover(true);
+      const essay = currentEssay();
+      if (state.pageIndex === essay.pages.length - 1) showCover(true);
       else goToPage(state.pageIndex + 1);
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (state.drawerOpen) {
+        if (e.key === "Escape") closePrefaceDrawer();
+        return;
+      }
+      if (state.view === "gallery") {
+        if (e.key === "ArrowLeft") snapGalleryTo(gallerySnapped - 1);
+        else if (e.key === "ArrowRight") snapGalleryTo(gallerySnapped + 1);
+        else if (e.key === "Enter") {
+          const essay = ESSAYS[gallerySnapped];
+          if (essay && essay.ready) expandCurtainToCover(gallerySnapped, curtainCards[gallerySnapped]);
+        }
+        return;
+      }
       if (state.view === "cover") {
         if (e.key === "Enter" || e.key === "ArrowRight") {
           if (!bgmPlaying && !bgmUserPaused) startBgm();
           goToPage(0);
+        } else if (e.key === "Escape" || e.key === "ArrowLeft") {
+          foldCoverBackToGallery();
         }
         return;
       }
+      const essay = currentEssay();
       if (e.key === "ArrowLeft") {
         if (state.pageIndex === 0) showCover(true);
         else goToPage(state.pageIndex - 1);
       } else if (e.key === "ArrowRight") {
-        if (state.pageIndex < STORY.pages.length - 1) goToPage(state.pageIndex + 1);
+        if (state.pageIndex < essay.pages.length - 1) goToPage(state.pageIndex + 1);
       } else if (e.key === "Escape") {
         showCover(true);
       }
@@ -1818,29 +2569,60 @@
 
     function syncFromHash() {
       const h = location.hash.replace(/^#/, "");
-      if (!h || h === "cover") {
+      if (!h || h === "gallery") {
+        showGallery(false);
+        return;
+      }
+      if (h === "cover") {
+        state.essayIndex = 0;
         showCover(false);
         return;
       }
-      const idx = STORY.pages.findIndex((p) => p.id === h);
-      if (idx >= 0) goToPage(idx, false);
-      else showCover(false);
+      if (h.includes("/")) {
+        const [eId, pId] = h.split("/");
+        const eIdx = ESSAYS.findIndex((x) => x.id === eId && x.ready);
+        if (eIdx >= 0) {
+          state.essayIndex = eIdx;
+          galleryPos = eIdx;
+          galleryTarget = eIdx;
+          if (!pId || pId === "cover") {
+            showCover(false);
+            return;
+          }
+          const pIdx = ESSAYS[eIdx].pages.findIndex((p) => p.id === pId);
+          if (pIdx >= 0) {
+            goToPage(pIdx, false);
+            return;
+          }
+        }
+      }
+      // Backward compat with #act1 etc.
+      const legacyIdx = ESSAYS[0].pages.findIndex((p) => p.id === h);
+      if (legacyIdx >= 0) {
+        state.essayIndex = 0;
+        goToPage(legacyIdx, false);
+        return;
+      }
+      showGallery(false);
     }
+
     window.addEventListener("hashchange", syncFromHash);
     window.addEventListener("resize", () => {
       resizeCanvas();
       resetParticlesForScene(state.scene);
+      if (state.view === "gallery") renderCurtainTransforms();
     });
 
     // Init
     resizeCanvas();
-    buildStaticNavs();
+    buildGalleryCurtains();
     applyTheme();
     applySize();
     renderMusicButtons();
     syncFromHash();
     resetParticlesForScene(state.scene);
     requestAnimationFrame(tickParticles);
+    requestAnimationFrame(tickGalleryLoop);
     tryAutoplayOnLoad();
   </script>
 </body>
