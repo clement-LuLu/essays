@@ -85,6 +85,16 @@
       --orb2-color: rgba(212, 124, 68, 0.38);
       --orb3-color: rgba(154, 114, 96, 0.26);
     }
+    [data-scene="twilight"] {
+      --accent: #B85845;
+      --accent-line: rgba(184, 88, 69, 0.34);
+      --bg-hover: rgba(184, 88, 69, 0.08);
+      --orb1-color: rgba(104, 148, 212, 0.44);
+      --orb2-color: rgba(238, 146, 116, 0.48);
+      --orb3-color: rgba(216, 166, 198, 0.34);
+      --twilight-sky: rgba(88, 130, 186, 0.32);
+      --twilight-vermilion: rgba(184, 88, 69, 0.28);
+    }
 
     /* Night theme */
     [data-theme="dark"] {
@@ -139,6 +149,16 @@
       --orb1-color: rgba(232, 162, 88, 0.34);
       --orb2-color: rgba(196, 114, 64, 0.28);
       --orb3-color: rgba(148, 102, 74, 0.18);
+    }
+    [data-theme="dark"][data-scene="twilight"] {
+      --accent: #D98572;
+      --accent-line: rgba(217, 133, 114, 0.36);
+      --bg-hover: rgba(217, 133, 114, 0.10);
+      --orb1-color: rgba(74, 116, 182, 0.34);
+      --orb2-color: rgba(220, 118, 92, 0.30);
+      --orb3-color: rgba(164, 116, 168, 0.22);
+      --twilight-sky: rgba(146, 184, 232, 0.28);
+      --twilight-vermilion: rgba(226, 140, 118, 0.28);
     }
 
     [data-size="sm"] { --font-size: 19px; }
@@ -349,6 +369,57 @@
     .wind-stream.w4 { stroke-dasharray: 290 1520; animation-duration: 13.5s; animation-delay: -1.8s; }
 
     [data-scene="evening"] .ornament-evening { opacity: 1; }
+    [data-scene="twilight"] .ornament-twilight { opacity: 1; }
+    .twilight-sky-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .meteor-arc {
+      stroke: var(--twilight-sky, rgba(92, 134, 190, 0.32));
+      stroke-dasharray: 180 1200;
+      stroke-dashoffset: 1380;
+      animation: meteorGlide 11s ease-in-out infinite;
+    }
+    .meteor-arc.m2 {
+      stroke: var(--twilight-vermilion, rgba(184, 88, 69, 0.28));
+      stroke-dasharray: 120 1260;
+      animation-duration: 14s;
+      animation-delay: -5.4s;
+    }
+    .twilight-breeze {
+      stroke: var(--twilight-vermilion, rgba(184, 88, 69, 0.24));
+      stroke-dasharray: 380 1400;
+      stroke-dashoffset: 1780;
+      animation: windFlow 13s linear infinite;
+    }
+    .twilight-breeze.b2 {
+      stroke: var(--twilight-sky, rgba(92, 134, 190, 0.24));
+      animation-duration: 16s;
+      animation-delay: -6.5s;
+    }
+    .twilight-star {
+      fill: var(--twilight-vermilion, rgba(184, 88, 69, 0.36));
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starPulse 5.8s ease-in-out infinite alternate;
+    }
+    .twilight-star.s2 {
+      fill: var(--twilight-sky, rgba(92, 134, 190, 0.40));
+      animation-delay: -2.4s;
+      animation-duration: 7.2s;
+    }
+    @keyframes meteorGlide {
+      0% { stroke-dashoffset: 1380; opacity: 0; }
+      14% { opacity: 0.92; }
+      65% { opacity: 0.55; }
+      100% { stroke-dashoffset: -240; opacity: 0; }
+    }
+    @keyframes starPulse {
+      0% { opacity: 0.24; transform: scale(0.82); }
+      100% { opacity: 0.88; transform: scale(1.16); }
+    }
     .bokeh-dot {
       position: absolute;
       border-radius: 50%;
@@ -600,6 +671,11 @@
     }
 
     /* Subtle gallery mood tint without resetting canvas particles */
+    [data-scene="gallery"][data-gallery-tone="twilight"] {
+      --orb1-color: rgba(104, 148, 212, 0.44);
+      --orb2-color: rgba(238, 146, 116, 0.46);
+      --orb3-color: rgba(216, 166, 198, 0.32);
+    }
     [data-scene="gallery"][data-gallery-tone="wind"] {
       --orb1-color: rgba(126, 168, 202, 0.44);
       --orb2-color: rgba(164, 180, 202, 0.32);
@@ -609,6 +685,11 @@
       --orb1-color: rgba(236, 174, 98, 0.48);
       --orb2-color: rgba(206, 128, 76, 0.32);
       --orb3-color: rgba(162, 124, 104, 0.24);
+    }
+    [data-theme="dark"][data-scene="gallery"][data-gallery-tone="twilight"] {
+      --orb1-color: rgba(74, 116, 182, 0.32);
+      --orb2-color: rgba(220, 118, 92, 0.28);
+      --orb3-color: rgba(164, 116, 168, 0.20);
     }
     [data-theme="dark"][data-scene="gallery"][data-gallery-tone="wind"] {
       --orb1-color: rgba(108, 152, 188, 0.28);
@@ -702,6 +783,19 @@
       background:
         radial-gradient(circle at 86% 14%, rgba(232, 178, 108, 0.28) 0%, transparent 52%),
         radial-gradient(circle at 12% 88%, rgba(164, 112, 68, 0.16) 0%, transparent 50%);
+    }
+    .curtain-card[data-tone="twilight"] .curtain-wash {
+      background:
+        radial-gradient(circle at 86% 14%, rgba(108, 152, 214, 0.26) 0%, transparent 54%),
+        radial-gradient(circle at 14% 86%, rgba(238, 146, 116, 0.28) 0%, transparent 54%),
+        radial-gradient(circle at 52% 46%, rgba(214, 166, 198, 0.12) 0%, transparent 60%);
+    }
+    .curtain-card[data-tone="twilight"].is-center:not(.is-placeholder):hover {
+      border-color: rgba(184, 88, 69, 0.34);
+      box-shadow: 0 34px 82px rgba(154, 78, 66, 0.16), 0 0 0 1px rgba(184, 88, 69, 0.22), 0 6px 20px rgba(72, 50, 32, 0.06);
+    }
+    .curtain-card[data-tone="twilight"] .curtain-rule {
+      background: rgba(184, 88, 69, 0.34);
     }
     .curtain-card[data-tone="wind"] .curtain-wash {
       background:
@@ -1163,6 +1257,13 @@
       gap: 0.7rem;
       margin-bottom: 3.4rem;
     }
+    .cover-sub-meta {
+      font-size: 0.94rem;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: var(--ink-muted);
+    }
+    .act-nav.hidden { display: none; }
     .cover-ch-btn {
       background: none;
       border: none;
@@ -1443,7 +1544,7 @@
     @media (prefers-reduced-motion: reduce) {
       .cover, .chapter-head, .ambient-orb, .leaf-branch-svg, .leaf-sprig-left,
       .coffee-ring-svg, .steam-path, .sunbeam-wrap, .summer-leaf-svg,
-      .wind-stream, .bokeh-dot {
+      .wind-stream, .bokeh-dot, .meteor-arc, .twilight-breeze, .twilight-star {
         animation: none !important;
       }
       .reveal-item, .mask-inner, .rule-grow-x, .rule-grow-y, .hud-enter {
@@ -1524,6 +1625,18 @@
       <div class="bokeh-dot k5"></div>
       <div class="bokeh-dot k6"></div>
     </div>
+
+    <div class="scene-ornament ornament-twilight">
+      <svg class="twilight-sky-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="meteor-arc" d="M1480 40 C1240 120, 1020 215, 760 355" stroke-width="1.45" stroke-linecap="round"/>
+        <path class="meteor-arc m2" d="M1420 118 C1220 190, 1040 278, 860 382" stroke-width="1.0" stroke-linecap="round"/>
+        <path class="twilight-breeze" d="M-140 720 C240 650, 560 790, 960 695 C1210 635, 1370 690, 1580 635" stroke-width="1.35" stroke-linecap="round"/>
+        <path class="twilight-breeze b2" d="M-120 778 C280 715, 620 835, 1020 748 C1260 696, 1390 740, 1580 692" stroke-width="0.95" stroke-linecap="round"/>
+        <path class="twilight-star" d="M1230 138 L1232 146 L1240 148 L1232 150 L1230 158 L1228 150 L1220 148 L1228 146 Z"/>
+        <path class="twilight-star s2" d="M196 196 L197.5 202 L203.5 203.5 L197.5 205 L196 211 L194.5 205 L188.5 203.5 L194.5 202 Z"/>
+        <path class="twilight-star" d="M1318 272 L1319.2 276.5 L1323.5 277.8 L1319.2 279 L1318 283.5 L1316.8 279 L1312.5 277.8 L1316.8 276.5 Z"/>
+      </svg>
+    </div>
   </div>
 
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
@@ -1594,7 +1707,7 @@
       </div>
       <div class="drawer-index" id="drawerIndex"></div>
     </div>
-    <div class="drawer-foot">已收录 1 篇 · 持续记录中</div>
+    <div class="drawer-foot" id="drawerFoot">已收录 2 篇 · 持续记录中</div>
   </aside>
 
   <!-- ========================================
@@ -1653,7 +1766,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const DATA = {"essays": [{"id": "essay-1", "num": "序一", "tag": "短篇", "pillTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardExcerpt": "关于小镇的夏天、远方的风，与灯火里的重逢。", "tone": "cafe", "ready": true, "bgm": {"src": "./bgm.mp3", "title": "卡农"}, "epigraphLines": ["我们走了很远，才终于敢回头。", "原来长大，是与年少的自己重逢。"], "dedicationLines": ["献给每天都能见到的你，", "愿往后余生，灯火常暖，晚风如常。"], "pages": [{"id": "act1", "actIndex": 0, "actNum": "第一幕", "actTitle": "咖啡", "subTitle": null, "scene": "cafe", "paras": ["咖啡馆总是很静谧。", "他将二人的外套叠好，放在旁边的空椅上，坐下后，很自然地牵起了她的手。", "安稳其实是一件很具体的事情，具体到每天都能见到她，具体到只要像现在这样，在温柔的空气里并肩依偎，掌心贴着掌心，时间仿佛就会慢下来。", "桌上的光影被窗外的树叶切得细碎。", "她空着的另一只手在手机屏幕上划动，正琢磨着晚上去吃什么。每个周末出去痛痛快快地吃上一顿，早已成了两人之间不成文的约定。她偶尔偏过头问他吃不吃火锅，要不要提前取号，眉眼间总带着几分商量的笑意。", "他大多时候只是说好。吃什么其实已经没那么重要了，重要的是推开门以后，傍晚的路灯一盏盏亮起来，将两个人的身影拉得很长。", "趁她低头看菜单的间隙，他端起桌上那杯已经温下来的咖啡，轻轻抿了一口。", "淡淡的苦味先在舌尖散开，随后被温和的香气慢慢托住。顺着喉咙咽下时，胸口也浮起一点踏实的暖意。杯壁贴着指腹，不烫，刚刚好。", "他看着杯沿那一圈浅浅的褐色痕迹，忽然有些走神。", "他已经很久没有这样平静地想起从前了。甚至有些记不清，自己第一次喝咖啡究竟是什么时候。那些说过的话、走过的路、遇见的人，都渐渐在时间里失去了原本的模样，唯独当时的那份情绪，仍像潮湿的空气，漫过心头，久久不散。", "以前的他总是在赶路，好像只要停下来回头看一眼，向前的脚步就会慢下来。", "直到此刻，手心里还留着她的温度，唇齿间还残留着咖啡温和的苦味，他才忽然想起，那个最早开始喝咖啡的年纪。", "或许，他就是从那时起，慢慢习惯了咖啡的味道。"]}, {"id": "act2-0", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "序", "epIndex": 0, "scene": "summer-noon", "paras": ["小镇的少年时代，是被一轮又一轮铃声切得极细的慢时光。", "日子就像缓缓流淌的河，绕过教室的门窗，穿过细长的走廊，又在铺开的一张张试卷间悄然分叉。", "每天都会有新的期待，但似乎又像昨天那样重演。风从窗外轻轻吹来，吹起一页页无人留意的诗篇，似乎在诉说着那苦涩的眷恋。", "那时候总觉得日子过得太慢，慢到一个普通的午后都没有尽头。"]}, {"id": "act2-1", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "午后", "epIndex": 1, "scene": "summer-noon", "paras": ["课桌窄得可怜，堆叠的书和做过的旧卷围在四周，像一座少年心里的大山。他把脸埋进校服袖口，枕着一截被压得发皱的手臂，在教室嘈杂的余音里，试着偷来片刻睡眠。窗外的蝉鸣断断续续，阳光越过窗框，在书页上缓缓移动。", "梦还没有来得及成形，上课铃总是那么绝情，响了一遍又一遍。", "少年抬起头，脸上还留着袖口的褶皱，眼前的黑板已经被午后的光照得发白。困意像一场迟迟不肯散去的雾，沉沉地压在眼皮上，而下一堂课，已经开始等他。", "咖啡似乎就是在那样的午后，悄悄成为了习惯。", "最普通的速溶咖啡，薄薄的一只纸袋，撕开，倒进杯底，再用热水冲开。没有奶，也没有糖。深褐色的液体在杯中慢慢旋开，热气升起来，又很快散在教室的空气里。", "他端起杯子，一口一口喝下去，任由苦涩沿着舌尖蔓延。", "那时还不懂得什么叫品味，也不知道苦涩之后是否真的会有回甘。他只知道这杯微苦的咖啡，能够驱散眼前的困意，好让他重新埋进那些看不完的公式、单词与题目里，继续走过一个又一个漫长的午后。", "后来才发现，青春里有些东西并不是因为喜欢才留下的。只是陪伴得太久，久到多年以后，连那一点苦味，也成了记忆里再也无法复制的温度。"]}, {"id": "act2-2", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "下午", "epIndex": 2, "scene": "summer-breeze", "paras": ["哨声响起，操场很快热闹起来。有人追逐，有人打球，有人趁着难得的空闲，在树荫下说着与考试毫无关系的话。风从操场另一端吹过来，带着夏天特有的燥热，吹动跑道边的树叶，也吹散了教室里积攒了一整周的沉闷。", "他却常常留在楼上。", "教室里只剩下零星几个人。阳光斜斜地落在桌角，静静地陪伴着少年。偶尔能听见楼下传来的笑声，遥远得像另一个世界。他大部分时间都会伏在桌上补觉，但也有时会翻出习题册，继续做那些似乎永远也做不完的题。", "一页又一页。", "写到某个地方，笔尖停顿片刻，窗外的风恰好吹过，卷起桌上的一角草稿纸。少年抬头望了一眼。小镇的屋檐安静地排列在远处，天空很蓝，云走得很慢。", "那时候，他还不知道自己将来会去哪里，也不知道远方究竟有多远。", "只是隐约觉得，眼前的生活不该就是全部。那些写不完的题、背不熟的单词，以及一个又一个被闹钟叫醒的清晨，或许终有一天，会把他送到一个很远的地方。", "少年并没有为此许下什么宏大的愿望。他只是继续低下了头，重新握起了笔。"]}, {"id": "act2-3", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "傍晚", "epIndex": 3, "scene": "summer-dusk", "paras": ["傍晚的铃声响起，晚读声渐渐低了下去，教室又恢复了一如既往的沉寂。远处的天边褪去了最后一点蓝，窗玻璃映着灯光，挽留着白日的最后一点余晖。", "不久，前门便会被轻轻推开。", "老师抱着一摞厚厚的试卷走上讲台，纸页在手中一张张翻动，发出细碎的沙沙声。那声音总是那么的刺耳，像某种准时赴约的雨，一滴一滴落下来，落在桌面，也落在每个人还没来得及松弛的神经上。", "少年似乎已然习惯，自觉地收起了摊开的课本，听着试卷被分发到每一排。窗外的暮色一点点沉下去，教室里的灯一盏接一盏亮起来。那一刻，他偶尔也会想，如果时间能在这里停一会儿就好了。可是，时间永远不会等人，新的试卷永远会如约而至。"]}, {"id": "act2-4", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "深夜", "epIndex": 4, "scene": "summer-night", "paras": ["一天最大的慰藉，莫过于回到温暖的家。", "少年的家里总有那么一盏黄色的灯光，桌上时常摆着刚买的鸡蛋饼，或者一碗热气腾腾的方便面，一旁还摆着洗净切好的水果，安安静静地待在那里。母亲很少问他考了多少分，也不着急催他睡觉，只是平和地坐在一旁，看着他吃上几口。", "那是一天里少有的、不必急着赶往下一件事情的时刻。", "他喜欢戴上耳机，靠在椅背上，暂时放空脑袋，把一天的压抑和苦楚藏进旋律。和弦在耳边缓缓流淌，仿佛窗外那些遥远的风声，带着一点说不清的自由。那时候，世界好像终于从试卷和排名里退了出去，只剩下一盏没有熄灭的灯，和一个不必向任何人解释疲惫的夜晚。", "可他也知道，这样的时间总是很短。", "等碗筷收好，他又回到书桌前。台灯在纸页上投下一圈安静的光，笔尖重新落下。窗外的小镇早已睡去，偶尔有一辆晚归的车从街道尽头驶过，车灯一闪，很快又消失在夜色里。", "指针不知不觉已经过了零点。", "那几年，他似乎总在和睡眠做一场漫长的拉锯。", "明明已经疲惫得睁不开眼，熄灯以后，脑海却依然清醒。白天没有解出的题，尚未揭晓的排名，还有那些被推迟到明天的事情，轮番浮现在黑暗里。夜色最浓的时候，反而有一种奇异的安静，仿佛整个小镇都在期待着一件即将发生、却又无人能够说清的事情。", "他翻过身，又翻回来。", "好不容易等到意识渐渐沉下去，清晨的闹钟却已经响了。", "每次从浅眠中醒来，他都会有一瞬间的恍惚。天还没有完全亮，窗外是薄薄的灰蓝色，昨夜的疲惫仍然留在身体里。他总会想，昨晚要是能再早一点睡着就好了。", "可这样的念头，第二天还是会出现。", "于是少年洗了把脸，又是熟悉的黑咖啡，又是数不清的试卷，日子就像一张张反反复复的草稿纸，写满了，就匆忙翻到下一页。"]}, {"id": "act2-5", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "剧终", "epIndex": 5, "scene": "summer-end", "paras": ["日子就这样被翻了一页又一页，少年也不清楚过了多久，只记得过了很久，很久。", "那天似乎没有天气。没有风，也没有什么特别的光景，一切都平静得像无数个寻常的日子。", "少年答完最后一道题，轻轻合上笔盖。离交卷还有几分钟，他忽然不想再看试卷了，于是抬起头，望向教室的窗外。", "那是他最后一次，隔着这扇熟悉的窗户，望向这个生活了许多年的小镇。", "他原以为自己会很开心的。或许会如释重负，或许会有一种终于逃离漫长岁月的畅快。可真正到了这一刻，心里却意外地平静，甚至有些空落落的。", "窗外的日光一点一点地落下来，落在熟悉的街道，落在远处的屋檐，也落在那些再也不会重来的寻常日子里。", "他望了很久，忽然意识到，原来夜晚真的会结束。", "那些曾经以为望不到头的清晨，那些在困倦中熬过的午后，那些一遍遍写下又擦去的答案，那些咬着牙告诉自己再坚持一天的日子，竟然真的有了尽头。", "多年以后，再回想起那个小镇，很多细节都已经模糊了。", "原来青春并不总是盛大的。", "它也可以是小镇上一个寻常的夏天，是一段漫长到近乎重复的日子，是一个总觉得自己还不够好、却依然认真努力着的少年。", "那时的他并不知道，自己正在经历一生中再也不会有第二次的时光。", "他只知道明天还有课，桌上还有没写完的题，杯子里还剩一点没有喝完的咖啡。他想赶紧到达终点。", "于是他继续低下头，继续向前走。", "而多年以后，当他终于走过那些漫长的路，再偶然想起那个少年，才恍然明白：", "原来那杯没有加糖的黑咖啡，喝下去的从来不只是苦涩。", "还有一个小镇的夏天，一整个不知疲倦的少年时代，和那个曾经以为远方永远不会到来的自己。"]}, {"id": "act3", "actIndex": 2, "actNum": "第三幕", "actTitle": "远风", "subTitle": null, "scene": "wind", "paras": ["大学校园的树比小镇的高，风也似乎自由得多。", "那些曾经被围墙和课桌圈住的日子，终于在一张录取通知书之后，缓缓向远处铺展开来。道路变宽了，天空也变得开阔，陌生的城市里有许多从未见过的街道、灯火和人群。少年终于开始有了自己的时间。", "也是在刚离开家的那一年里，他认真地喜欢上了一个人。", "那是他第一次不再只盯着试卷与远方，而是试着把一颗毫无保留的心，轻轻地交到另外一个人手里。只是少年后来才明白，有些相遇并不是为了抵达圆满。那时的他们都曾认真，只是年少的真诚里，终究掺着太多不成熟。", "他开始期待假期，期待见面，期待那些能够真正触碰到彼此的日子。", "只是两个人的城市隔得太远。", "一年里大多数时候，他们见不到彼此，只能数着日历等寒假，再等暑假。那些被拉长的日子，全被装进一块发亮的手机屏幕里。隔着屏幕，他们分享各自的三餐、天气、琐碎的心情，也分享那些只有彼此才懂的小事。", "后来，许多争吵也从那方寸大小的微光里生了出来。", "隔着几千公里，文字渐渐变得不可靠。没有语气的句子，常常被读出另一种意思；一个迟迟没有到来的回复，也足以让人胡思乱想很久。明明只是极小的一件事，也容易被攒在心底，变成下一次争吵时解不开的结。", "有些夜晚，聊天会在两个人都筋疲力尽时结束。", "屏幕暗下去，房间重新归于寂静。他握着手机，听见窗外偶尔驶过的车辆声，心里像是忽然空出了一小块地方。明明几个小时前还在认真地说着喜欢，到了最后，却连一句好好告别的话都说不完整。", "其实他们谁都没有错。", "没有背叛，也没有刻意的伤害。有的只是两个同样认真、却还不懂得如何跨越距离的年轻人。他想证明自己在意，她也只是在等一份触手可及的安稳。或许命运就是这样，刻意让两条线相交，又让他们终归平行。", "他们曾经以为，足够真诚与喜欢就能让距离变得很近。", "后来才知道，距离并不只存在于地图上。它也藏在没有及时说出口的话里，藏在无法拥抱的时刻里，藏在一个人需要安慰时，另一个人恰好不在身边的那些夜晚。", "那些说不清的矛盾，像一场下不完的细雨，起初只是偶尔打湿衣角，后来却渐渐漫过了整段原本澄澈的喜欢。", "他们也曾努力修补。", "有过争吵后的道歉，有过重新开始的约定，也有过某个瞬间，明明已经很疲惫，却还是舍不得挂断电话。每一次和好，都像是重新把散落的东西拾起来，小心翼翼地放回原处。他们以为只要再耐心一点，再多坚持一会儿，就能重新回到最初的样子。", "可是有些东西，一旦在漫长的等待里积攒了太多失落，便很难再像从前那样轻易地被抚平。", "后来，这段路还是走到了尽头。", "没有歇斯底里的告别，也没有谁真正说清楚了所有的遗憾。只是某一个寻常的夜晚，两个人都疲惫地明白，原来当初认真许下的那些誓言，大概这一生都不会兑现了。", "那天之后，手机依然会亮起，校园里的风也依然照常吹过。食堂的人声、傍晚的树影、宿舍楼下的灯光，都没有因为一段感情的结束而改变。只是他偶尔经过某个熟悉的地方，还是会有一瞬间的恍惚，仿佛下一秒，那个曾经熟悉的名字就会重新出现在屏幕上。", "少年花了好久，才慢慢习惯那些不再需要分享的日子。", "多年后再想起那段时光，他并不觉得当时的自己有多么笨拙，也从未后悔过那样认真地喜欢一个人。", "那时候的他，不过是刚走出试卷的阴影，太过于年轻。", "年轻到以为只要足够真诚，就可以抵过漫长的距离，只要两个人都不放手，所有的问题便总能找到答案；却还没有学会，怎样在爱一个人的同时，也理解她的沉默、她的不安，以及那些与自己不同的期待。", "后来，他终于明白，喜欢一个人和好好爱一个人，原来是两件需要慢慢学会的事。", "只是那时的他不知道。", "他只知道，曾经有一个人，真实地走进过自己的青春。她陪他度过了一段很长的远距离，也让那个习惯独自赶路的少年，第一次认真地期待过另一个人的明天。", "青春大概就是这样吧。", "它让一个人第一次满怀欢喜地走向另一个人，也让他第一次明白，有些相遇并不一定会抵达永远。", "但那些曾经交付出去的真心，并不会因为故事有了结尾，就变得不再珍贵。", "就像大学校园里每年都会落下的叶子，风吹过以后，树仍会重新长出新绿。只是有些季节，终究只能留在记忆里了。", "而那个曾经在小镇里盼望远方的少年，也终于在远方，学会了另一种成长。"]}, {"id": "act4", "actIndex": 3, "actNum": "第四幕", "actTitle": "回甘", "subTitle": null, "scene": "evening", "isFinal": true, "paras": ["掌心里忽然轻轻动了一下。", "他回过神来，窗外的天色已经比方才暖了些，斜阳把木桌染成柔和的浅金色。身旁的她把手机往他这边偏了偏，笑着说前面只剩三桌了，再坐一会儿就可以过去。", "他点点头，反手将她的手指轻轻握紧。", "他突然觉得好幸福。", "在这座城市里，他们还没有属于自己的小屋。平日里能待在一起的地方，不过是安静的图书馆、街角的咖啡馆、飘着热气的餐厅，或是灯光暗下来的电影院。没有什么轰轰烈烈的仪式，只是每天都能见到彼此，不必数着日历等假期，也不必隔着屏幕猜测一句话背后的情绪。", "原来，喜欢一个人，也可以是这样平常的事情。", "听她讲起今天遇到的趣事，在人群里牵着手，或者只是安静地坐在一起。那些曾经觉得遥不可及的安稳，如今竟成了日子里最寻常的部分。", "他低下头，把杯底最后一口咖啡喝完。", "咖啡已经微凉，入口仍有淡淡的苦涩，只是咽下去以后，唇齿间多了一点温和的回甘。", "他忽然觉得，自己是真的走了很远。", "远到终于有一天，可以停下来，回头看看那个曾经埋头赶路的少年。看看小镇的夏天，看看那些写不完的试卷、失眠的夜晚，还有那个隔着遥远距离，年轻却认真爱过一场的自己。", "那个不成熟的少年终于找到了方向，也找到了想要相伴一生的人。", "“走吧？”她站起身，顺手拿起搭在椅背上的外套。", "“嗯，走吧。”", "推开咖啡馆的门，傍晚的风迎面吹来。街边的路灯次第亮起，远处的晚餐香气混在人群的喧闹里。", "他牵起她的手，和她并肩走进渐渐亮起的灯火中。影子越拉越长，两个人的手也越拉越紧。", "这一次，他不必再一个人赶路了。"]}], "acts": [{"index": 0, "num": "第一幕", "title": "咖啡", "firstPage": 0}, {"index": 1, "num": "第二幕", "title": "旧夏", "firstPage": 1}, {"index": 2, "num": "第三幕", "title": "远风", "firstPage": 7}, {"index": 3, "num": "第四幕", "title": "回甘", "firstPage": 8}], "episodes": [{"index": 0, "label": "序", "pageIndex": 1}, {"index": 1, "label": "午后", "pageIndex": 2}, {"index": 2, "label": "下午", "pageIndex": 3}, {"index": 3, "label": "傍晚", "pageIndex": 4}, {"index": 4, "label": "深夜", "pageIndex": 5}, {"index": 5, "label": "剧终", "pageIndex": 6}]}, {"id": "essay-2", "num": "序二", "tag": "待续", "pillTitle": "序二 · 正在路上", "cardTitle": "下一段故事，正在路上", "cardExcerpt": "留给某个起风的傍晚，慢慢写下。", "tone": "wind", "ready": false, "bgm": null}, {"id": "essay-3", "num": "序三", "tag": "待续", "pillTitle": "序三 · 未完页码", "cardTitle": "留给往后的安静页码", "cardExcerpt": "时光还长，以后的随笔会一篇篇停在这里。", "tone": "evening", "ready": false, "bgm": null}]};
+    const DATA = {"essays": [{"id": "essay-1", "num": "序一", "tag": "短篇", "pillTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardExcerpt": "关于小镇的夏天、远方的风，与灯火里的重逢。", "tone": "cafe", "coverScene": "cover", "ready": true, "bgm": {"src": "./bgm.mp3", "title": "卡农"}, "epigraphLines": ["我们走了很远，才终于敢回头。", "原来长大，是与年少的自己重逢。"], "dedicationLines": ["献给每天都能见到的你，", "愿往后余生，灯火常暖，晚风如常。"], "pages": [{"id": "act1", "actIndex": 0, "actNum": "第一幕", "actTitle": "咖啡", "subTitle": null, "scene": "cafe", "paras": ["咖啡馆总是很静谧。", "他将二人的外套叠好，放在旁边的空椅上，坐下后，很自然地牵起了她的手。", "安稳其实是一件很具体的事情，具体到每天都能见到她，具体到只要像现在这样，在温柔的空气里并肩依偎，掌心贴着掌心，时间仿佛就会慢下来。", "桌上的光影被窗外的树叶切得细碎。", "她空着的另一只手在手机屏幕上划动，正琢磨着晚上去吃什么。每个周末出去痛痛快快地吃上一顿，早已成了两人之间不成文的约定。她偶尔偏过头问他吃不吃火锅，要不要提前取号，眉眼间总带着几分商量的笑意。", "他大多时候只是说好。吃什么其实已经没那么重要了，重要的是推开门以后，傍晚的路灯一盏盏亮起来，将两个人的身影拉得很长。", "趁她低头看菜单的间隙，他端起桌上那杯已经温下来的咖啡，轻轻抿了一口。", "淡淡的苦味先在舌尖散开，随后被温和的香气慢慢托住。顺着喉咙咽下时，胸口也浮起一点踏实的暖意。杯壁贴着指腹，不烫，刚刚好。", "他看着杯沿那一圈浅浅的褐色痕迹，忽然有些走神。", "他已经很久没有这样平静地想起从前了。甚至有些记不清，自己第一次喝咖啡究竟是什么时候。那些说过的话、走过的路、遇见的人，都渐渐在时间里失去了原本的模样，唯独当时的那份情绪，仍像潮湿的空气，漫过心头，久久不散。", "以前的他总是在赶路，好像只要停下来回头看一眼，向前的脚步就会慢下来。", "直到此刻，手心里还留着她的温度，唇齿间还残留着咖啡温和的苦味，他才忽然想起，那个最早开始喝咖啡的年纪。", "或许，他就是从那时起，慢慢习惯了咖啡的味道。"]}, {"id": "act2-0", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "序", "epIndex": 0, "scene": "summer-noon", "paras": ["小镇的少年时代，是被一轮又一轮铃声切得极细的慢时光。", "日子就像缓缓流淌的河，绕过教室的门窗，穿过细长的走廊，又在铺开的一张张试卷间悄然分叉。", "每天都会有新的期待，但似乎又像昨天那样重演。风从窗外轻轻吹来，吹起一页页无人留意的诗篇，似乎在诉说着那苦涩的眷恋。", "那时候总觉得日子过得太慢，慢到一个普通的午后都没有尽头。"]}, {"id": "act2-1", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "午后", "epIndex": 1, "scene": "summer-noon", "paras": ["课桌窄得可怜，堆叠的书和做过的旧卷围在四周，像一座少年心里的大山。他把脸埋进校服袖口，枕着一截被压得发皱的手臂，在教室嘈杂的余音里，试着偷来片刻睡眠。窗外的蝉鸣断断续续，阳光越过窗框，在书页上缓缓移动。", "梦还没有来得及成形，上课铃总是那么绝情，响了一遍又一遍。", "少年抬起头，脸上还留着袖口的褶皱，眼前的黑板已经被午后的光照得发白。困意像一场迟迟不肯散去的雾，沉沉地压在眼皮上，而下一堂课，已经开始等他。", "咖啡似乎就是在那样的午后，悄悄成为了习惯。", "最普通的速溶咖啡，薄薄的一只纸袋，撕开，倒进杯底，再用热水冲开。没有奶，也没有糖。深褐色的液体在杯中慢慢旋开，热气升起来，又很快散在教室的空气里。", "他端起杯子，一口一口喝下去，任由苦涩沿着舌尖蔓延。", "那时还不懂得什么叫品味，也不知道苦涩之后是否真的会有回甘。他只知道这杯微苦的咖啡，能够驱散眼前的困意，好让他重新埋进那些看不完的公式、单词与题目里，继续走过一个又一个漫长的午后。", "后来才发现，青春里有些东西并不是因为喜欢才留下的。只是陪伴得太久，久到多年以后，连那一点苦味，也成了记忆里再也无法复制的温度。"]}, {"id": "act2-2", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "下午", "epIndex": 2, "scene": "summer-breeze", "paras": ["哨声响起，操场很快热闹起来。有人追逐，有人打球，有人趁着难得的空闲，在树荫下说着与考试毫无关系的话。风从操场另一端吹过来，带着夏天特有的燥热，吹动跑道边的树叶，也吹散了教室里积攒了一整周的沉闷。", "他却常常留在楼上。", "教室里只剩下零星几个人。阳光斜斜地落在桌角，静静地陪伴着少年。偶尔能听见楼下传来的笑声，遥远得像另一个世界。他大部分时间都会伏在桌上补觉，但也有时会翻出习题册，继续做那些似乎永远也做不完的题。", "一页又一页。", "写到某个地方，笔尖停顿片刻，窗外的风恰好吹过，卷起桌上的一角草稿纸。少年抬头望了一眼。小镇的屋檐安静地排列在远处，天空很蓝，云走得很慢。", "那时候，他还不知道自己将来会去哪里，也不知道远方究竟有多远。", "只是隐约觉得，眼前的生活不该就是全部。那些写不完的题、背不熟的单词，以及一个又一个被闹钟叫醒的清晨，或许终有一天，会把他送到一个很远的地方。", "少年并没有为此许下什么宏大的愿望。他只是继续低下了头，重新握起了笔。"]}, {"id": "act2-3", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "傍晚", "epIndex": 3, "scene": "summer-dusk", "paras": ["傍晚的铃声响起，晚读声渐渐低了下去，教室又恢复了一如既往的沉寂。远处的天边褪去了最后一点蓝，窗玻璃映着灯光，挽留着白日的最后一点余晖。", "不久，前门便会被轻轻推开。", "老师抱着一摞厚厚的试卷走上讲台，纸页在手中一张张翻动，发出细碎的沙沙声。那声音总是那么的刺耳，像某种准时赴约的雨，一滴一滴落下来，落在桌面，也落在每个人还没来得及松弛的神经上。", "少年似乎已然习惯，自觉地收起了摊开的课本，听着试卷被分发到每一排。窗外的暮色一点点沉下去，教室里的灯一盏接一盏亮起来。那一刻，他偶尔也会想，如果时间能在这里停一会儿就好了。可是，时间永远不会等人，新的试卷永远会如约而至。"]}, {"id": "act2-4", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "深夜", "epIndex": 4, "scene": "summer-night", "paras": ["一天最大的慰藉，莫过于回到温暖的家。", "少年的家里总有那么一盏黄色的灯光，桌上时常摆着刚买的鸡蛋饼，或者一碗热气腾腾的方便面，一旁还摆着洗净切好的水果，安安静静地待在那里。母亲很少问他考了多少分，也不着急催他睡觉，只是平和地坐在一旁，看着他吃上几口。", "那是一天里少有的、不必急着赶往下一件事情的时刻。", "他喜欢戴上耳机，靠在椅背上，暂时放空脑袋，把一天的压抑和苦楚藏进旋律。和弦在耳边缓缓流淌，仿佛窗外那些遥远的风声，带着一点说不清的自由。那时候，世界好像终于从试卷和排名里退了出去，只剩下一盏没有熄灭的灯，和一个不必向任何人解释疲惫的夜晚。", "可他也知道，这样的时间总是很短。", "等碗筷收好，他又回到书桌前。台灯在纸页上投下一圈安静的光，笔尖重新落下。窗外的小镇早已睡去，偶尔有一辆晚归的车从街道尽头驶过，车灯一闪，很快又消失在夜色里。", "指针不知不觉已经过了零点。", "那几年，他似乎总在和睡眠做一场漫长的拉锯。", "明明已经疲惫得睁不开眼，熄灯以后，脑海却依然清醒。白天没有解出的题，尚未揭晓的排名，还有那些被推迟到明天的事情，轮番浮现在黑暗里。夜色最浓的时候，反而有一种奇异的安静，仿佛整个小镇都在期待着一件即将发生、却又无人能够说清的事情。", "他翻过身，又翻回来。", "好不容易等到意识渐渐沉下去，清晨的闹钟却已经响了。", "每次从浅眠中醒来，他都会有一瞬间的恍惚。天还没有完全亮，窗外是薄薄的灰蓝色，昨夜的疲惫仍然留在身体里。他总会想，昨晚要是能再早一点睡着就好了。", "可这样的念头，第二天还是会出现。", "于是少年洗了把脸，又是熟悉的黑咖啡，又是数不清的试卷，日子就像一张张反反复复的草稿纸，写满了，就匆忙翻到下一页。"]}, {"id": "act2-5", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "剧终", "epIndex": 5, "scene": "summer-end", "paras": ["日子就这样被翻了一页又一页，少年也不清楚过了多久，只记得过了很久，很久。", "那天似乎没有天气。没有风，也没有什么特别的光景，一切都平静得像无数个寻常的日子。", "少年答完最后一道题，轻轻合上笔盖。离交卷还有几分钟，他忽然不想再看试卷了，于是抬起头，望向教室的窗外。", "那是他最后一次，隔着这扇熟悉的窗户，望向这个生活了许多年的小镇。", "他原以为自己会很开心的。或许会如释重负，或许会有一种终于逃离漫长岁月的畅快。可真正到了这一刻，心里却意外地平静，甚至有些空落落的。", "窗外的日光一点一点地落下来，落在熟悉的街道，落在远处的屋檐，也落在那些再也不会重来的寻常日子里。", "他望了很久，忽然意识到，原来夜晚真的会结束。", "那些曾经以为望不到头的清晨，那些在困倦中熬过的午后，那些一遍遍写下又擦去的答案，那些咬着牙告诉自己再坚持一天的日子，竟然真的有了尽头。", "多年以后，再回想起那个小镇，很多细节都已经模糊了。", "原来青春并不总是盛大的。", "它也可以是小镇上一个寻常的夏天，是一段漫长到近乎重复的日子，是一个总觉得自己还不够好、却依然认真努力着的少年。", "那时的他并不知道，自己正在经历一生中再也不会有第二次的时光。", "他只知道明天还有课，桌上还有没写完的题，杯子里还剩一点没有喝完的咖啡。他想赶紧到达终点。", "于是他继续低下头，继续向前走。", "而多年以后，当他终于走过那些漫长的路，再偶然想起那个少年，才恍然明白：", "原来那杯没有加糖的黑咖啡，喝下去的从来不只是苦涩。", "还有一个小镇的夏天，一整个不知疲倦的少年时代，和那个曾经以为远方永远不会到来的自己。"]}, {"id": "act3", "actIndex": 2, "actNum": "第三幕", "actTitle": "远风", "subTitle": null, "scene": "wind", "paras": ["大学校园的树比小镇的高，风也似乎自由得多。", "那些曾经被围墙和课桌圈住的日子，终于在一张录取通知书之后，缓缓向远处铺展开来。道路变宽了，天空也变得开阔，陌生的城市里有许多从未见过的街道、灯火和人群。少年终于开始有了自己的时间。", "也是在刚离开家的那一年里，他认真地喜欢上了一个人。", "那是他第一次不再只盯着试卷与远方，而是试着把一颗毫无保留的心，轻轻地交到另外一个人手里。只是少年后来才明白，有些相遇并不是为了抵达圆满。那时的他们都曾认真，只是年少的真诚里，终究掺着太多不成熟。", "他开始期待假期，期待见面，期待那些能够真正触碰到彼此的日子。", "只是两个人的城市隔得太远。", "一年里大多数时候，他们见不到彼此，只能数着日历等寒假，再等暑假。那些被拉长的日子，全被装进一块发亮的手机屏幕里。隔着屏幕，他们分享各自的三餐、天气、琐碎的心情，也分享那些只有彼此才懂的小事。", "后来，许多争吵也从那方寸大小的微光里生了出来。", "隔着几千公里，文字渐渐变得不可靠。没有语气的句子，常常被读出另一种意思；一个迟迟没有到来的回复，也足以让人胡思乱想很久。明明只是极小的一件事，也容易被攒在心底，变成下一次争吵时解不开的结。", "有些夜晚，聊天会在两个人都筋疲力尽时结束。", "屏幕暗下去，房间重新归于寂静。他握着手机，听见窗外偶尔驶过的车辆声，心里像是忽然空出了一小块地方。明明几个小时前还在认真地说着喜欢，到了最后，却连一句好好告别的话都说不完整。", "其实他们谁都没有错。", "没有背叛，也没有刻意的伤害。有的只是两个同样认真、却还不懂得如何跨越距离的年轻人。他想证明自己在意，她也只是在等一份触手可及的安稳。或许命运就是这样，刻意让两条线相交，又让他们终归平行。", "他们曾经以为，足够真诚与喜欢就能让距离变得很近。", "后来才知道，距离并不只存在于地图上。它也藏在没有及时说出口的话里，藏在无法拥抱的时刻里，藏在一个人需要安慰时，另一个人恰好不在身边的那些夜晚。", "那些说不清的矛盾，像一场下不完的细雨，起初只是偶尔打湿衣角，后来却渐渐漫过了整段原本澄澈的喜欢。", "他们也曾努力修补。", "有过争吵后的道歉，有过重新开始的约定，也有过某个瞬间，明明已经很疲惫，却还是舍不得挂断电话。每一次和好，都像是重新把散落的东西拾起来，小心翼翼地放回原处。他们以为只要再耐心一点，再多坚持一会儿，就能重新回到最初的样子。", "可是有些东西，一旦在漫长的等待里积攒了太多失落，便很难再像从前那样轻易地被抚平。", "后来，这段路还是走到了尽头。", "没有歇斯底里的告别，也没有谁真正说清楚了所有的遗憾。只是某一个寻常的夜晚，两个人都疲惫地明白，原来当初认真许下的那些誓言，大概这一生都不会兑现了。", "那天之后，手机依然会亮起，校园里的风也依然照常吹过。食堂的人声、傍晚的树影、宿舍楼下的灯光，都没有因为一段感情的结束而改变。只是他偶尔经过某个熟悉的地方，还是会有一瞬间的恍惚，仿佛下一秒，那个曾经熟悉的名字就会重新出现在屏幕上。", "少年花了好久，才慢慢习惯那些不再需要分享的日子。", "多年后再想起那段时光，他并不觉得当时的自己有多么笨拙，也从未后悔过那样认真地喜欢一个人。", "那时候的他，不过是刚走出试卷的阴影，太过于年轻。", "年轻到以为只要足够真诚，就可以抵过漫长的距离，只要两个人都不放手，所有的问题便总能找到答案；却还没有学会，怎样在爱一个人的同时，也理解她的沉默、她的不安，以及那些与自己不同的期待。", "后来，他终于明白，喜欢一个人和好好爱一个人，原来是两件需要慢慢学会的事。", "只是那时的他不知道。", "他只知道，曾经有一个人，真实地走进过自己的青春。她陪他度过了一段很长的远距离，也让那个习惯独自赶路的少年，第一次认真地期待过另一个人的明天。", "青春大概就是这样吧。", "它让一个人第一次满怀欢喜地走向另一个人，也让他第一次明白，有些相遇并不一定会抵达永远。", "但那些曾经交付出去的真心，并不会因为故事有了结尾，就变得不再珍贵。", "就像大学校园里每年都会落下的叶子，风吹过以后，树仍会重新长出新绿。只是有些季节，终究只能留在记忆里了。", "而那个曾经在小镇里盼望远方的少年，也终于在远方，学会了另一种成长。"]}, {"id": "act4", "actIndex": 3, "actNum": "第四幕", "actTitle": "回甘", "subTitle": null, "scene": "evening", "isFinal": true, "paras": ["掌心里忽然轻轻动了一下。", "他回过神来，窗外的天色已经比方才暖了些，斜阳把木桌染成柔和的浅金色。身旁的她把手机往他这边偏了偏，笑着说前面只剩三桌了，再坐一会儿就可以过去。", "他点点头，反手将她的手指轻轻握紧。", "他突然觉得好幸福。", "在这座城市里，他们还没有属于自己的小屋。平日里能待在一起的地方，不过是安静的图书馆、街角的咖啡馆、飘着热气的餐厅，或是灯光暗下来的电影院。没有什么轰轰烈烈的仪式，只是每天都能见到彼此，不必数着日历等假期，也不必隔着屏幕猜测一句话背后的情绪。", "原来，喜欢一个人，也可以是这样平常的事情。", "听她讲起今天遇到的趣事，在人群里牵着手，或者只是安静地坐在一起。那些曾经觉得遥不可及的安稳，如今竟成了日子里最寻常的部分。", "他低下头，把杯底最后一口咖啡喝完。", "咖啡已经微凉，入口仍有淡淡的苦涩，只是咽下去以后，唇齿间多了一点温和的回甘。", "他忽然觉得，自己是真的走了很远。", "远到终于有一天，可以停下来，回头看看那个曾经埋头赶路的少年。看看小镇的夏天，看看那些写不完的试卷、失眠的夜晚，还有那个隔着遥远距离，年轻却认真爱过一场的自己。", "那个不成熟的少年终于找到了方向，也找到了想要相伴一生的人。", "“走吧？”她站起身，顺手拿起搭在椅背上的外套。", "“嗯，走吧。”", "推开咖啡馆的门，傍晚的风迎面吹来。街边的路灯次第亮起，远处的晚餐香气混在人群的喧闹里。", "他牵起她的手，和她并肩走进渐渐亮起的灯火中。影子越拉越长，两个人的手也越拉越紧。", "这一次，他不必再一个人赶路了。"]}], "acts": [{"index": 0, "num": "第一幕", "title": "咖啡", "firstPage": 0}, {"index": 1, "num": "第二幕", "title": "旧夏", "firstPage": 1}, {"index": 2, "num": "第三幕", "title": "远风", "firstPage": 7}, {"index": 3, "num": "第四幕", "title": "回甘", "firstPage": 8}], "episodes": [{"index": 0, "label": "序", "pageIndex": 1}, {"index": 1, "label": "午后", "pageIndex": 2}, {"index": 2, "label": "下午", "pageIndex": 3}, {"index": 3, "label": "傍晚", "pageIndex": 4}, {"index": 4, "label": "深夜", "pageIndex": 5}, {"index": 5, "label": "剧终", "pageIndex": 6}]}, {"id": "essay-2", "num": "序二", "tag": "随笔", "pillTitle": "黄昏之外，十年之约", "cardTitle": "黄昏之外，十年之约", "cardExcerpt": "十二岁埋进心底的风，走了整整十年，终于抵达须贺神社的阶梯。", "tone": "twilight", "coverScene": "twilight", "coverSubtitle": "2016 — 2026 · 十年随笔", "ready": true, "bgm": null, "epigraphLines": ["十二岁埋进心底的风，吹了整整十年。", "站在须贺神社的阶梯上，终于与那场盛夏温柔重逢。"], "dedicationLines": ["2016 — 2026", "写给那场跨越十年的黄昏与风。"], "pages": [{"id": "main", "actIndex": 0, "actNum": "序二 · 随笔", "actTitle": "黄昏之外，十年之约", "subTitle": null, "scene": "twilight", "isFinal": true, "pagerMeta": "2016 — 2026", "paras": ["我对日本的印象，始于《你的名字》。", "2016 年，那大概是十年前的一个下午，机缘巧合下，我撞进了那个平行世界。对于当时还在上初二的我来说，与其说是震撼，不如说是某种懵懂的向往。那时的我，还没能完全读懂三叶与泷之间跨越时空的爱恋，却无可救药地迷上了三叶生活的那个小镇。原来在平行的时空里，真有这样一个地方，盛满了世间的美好与温柔。那一年，我才 12 岁。", "从此，有关于这部电影的插曲和主题曲便住进了我的歌单，也把一颗想去看世界的种子，埋进了我的心底。我曾许愿，以后一定要去那个地方看看。", "人生的剧本总是不按预设上演。中考遇上了疫情，紧接着是三年漫长的高考备战，那份心意只能随着试卷一层层压在心底。陪伴我的，只有耳机里那段循环了无数次的旋律。以为高考后的暑假终能成行，家中却突遭变故。记忆里那个夏天的天空，总是灰蒙蒙的，像一声叹息。那一年，我 18 岁。", "2024 年，我又一次与前往日本的机会擦肩而过。也就是在那个暑假，《你的名字》重映了。我终于看懂了那份独属于时空的无奈与追寻。我的遗憾，也正如电影般，留在了那个蝉鸣的盛夏。", "终于，我鼓起勇气，来到了这个地方。大阪的喧嚣、京都的古韵、奈良的鹿鸣、宇治的抹茶香，还有东京的繁华，我一一走过。章鱼烧的热气、拉面的劲道、铁板烧的滋滋声，这些具体的烟火气，让我有了“抵达”的实感。", "2026 年，当我真正站在须贺神社那个红色的栏杆旁，站在三叶与泷重逢的阶梯上时，我心中充满了巨大的、温柔的释怀。眼泪在眼眶里打转，不是因为激动，而是因为感叹，原来，距离那部电影上映，已经过去整整十年了。我已经不是当初那个懵懂的少年，青春里纵有万般不甘，裹着粘稠的旧忆，也随着时间的风，轻轻吹散。", "这次唯一的缺憾，是没能去成三叶的家乡，诹访湖。去看看那个世界三叶从小生活的地方。转念一想，遗憾或许本身就是生活的一部分，它贯穿始终，才让不完美的人生显得弥足珍贵。", "三叶，你住的地方，真的是太远啦。"]}], "acts": [], "episodes": []}, {"id": "essay-3", "num": "序三", "tag": "待续", "pillTitle": "序三 · 未完页码", "cardTitle": "留给往后的安静页码", "cardExcerpt": "时光还长，以后的随笔会一篇篇停在这里。", "tone": "evening", "ready": false, "bgm": null}]};
     const ESSAYS = DATA.essays;
 
     const SIZES = ["sm", "md", "lg"];
@@ -1665,6 +1778,7 @@
     const ICON_PAUSE = `<svg viewBox="0 0 24 24"><rect x="6" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/></svg>`;
 
     const CARD_LEAF_SVG = `<svg class="curtain-corner-svg" viewBox="0 0 220 180" fill="none"><path d="M218 6 C178 44, 140 78, 96 112" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M180 38 C160 22, 136 22, 126 38 C144 52, 168 54, 180 38 Z" fill="currentColor"/><path d="M148 68 C170 64, 188 76, 190 96 C170 98, 152 86, 148 68 Z" fill="currentColor" opacity="0.8"/><path d="M120 90 C102 72, 78 72, 68 88 C86 104, 108 106, 120 90 Z" fill="currentColor" opacity="0.7"/></svg>`;
+    const CARD_TWILIGHT_SVG = `<svg class="curtain-corner-svg" viewBox="0 0 220 180" fill="none"><path d="M218 14 C172 42, 128 72, 74 114" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/><path d="M212 44 C178 66, 146 90, 110 120" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.52"/><path d="M168 38 L170 46 L178 48 L170 50 L168 58 L166 50 L158 48 L166 46 Z" fill="currentColor" opacity="0.78"/><path d="M126 78 L127.4 83 L132.4 84.4 L127.4 85.8 L126 90.8 L124.6 85.8 L119.6 84.4 L124.6 83 Z" fill="currentColor" opacity="0.56"/></svg>`;
 
     let state = {
       view: "gallery", // "gallery" | "cover" | "page"
@@ -1955,9 +2069,10 @@
         card.dataset.ringIndex = k;
         card.dataset.essayIndex = essayIdx;
         card.dataset.tone = essay.tone;
+        const cornerArt = essay.tone === "twilight" ? CARD_TWILIGHT_SVG : CARD_LEAF_SVG;
         card.innerHTML = `
           <div class="curtain-wash"></div>
-          ${CARD_LEAF_SVG}
+          ${cornerArt}
           <div class="curtain-content">
             <div class="curtain-badge"><span class="mask-line"><span class="mask-inner" style="--reveal-delay: 220ms">${essay.num} · ${essay.tag}</span></span></div>
             <div class="curtain-title"><span class="mask-line"><span class="mask-inner" style="--reveal-delay: 330ms">${essay.cardTitle}</span></span></div>
@@ -2423,16 +2538,18 @@
         };
       }
       const isEvening = mode === "evening";
+      const isTwilight = mode === "twilight";
       return {
-        kind: "mote",
+        kind: isTwilight ? "twilight" : "mote",
         x: Math.random() * cw,
         y: randomPos ? Math.random() * ch : (isEvening ? ch + 16 : -16),
-        vx: (Math.random() - 0.5) * 0.38 + (mode === "summer" ? -0.14 : 0.12),
-        vy: isEvening ? -(0.28 + Math.random() * 0.36) : (0.14 + Math.random() * 0.28),
-        r: isEvening ? (2.4 + Math.random() * 3.8) : (1.6 + Math.random() * 2.8),
+        vx: isTwilight ? -(0.24 + Math.random() * 0.28) : ((Math.random() - 0.5) * 0.38 + (mode === "summer" ? -0.14 : 0.12)),
+        vy: isEvening ? -(0.28 + Math.random() * 0.36) : (isTwilight ? (0.12 + Math.random() * 0.22) : (0.14 + Math.random() * 0.28)),
+        r: isEvening ? (2.4 + Math.random() * 3.8) : (isTwilight ? (1.4 + Math.random() * 2.4) : (1.6 + Math.random() * 2.8)),
+        tint: Math.random() < 0.52 ? "warm" : "sky",
         phase: Math.random() * Math.PI * 2,
         phaseSpeed: 0.022 + Math.random() * 0.022,
-        alpha: isEvening ? (0.36 + Math.random() * 0.32) : (0.30 + Math.random() * 0.30)
+        alpha: isEvening ? (0.36 + Math.random() * 0.32) : (isTwilight ? (0.34 + Math.random() * 0.34) : (0.30 + Math.random() * 0.30))
       };
     }
 
@@ -2443,7 +2560,7 @@
         return;
       }
       const isMobile = cw < 640;
-      const mode = scene === "wind" ? "leaf" : (scene === "evening" ? "evening" : (scene.startsWith("summer") ? "summer" : "cafe"));
+      const mode = scene === "wind" ? "leaf" : (scene === "evening" ? "evening" : (scene === "twilight" ? "twilight" : (scene.startsWith("summer") ? "summer" : "cafe")));
       const count = mode === "leaf" ? (isMobile ? 10 : 20) : (isMobile ? 16 : 32);
       particles = Array.from({ length: count }, () => spawnParticle(mode, true));
     }
@@ -2479,7 +2596,9 @@
           ? (isDark ? "rgba(244, 192, 114, 1)" : "rgba(216, 138, 66, 1)")
           : (isDark ? "rgba(234, 202, 156, 1)" : "rgba(176, 122, 66, 1)");
         const leafColor = isDark ? "rgba(182, 206, 224, 1)" : "rgba(104, 134, 158, 1)";
-        const mode = state.scene === "wind" ? "leaf" : (state.scene === "evening" ? "evening" : (state.scene.startsWith("summer") ? "summer" : "cafe"));
+        const twilightWarm = isDark ? "rgba(242, 166, 136, 1)" : "rgba(208, 108, 86, 1)";
+        const twilightSky = isDark ? "rgba(156, 194, 240, 1)" : "rgba(96, 138, 196, 1)";
+        const mode = state.scene === "wind" ? "leaf" : (state.scene === "evening" ? "evening" : (state.scene === "twilight" ? "twilight" : (state.scene.startsWith("summer") ? "summer" : "cafe")));
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
@@ -2504,7 +2623,7 @@
             const twinkle = 0.58 + 0.42 * Math.sin(p.phase);
             ctx.save();
             ctx.globalAlpha = p.alpha * twinkle * edgeFadeFactor(p.x);
-            ctx.fillStyle = moteColor;
+            ctx.fillStyle = p.kind === "twilight" ? (p.tint === "warm" ? twilightWarm : twilightSky) : moteColor;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fill();
@@ -2564,34 +2683,45 @@
       els.colophonDedication.innerHTML = essay.dedicationLines.join("<br />");
 
       els.actNav.innerHTML = "";
-      essay.acts.forEach((act) => {
-        const btn = document.createElement("button");
-        btn.className = "act-nav-btn";
-        btn.textContent = act.title;
-        btn.dataset.act = act.index;
-        btn.addEventListener("click", () => goToPage(act.firstPage));
-        els.actNav.appendChild(btn);
-      });
+      const hasMultiActs = (essay.acts || []).length > 1;
+      els.actNav.classList.toggle("hidden", !hasMultiActs);
+      if (hasMultiActs) {
+        essay.acts.forEach((act) => {
+          const btn = document.createElement("button");
+          btn.className = "act-nav-btn";
+          btn.textContent = act.title;
+          btn.dataset.act = act.index;
+          btn.addEventListener("click", () => goToPage(act.firstPage));
+          els.actNav.appendChild(btn);
+        });
+      }
 
       els.coverChapters.innerHTML = "";
-      essay.acts.forEach((act, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "cover-ch-btn";
-        const delay = 440 + idx * 65;
-        btn.innerHTML = `<span class="mask-line"><span class="mask-inner" style="--reveal-delay: ${delay}ms">${act.title}</span></span>`;
-        btn.addEventListener("click", () => {
-          if (!bgmPlaying && !bgmUserPaused) startBgm();
-          goToPage(act.firstPage);
+      if (hasMultiActs) {
+        essay.acts.forEach((act, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "cover-ch-btn";
+          const delay = 440 + idx * 65;
+          btn.innerHTML = `<span class="mask-line"><span class="mask-inner" style="--reveal-delay: ${delay}ms">${act.title}</span></span>`;
+          btn.addEventListener("click", () => {
+            if (!bgmPlaying && !bgmUserPaused) startBgm();
+            goToPage(act.firstPage);
+          });
+          els.coverChapters.appendChild(btn);
+          if (idx < essay.acts.length - 1) {
+            const dot = document.createElement("span");
+            dot.className = "cover-dot hud-enter";
+            dot.style.setProperty("--reveal-delay", `${delay + 30}ms`);
+            dot.textContent = "·";
+            els.coverChapters.appendChild(dot);
+          }
         });
-        els.coverChapters.appendChild(btn);
-        if (idx < essay.acts.length - 1) {
-          const dot = document.createElement("span");
-          dot.className = "cover-dot hud-enter";
-          dot.style.setProperty("--reveal-delay", `${delay + 30}ms`);
-          dot.textContent = "·";
-          els.coverChapters.appendChild(dot);
-        }
-      });
+      } else if (essay.coverSubtitle) {
+        const sub = document.createElement("span");
+        sub.className = "cover-sub-meta";
+        sub.innerHTML = `<span class="mask-line"><span class="mask-inner" style="--reveal-delay: 460ms">${essay.coverSubtitle}</span></span>`;
+        els.coverChapters.appendChild(sub);
+      }
 
       els.epRail.innerHTML = "";
       (essay.episodes || []).forEach((ep) => {
@@ -2710,7 +2840,7 @@
       hydrateEssayChrome(essay);
       state.view = "cover";
       document.body.classList.remove("gallery-lock");
-      setScene("cover");
+      setScene(essay.coverScene || "cover");
       els.galleryView.classList.add("hidden");
       els.coverView.classList.remove("hidden");
       els.readerView.classList.add("hidden");
@@ -2803,7 +2933,7 @@
       }
 
       if (idx === essay.pages.length - 1) {
-        els.nextBtn.textContent = "回到封面";
+        els.nextBtn.textContent = essay.pages.length === 1 ? "回到随笔录 →" : "回到封面";
       } else {
         const nextPg = essay.pages[idx + 1];
         els.nextBtn.textContent = (nextPg.actIndex === pg.actIndex && nextPg.subTitle)
@@ -2811,9 +2941,11 @@
           : `下一幕 · ${nextPg.actTitle} →`;
       }
 
-      els.pagerMeta.textContent = pg.subTitle
-        ? `${pg.actTitle} · ${pg.epIndex + 1} / ${essay.episodes.length}`
-        : `${pg.actNum}`;
+      els.pagerMeta.textContent = pg.pagerMeta
+        ? pg.pagerMeta
+        : (pg.subTitle
+          ? `${pg.actTitle} · ${pg.epIndex + 1} / ${essay.episodes.length}`
+          : `${pg.actNum}`);
 
       const pageLabel = pg.subTitle ? `${pg.actTitle} · ${pg.subTitle}` : pg.actTitle;
       document.title = `${pageLabel} — 随笔录`;
@@ -2871,8 +3003,12 @@
     });
     els.nextBtn.addEventListener("click", () => {
       const essay = currentEssay();
-      if (state.pageIndex === essay.pages.length - 1) showCover(true);
-      else goToPage(state.pageIndex + 1);
+      if (state.pageIndex === essay.pages.length - 1) {
+        if (essay.pages.length === 1) foldCoverBackToGallery();
+        else showCover(true);
+      } else {
+        goToPage(state.pageIndex + 1);
+      }
     });
 
     document.addEventListener("keydown", (e) => {
