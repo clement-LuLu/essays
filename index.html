@@ -10,11 +10,11 @@
     :root {
       --bg: #F6F1E7;
       --bg-bar: rgba(246, 241, 231, 0.84);
-      --card-bg: rgba(251, 248, 242, 0.88);
-      --card-bg-placeholder: rgba(251, 248, 242, 0.62);
-      --card-border: rgba(139, 90, 60, 0.17);
-      --card-shadow: 0 26px 64px rgba(72, 50, 32, 0.11), 0 3px 12px rgba(72, 50, 32, 0.05);
-      --card-shadow-hover: 0 34px 78px rgba(72, 50, 32, 0.16), 0 6px 18px rgba(72, 50, 32, 0.07);
+      --card-bg: rgba(252, 249, 243, 0.95);
+      --card-bg-placeholder: rgba(252, 249, 243, 0.72);
+      --card-border: rgba(139, 90, 60, 0.16);
+      --card-shadow: 0 24px 60px rgba(72, 50, 32, 0.10), 0 3px 10px rgba(72, 50, 32, 0.04);
+      --card-shadow-hover: 0 34px 82px rgba(118, 76, 42, 0.17), 0 0 0 1px rgba(139, 90, 60, 0.22), 0 6px 20px rgba(72, 50, 32, 0.07);
       --pill-bg: rgba(250, 246, 239, 0.82);
       --drawer-bg: rgba(249, 245, 238, 0.96);
       --bg-hover: rgba(139, 90, 60, 0.08);
@@ -90,11 +90,11 @@
     [data-theme="dark"] {
       --bg: #181513;
       --bg-bar: rgba(24, 21, 19, 0.84);
-      --card-bg: rgba(34, 29, 26, 0.86);
-      --card-bg-placeholder: rgba(34, 29, 26, 0.56);
-      --card-border: rgba(208, 162, 122, 0.18);
-      --card-shadow: 0 28px 72px rgba(0, 0, 0, 0.52), 0 4px 16px rgba(0, 0, 0, 0.3);
-      --card-shadow-hover: 0 36px 86px rgba(0, 0, 0, 0.64), 0 6px 20px rgba(0, 0, 0, 0.38);
+      --card-bg: rgba(36, 31, 27, 0.94);
+      --card-bg-placeholder: rgba(36, 31, 27, 0.66);
+      --card-border: rgba(208, 162, 122, 0.17);
+      --card-shadow: 0 26px 68px rgba(0, 0, 0, 0.50), 0 4px 14px rgba(0, 0, 0, 0.28);
+      --card-shadow-hover: 0 36px 88px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(212, 166, 124, 0.28), 0 0 36px rgba(212, 152, 88, 0.12);
       --pill-bg: rgba(32, 28, 25, 0.84);
       --drawer-bg: rgba(26, 23, 20, 0.96);
       --bg-hover: rgba(198, 152, 114, 0.10);
@@ -424,6 +424,9 @@
     .ctrl-btn.playing {
       color: var(--accent);
     }
+    .ctrl-btn.hidden {
+      display: none;
+    }
     .ctrl-btn svg {
       width: 17px;
       height: 17px;
@@ -529,6 +532,26 @@
       transform: translateY(-50%);
     }
 
+    /* Subtle gallery mood tint without resetting canvas particles */
+    [data-scene="gallery"][data-gallery-tone="wind"] {
+      --orb1-color: rgba(126, 168, 202, 0.44);
+      --orb2-color: rgba(164, 180, 202, 0.32);
+      --orb3-color: rgba(220, 192, 154, 0.28);
+    }
+    [data-scene="gallery"][data-gallery-tone="evening"] {
+      --orb1-color: rgba(236, 174, 98, 0.48);
+      --orb2-color: rgba(206, 128, 76, 0.32);
+      --orb3-color: rgba(162, 124, 104, 0.24);
+    }
+    [data-theme="dark"][data-scene="gallery"][data-gallery-tone="wind"] {
+      --orb1-color: rgba(108, 152, 188, 0.28);
+      --orb2-color: rgba(134, 154, 180, 0.20);
+    }
+    [data-theme="dark"][data-scene="gallery"][data-gallery-tone="evening"] {
+      --orb1-color: rgba(230, 162, 88, 0.32);
+      --orb2-color: rgba(192, 114, 66, 0.24);
+    }
+
     /* 3D Cylindrical Curtain Stage */
     .curtain-stage {
       flex: 1;
@@ -536,10 +559,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1500px;
+      perspective: 1600px;
       overflow: hidden;
       cursor: grab;
-      touch-action: pan-y;
+      touch-action: none;
     }
     .curtain-stage.grabbing {
       cursor: grabbing;
@@ -547,15 +570,13 @@
 
     .curtain-card {
       position: absolute;
-      width: min(74vw, 660px);
-      height: min(56vh, 450px);
-      min-height: 330px;
+      width: min(68vw, 590px);
+      height: min(55vh, 430px);
+      min-height: 310px;
       border-radius: 18px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       box-shadow: var(--card-shadow);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -563,9 +584,23 @@
       text-align: center;
       padding: clamp(2rem, 4.5vw, 3.4rem) clamp(1.6rem, 4vw, 3.2rem);
       overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform, opacity, filter;
-      transition: box-shadow 0.4s var(--ease), border-color 0.4s ease;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: box-shadow 0.42s var(--ease), border-color 0.42s ease;
+    }
+    .curtain-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 246, 230, 0.36) 0%, rgba(232, 182, 118, 0.10) 48%, transparent 78%);
+      transition: opacity 0.45s var(--ease);
+    }
+    [data-theme="dark"] .curtain-card::after {
+      background: radial-gradient(circle at 50% 42%, rgba(236, 186, 128, 0.14) 0%, rgba(198, 152, 114, 0.06) 52%, transparent 78%);
     }
     .curtain-card.is-placeholder {
       background: var(--card-bg-placeholder);
@@ -574,9 +609,15 @@
     .curtain-card.is-center {
       cursor: pointer;
     }
-    .curtain-card.is-center:hover {
+    .curtain-card.is-center:not(.is-placeholder):hover {
       box-shadow: var(--card-shadow-hover);
       border-color: var(--accent-line);
+    }
+    .curtain-card.is-center:not(.is-placeholder):hover::after {
+      opacity: 1;
+    }
+    .curtain-card.is-center:not(.is-placeholder):hover .curtain-wash {
+      opacity: 0.96;
     }
     .curtain-card.shake {
       animation: gentleShake 0.42s var(--ease);
@@ -657,30 +698,14 @@
     }
 
     .curtain-excerpt {
-      font-size: clamp(0.95rem, 1.6vw, 1.06rem);
-      line-height: 1.95;
+      font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+      line-height: 1.98;
       letter-spacing: 0.06em;
       color: var(--ink-secondary);
-      margin-bottom: 2rem;
+      margin-bottom: 0;
     }
     .curtain-card.is-placeholder .curtain-excerpt {
       color: var(--ink-muted);
-    }
-
-    .curtain-footer-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.9rem;
-      font-size: 0.84rem;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-    }
-    .curtain-open-hint {
-      color: var(--accent);
-      transition: transform 0.3s var(--ease);
-    }
-    .curtain-card.is-center:hover .curtain-open-hint {
-      transform: translateX(4px);
     }
 
     /* Bottom Curved SVG Arc & Frosted Title Pill (mathiasadolfsson.dev signature) */
@@ -710,7 +735,7 @@
       stroke: var(--accent);
       stroke-width: 2;
       stroke-linecap: round;
-      transition: stroke-dashoffset 0.18s ease-out;
+      transition: stroke-dashoffset 0.48s var(--ease);
     }
 
     .title-pill {
@@ -1442,8 +1467,8 @@
   <!-- Curtain Expand / Fold Transition Layer -->
   <div class="expand-veil" id="expandVeil" aria-hidden="true"></div>
 
-  <!-- Local BGM Audio -->
-  <audio id="bgmAudio" loop preload="auto" src="./bgm.mp3"></audio>
+  <!-- Per-Book BGM Audio (loaded only inside a book) -->
+  <audio id="bgmAudio" loop preload="metadata"></audio>
 
   <!-- Top Reading Progress Line -->
   <div class="progress-track" id="progressTrack" aria-hidden="true">
@@ -1460,7 +1485,6 @@
         <span class="site-sub">安静存放一些走过的路与晚风</span>
       </div>
       <div class="gallery-top-right">
-        <button class="ctrl-btn" id="galleryMusicBtn" title="播放音乐" aria-label="播放或暂停音乐"></button>
         <button class="ctrl-btn" id="galleryThemeBtn" title="切换日夜模式" aria-label="切换日夜模式"></button>
         <button class="preface-trigger" id="prefaceBtn" aria-expanded="false" aria-controls="prefaceDrawer">
           <span class="preface-mask">
@@ -1564,7 +1588,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const DATA = {"essays": [{"id": "essay-1", "num": "序一", "tag": "短篇", "pillTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardExcerpt": "关于小镇的夏天、远方的风，与灯火里的重逢。", "cardMeta": "四幕 · 约五千五百字", "tone": "cafe", "ready": true, "epigraphLines": ["我们走了很远，才终于敢回头。", "原来长大，是与年少的自己重逢。"], "dedicationLines": ["献给每天都能见到的你，", "愿往后余生，灯火常暖，晚风如常。"], "pages": [{"id": "act1", "actIndex": 0, "actNum": "第一幕", "actTitle": "咖啡", "subTitle": null, "scene": "cafe", "paras": ["咖啡馆总是很静谧。", "他将二人的外套叠好，放在旁边的空椅上，坐下后，很自然地牵起了她的手。", "安稳其实是一件很具体的事情，具体到每天都能见到她，具体到只要像现在这样，在温柔的空气里并肩依偎，掌心贴着掌心，时间仿佛就会慢下来。", "桌上的光影被窗外的树叶切得细碎。", "她空着的另一只手在手机屏幕上划动，正琢磨着晚上去吃什么。每个周末出去痛痛快快地吃上一顿，早已成了两人之间不成文的约定。她偶尔偏过头问他吃不吃火锅，要不要提前取号，眉眼间总带着几分商量的笑意。", "他大多时候只是说好。吃什么其实已经没那么重要了，重要的是推开门以后，傍晚的路灯一盏盏亮起来，将两个人的身影拉得很长。", "趁她低头看菜单的间隙，他端起桌上那杯已经温下来的咖啡，轻轻抿了一口。", "淡淡的苦味先在舌尖散开，随后被温和的香气慢慢托住。顺着喉咙咽下时，胸口也浮起一点踏实的暖意。杯壁贴着指腹，不烫，刚刚好。", "他看着杯沿那一圈浅浅的褐色痕迹，忽然有些走神。", "他已经很久没有这样平静地想起从前了。甚至有些记不清，自己第一次喝咖啡究竟是什么时候。那些说过的话、走过的路、遇见的人，都渐渐在时间里失去了原本的模样，唯独当时的那份情绪，仍像潮湿的空气，漫过心头，久久不散。", "以前的他总是在赶路，好像只要停下来回头看一眼，向前的脚步就会慢下来。", "直到此刻，手心里还留着她的温度，唇齿间还残留着咖啡温和的苦味，他才忽然想起，那个最早开始喝咖啡的年纪。", "或许，他就是从那时起，慢慢习惯了咖啡的味道。"]}, {"id": "act2-0", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "序", "epIndex": 0, "scene": "summer-noon", "paras": ["小镇的少年时代，是被一轮又一轮铃声切得极细的慢时光。", "日子就像缓缓流淌的河，绕过教室的门窗，穿过细长的走廊，又在铺开的一张张试卷间悄然分叉。", "每天都会有新的期待，但似乎又像昨天那样重演。风从窗外轻轻吹来，吹起一页页无人留意的诗篇，似乎在诉说着那苦涩的眷恋。", "那时候总觉得日子过得太慢，慢到一个普通的午后都没有尽头。"]}, {"id": "act2-1", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "午后", "epIndex": 1, "scene": "summer-noon", "paras": ["课桌窄得可怜，堆叠的书和做过的旧卷围在四周，像一座少年心里的大山。他把脸埋进校服袖口，枕着一截被压得发皱的手臂，在教室嘈杂的余音里，试着偷来片刻睡眠。窗外的蝉鸣断断续续，阳光越过窗框，在书页上缓缓移动。", "梦还没有来得及成形，上课铃总是那么绝情，响了一遍又一遍。", "少年抬起头，脸上还留着袖口的褶皱，眼前的黑板已经被午后的光照得发白。困意像一场迟迟不肯散去的雾，沉沉地压在眼皮上，而下一堂课，已经开始等他。", "咖啡似乎就是在那样的午后，悄悄成为了习惯。", "最普通的速溶咖啡，薄薄的一只纸袋，撕开，倒进杯底，再用热水冲开。没有奶，也没有糖。深褐色的液体在杯中慢慢旋开，热气升起来，又很快散在教室的空气里。", "他端起杯子，一口一口喝下去，任由苦涩沿着舌尖蔓延。", "那时还不懂得什么叫品味，也不知道苦涩之后是否真的会有回甘。他只知道这杯微苦的咖啡，能够驱散眼前的困意，好让他重新埋进那些看不完的公式、单词与题目里，继续走过一个又一个漫长的午后。", "后来才发现，青春里有些东西并不是因为喜欢才留下的。只是陪伴得太久，久到多年以后，连那一点苦味，也成了记忆里再也无法复制的温度。"]}, {"id": "act2-2", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "下午", "epIndex": 2, "scene": "summer-breeze", "paras": ["哨声响起，操场很快热闹起来。有人追逐，有人打球，有人趁着难得的空闲，在树荫下说着与考试毫无关系的话。风从操场另一端吹过来，带着夏天特有的燥热，吹动跑道边的树叶，也吹散了教室里积攒了一整周的沉闷。", "他却常常留在楼上。", "教室里只剩下零星几个人。阳光斜斜地落在桌角，静静地陪伴着少年。偶尔能听见楼下传来的笑声，遥远得像另一个世界。他大部分时间都会伏在桌上补觉，但也有时会翻出习题册，继续做那些似乎永远也做不完的题。", "一页又一页。", "写到某个地方，笔尖停顿片刻，窗外的风恰好吹过，卷起桌上的一角草稿纸。少年抬头望了一眼。小镇的屋檐安静地排列在远处，天空很蓝，云走得很慢。", "那时候，他还不知道自己将来会去哪里，也不知道远方究竟有多远。", "只是隐约觉得，眼前的生活不该就是全部。那些写不完的题、背不熟的单词，以及一个又一个被闹钟叫醒的清晨，或许终有一天，会把他送到一个很远的地方。", "少年并没有为此许下什么宏大的愿望。他只是继续低下了头，重新握起了笔。"]}, {"id": "act2-3", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "傍晚", "epIndex": 3, "scene": "summer-dusk", "paras": ["傍晚的铃声响起，晚读声渐渐低了下去，教室又恢复了一如既往的沉寂。远处的天边褪去了最后一点蓝，窗玻璃映着灯光，挽留着白日的最后一点余晖。", "不久，前门便会被轻轻推开。", "老师抱着一摞厚厚的试卷走上讲台，纸页在手中一张张翻动，发出细碎的沙沙声。那声音总是那么的刺耳，像某种准时赴约的雨，一滴一滴落下来，落在桌面，也落在每个人还没来得及松弛的神经上。", "少年似乎已然习惯，自觉地收起了摊开的课本，听着试卷被分发到每一排。窗外的暮色一点点沉下去，教室里的灯一盏接一盏亮起来。那一刻，他偶尔也会想，如果时间能在这里停一会儿就好了。可是，时间永远不会等人，新的试卷永远会如约而至。"]}, {"id": "act2-4", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "深夜", "epIndex": 4, "scene": "summer-night", "paras": ["一天最大的慰藉，莫过于回到温暖的家。", "少年的家里总有那么一盏黄色的灯光，桌上时常摆着刚买的鸡蛋饼，或者一碗热气腾腾的方便面，一旁还摆着洗净切好的水果，安安静静地待在那里。母亲很少问他考了多少分，也不着急催他睡觉，只是平和地坐在一旁，看着他吃上几口。", "那是一天里少有的、不必急着赶往下一件事情的时刻。", "他喜欢戴上耳机，靠在椅背上，暂时放空脑袋，把一天的压抑和苦楚藏进旋律。和弦在耳边缓缓流淌，仿佛窗外那些遥远的风声，带着一点说不清的自由。那时候，世界好像终于从试卷和排名里退了出去，只剩下一盏没有熄灭的灯，和一个不必向任何人解释疲惫的夜晚。", "可他也知道，这样的时间总是很短。", "等碗筷收好，他又回到书桌前。台灯在纸页上投下一圈安静的光，笔尖重新落下。窗外的小镇早已睡去，偶尔有一辆晚归的车从街道尽头驶过，车灯一闪，很快又消失在夜色里。", "指针不知不觉已经过了零点。", "那几年，他似乎总在和睡眠做一场漫长的拉锯。", "明明已经疲惫得睁不开眼，熄灯以后，脑海却依然清醒。白天没有解出的题，尚未揭晓的排名，还有那些被推迟到明天的事情，轮番浮现在黑暗里。夜色最浓的时候，反而有一种奇异的安静，仿佛整个小镇都在期待着一件即将发生、却又无人能够说清的事情。", "他翻过身，又翻回来。", "好不容易等到意识渐渐沉下去，清晨的闹钟却已经响了。", "每次从浅眠中醒来，他都会有一瞬间的恍惚。天还没有完全亮，窗外是薄薄的灰蓝色，昨夜的疲惫仍然留在身体里。他总会想，昨晚要是能再早一点睡着就好了。", "可这样的念头，第二天还是会出现。", "于是少年洗了把脸，又是熟悉的黑咖啡，又是数不清的试卷，日子就像一张张反反复复的草稿纸，写满了，就匆忙翻到下一页。"]}, {"id": "act2-5", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "剧终", "epIndex": 5, "scene": "summer-end", "paras": ["日子就这样被翻了一页又一页，少年也不清楚过了多久，只记得过了很久，很久。", "那天似乎没有天气。没有风，也没有什么特别的光景，一切都平静得像无数个寻常的日子。", "少年答完最后一道题，轻轻合上笔盖。离交卷还有几分钟，他忽然不想再看试卷了，于是抬起头，望向教室的窗外。", "那是他最后一次，隔着这扇熟悉的窗户，望向这个生活了许多年的小镇。", "他原以为自己会很开心的。或许会如释重负，或许会有一种终于逃离漫长岁月的畅快。可真正到了这一刻，心里却意外地平静，甚至有些空落落的。", "窗外的日光一点一点地落下来，落在熟悉的街道，落在远处的屋檐，也落在那些再也不会重来的寻常日子里。", "他望了很久，忽然意识到，原来夜晚真的会结束。", "那些曾经以为望不到头的清晨，那些在困倦中熬过的午后，那些一遍遍写下又擦去的答案，那些咬着牙告诉自己再坚持一天的日子，竟然真的有了尽头。", "多年以后，再回想起那个小镇，很多细节都已经模糊了。", "原来青春并不总是盛大的。", "它也可以是小镇上一个寻常的夏天，是一段漫长到近乎重复的日子，是一个总觉得自己还不够好、却依然认真努力着的少年。", "那时的他并不知道，自己正在经历一生中再也不会有第二次的时光。", "他只知道明天还有课，桌上还有没写完的题，杯子里还剩一点没有喝完的咖啡。他想赶紧到达终点。", "于是他继续低下头，继续向前走。", "而多年以后，当他终于走过那些漫长的路，再偶然想起那个少年，才恍然明白：", "原来那杯没有加糖的黑咖啡，喝下去的从来不只是苦涩。", "还有一个小镇的夏天，一整个不知疲倦的少年时代，和那个曾经以为远方永远不会到来的自己。"]}, {"id": "act3", "actIndex": 2, "actNum": "第三幕", "actTitle": "远风", "subTitle": null, "scene": "wind", "paras": ["大学校园的树比小镇的高，风也似乎自由得多。", "那些曾经被围墙和课桌圈住的日子，终于在一张录取通知书之后，缓缓向远处铺展开来。道路变宽了，天空也变得开阔，陌生的城市里有许多从未见过的街道、灯火和人群。少年终于开始有了自己的时间。", "也是在刚离开家的那一年里，他认真地喜欢上了一个人。", "那是他第一次不再只盯着试卷与远方，而是试着把一颗毫无保留的心，轻轻地交到另外一个人手里。只是少年后来才明白，有些相遇并不是为了抵达圆满。那时的他们都曾认真，只是年少的真诚里，终究掺着太多不成熟。", "他开始期待假期，期待见面，期待那些能够真正触碰到彼此的日子。", "只是两个人的城市隔得太远。", "一年里大多数时候，他们见不到彼此，只能数着日历等寒假，再等暑假。那些被拉长的日子，全被装进一块发亮的手机屏幕里。隔着屏幕，他们分享各自的三餐、天气、琐碎的心情，也分享那些只有彼此才懂的小事。", "后来，许多争吵也从那方寸大小的微光里生了出来。", "隔着几千公里，文字渐渐变得不可靠。没有语气的句子，常常被读出另一种意思；一个迟迟没有到来的回复，也足以让人胡思乱想很久。明明只是极小的一件事，也容易被攒在心底，变成下一次争吵时解不开的结。", "有些夜晚，聊天会在两个人都筋疲力尽时结束。", "屏幕暗下去，房间重新归于寂静。他握着手机，听见窗外偶尔驶过的车辆声，心里像是忽然空出了一小块地方。明明几个小时前还在认真地说着喜欢，到了最后，却连一句好好告别的话都说不完整。", "其实他们谁都没有错。", "没有背叛，也没有刻意的伤害。有的只是两个同样认真、却还不懂得如何跨越距离的年轻人。他想证明自己在意，她也只是在等一份触手可及的安稳。或许命运就是这样，刻意让两条线相交，又让他们终归平行。", "他们曾经以为，足够真诚与喜欢就能让距离变得很近。", "后来才知道，距离并不只存在于地图上。它也藏在没有及时说出口的话里，藏在无法拥抱的时刻里，藏在一个人需要安慰时，另一个人恰好不在身边的那些夜晚。", "那些说不清的矛盾，像一场下不完的细雨，起初只是偶尔打湿衣角，后来却渐渐漫过了整段原本澄澈的喜欢。", "他们也曾努力修补。", "有过争吵后的道歉，有过重新开始的约定，也有过某个瞬间，明明已经很疲惫，却还是舍不得挂断电话。每一次和好，都像是重新把散落的东西拾起来，小心翼翼地放回原处。他们以为只要再耐心一点，再多坚持一会儿，就能重新回到最初的样子。", "可是有些东西，一旦在漫长的等待里积攒了太多失落，便很难再像从前那样轻易地被抚平。", "后来，这段路还是走到了尽头。", "没有歇斯底里的告别，也没有谁真正说清楚了所有的遗憾。只是某一个寻常的夜晚，两个人都疲惫地明白，原来当初认真许下的那些誓言，大概这一生都不会兑现了。", "那天之后，手机依然会亮起，校园里的风也依然照常吹过。食堂的人声、傍晚的树影、宿舍楼下的灯光，都没有因为一段感情的结束而改变。只是他偶尔经过某个熟悉的地方，还是会有一瞬间的恍惚，仿佛下一秒，那个曾经熟悉的名字就会重新出现在屏幕上。", "少年花了好久，才慢慢习惯那些不再需要分享的日子。", "多年后再想起那段时光，他并不觉得当时的自己有多么笨拙，也从未后悔过那样认真地喜欢一个人。", "那时候的他，不过是刚走出试卷的阴影，太过于年轻。", "年轻到以为只要足够真诚，就可以抵过漫长的距离，只要两个人都不放手，所有的问题便总能找到答案；却还没有学会，怎样在爱一个人的同时，也理解她的沉默、她的不安，以及那些与自己不同的期待。", "后来，他终于明白，喜欢一个人和好好爱一个人，原来是两件需要慢慢学会的事。", "只是那时的他不知道。", "他只知道，曾经有一个人，真实地走进过自己的青春。她陪他度过了一段很长的远距离，也让那个习惯独自赶路的少年，第一次认真地期待过另一个人的明天。", "青春大概就是这样吧。", "它让一个人第一次满怀欢喜地走向另一个人，也让他第一次明白，有些相遇并不一定会抵达永远。", "但那些曾经交付出去的真心，并不会因为故事有了结尾，就变得不再珍贵。", "就像大学校园里每年都会落下的叶子，风吹过以后，树仍会重新长出新绿。只是有些季节，终究只能留在记忆里了。", "而那个曾经在小镇里盼望远方的少年，也终于在远方，学会了另一种成长。"]}, {"id": "act4", "actIndex": 3, "actNum": "第四幕", "actTitle": "回甘", "subTitle": null, "scene": "evening", "isFinal": true, "paras": ["掌心里忽然轻轻动了一下。", "他回过神来，窗外的天色已经比方才暖了些，斜阳把木桌染成柔和的浅金色。身旁的她把手机往他这边偏了偏，笑着说前面只剩三桌了，再坐一会儿就可以过去。", "他点点头，反手将她的手指轻轻握紧。", "他突然觉得好幸福。", "在这座城市里，他们还没有属于自己的小屋。平日里能待在一起的地方，不过是安静的图书馆、街角的咖啡馆、飘着热气的餐厅，或是灯光暗下来的电影院。没有什么轰轰烈烈的仪式，只是每天都能见到彼此，不必数着日历等假期，也不必隔着屏幕猜测一句话背后的情绪。", "原来，喜欢一个人，也可以是这样平常的事情。", "听她讲起今天遇到的趣事，在人群里牵着手，或者只是安静地坐在一起。那些曾经觉得遥不可及的安稳，如今竟成了日子里最寻常的部分。", "他低下头，把杯底最后一口咖啡喝完。", "咖啡已经微凉，入口仍有淡淡的苦涩，只是咽下去以后，唇齿间多了一点温和的回甘。", "他忽然觉得，自己是真的走了很远。", "远到终于有一天，可以停下来，回头看看那个曾经埋头赶路的少年。看看小镇的夏天，看看那些写不完的试卷、失眠的夜晚，还有那个隔着遥远距离，年轻却认真爱过一场的自己。", "那个不成熟的少年终于找到了方向，也找到了想要相伴一生的人。", "“走吧？”她站起身，顺手拿起搭在椅背上的外套。", "“嗯，走吧。”", "推开咖啡馆的门，傍晚的风迎面吹来。街边的路灯次第亮起，远处的晚餐香气混在人群的喧闹里。", "他牵起她的手，和她并肩走进渐渐亮起的灯火中。影子越拉越长，两个人的手也越拉越紧。", "这一次，他不必再一个人赶路了。"]}], "acts": [{"index": 0, "num": "第一幕", "title": "咖啡", "firstPage": 0}, {"index": 1, "num": "第二幕", "title": "旧夏", "firstPage": 1}, {"index": 2, "num": "第三幕", "title": "远风", "firstPage": 7}, {"index": 3, "num": "第四幕", "title": "回甘", "firstPage": 8}], "episodes": [{"index": 0, "label": "序", "pageIndex": 1}, {"index": 1, "label": "午后", "pageIndex": 2}, {"index": 2, "label": "下午", "pageIndex": 3}, {"index": 3, "label": "傍晚", "pageIndex": 4}, {"index": 4, "label": "深夜", "pageIndex": 5}, {"index": 5, "label": "剧终", "pageIndex": 6}]}, {"id": "essay-2", "num": "序二", "tag": "待续", "pillTitle": "序二 · 正在路上", "cardTitle": "下一段故事，正在路上", "cardExcerpt": "留给某个起风的傍晚，慢慢写下。", "cardMeta": "尚未落笔", "tone": "wind", "ready": false}, {"id": "essay-3", "num": "序三", "tag": "待续", "pillTitle": "序三 · 未完页码", "cardTitle": "留给往后的安静页码", "cardExcerpt": "时光还长，以后的随笔会一篇篇停在这里。", "cardMeta": "尚未落笔", "tone": "evening", "ready": false}]};
+    const DATA = {"essays": [{"id": "essay-1", "num": "序一", "tag": "短篇", "pillTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardTitle": "咖啡 · 旧夏 · 远风 · 回甘", "cardExcerpt": "关于小镇的夏天、远方的风，与灯火里的重逢。", "tone": "cafe", "ready": true, "bgm": {"src": "./bgm.mp3", "title": "卡农"}, "epigraphLines": ["我们走了很远，才终于敢回头。", "原来长大，是与年少的自己重逢。"], "dedicationLines": ["献给每天都能见到的你，", "愿往后余生，灯火常暖，晚风如常。"], "pages": [{"id": "act1", "actIndex": 0, "actNum": "第一幕", "actTitle": "咖啡", "subTitle": null, "scene": "cafe", "paras": ["咖啡馆总是很静谧。", "他将二人的外套叠好，放在旁边的空椅上，坐下后，很自然地牵起了她的手。", "安稳其实是一件很具体的事情，具体到每天都能见到她，具体到只要像现在这样，在温柔的空气里并肩依偎，掌心贴着掌心，时间仿佛就会慢下来。", "桌上的光影被窗外的树叶切得细碎。", "她空着的另一只手在手机屏幕上划动，正琢磨着晚上去吃什么。每个周末出去痛痛快快地吃上一顿，早已成了两人之间不成文的约定。她偶尔偏过头问他吃不吃火锅，要不要提前取号，眉眼间总带着几分商量的笑意。", "他大多时候只是说好。吃什么其实已经没那么重要了，重要的是推开门以后，傍晚的路灯一盏盏亮起来，将两个人的身影拉得很长。", "趁她低头看菜单的间隙，他端起桌上那杯已经温下来的咖啡，轻轻抿了一口。", "淡淡的苦味先在舌尖散开，随后被温和的香气慢慢托住。顺着喉咙咽下时，胸口也浮起一点踏实的暖意。杯壁贴着指腹，不烫，刚刚好。", "他看着杯沿那一圈浅浅的褐色痕迹，忽然有些走神。", "他已经很久没有这样平静地想起从前了。甚至有些记不清，自己第一次喝咖啡究竟是什么时候。那些说过的话、走过的路、遇见的人，都渐渐在时间里失去了原本的模样，唯独当时的那份情绪，仍像潮湿的空气，漫过心头，久久不散。", "以前的他总是在赶路，好像只要停下来回头看一眼，向前的脚步就会慢下来。", "直到此刻，手心里还留着她的温度，唇齿间还残留着咖啡温和的苦味，他才忽然想起，那个最早开始喝咖啡的年纪。", "或许，他就是从那时起，慢慢习惯了咖啡的味道。"]}, {"id": "act2-0", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "序", "epIndex": 0, "scene": "summer-noon", "paras": ["小镇的少年时代，是被一轮又一轮铃声切得极细的慢时光。", "日子就像缓缓流淌的河，绕过教室的门窗，穿过细长的走廊，又在铺开的一张张试卷间悄然分叉。", "每天都会有新的期待，但似乎又像昨天那样重演。风从窗外轻轻吹来，吹起一页页无人留意的诗篇，似乎在诉说着那苦涩的眷恋。", "那时候总觉得日子过得太慢，慢到一个普通的午后都没有尽头。"]}, {"id": "act2-1", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "午后", "epIndex": 1, "scene": "summer-noon", "paras": ["课桌窄得可怜，堆叠的书和做过的旧卷围在四周，像一座少年心里的大山。他把脸埋进校服袖口，枕着一截被压得发皱的手臂，在教室嘈杂的余音里，试着偷来片刻睡眠。窗外的蝉鸣断断续续，阳光越过窗框，在书页上缓缓移动。", "梦还没有来得及成形，上课铃总是那么绝情，响了一遍又一遍。", "少年抬起头，脸上还留着袖口的褶皱，眼前的黑板已经被午后的光照得发白。困意像一场迟迟不肯散去的雾，沉沉地压在眼皮上，而下一堂课，已经开始等他。", "咖啡似乎就是在那样的午后，悄悄成为了习惯。", "最普通的速溶咖啡，薄薄的一只纸袋，撕开，倒进杯底，再用热水冲开。没有奶，也没有糖。深褐色的液体在杯中慢慢旋开，热气升起来，又很快散在教室的空气里。", "他端起杯子，一口一口喝下去，任由苦涩沿着舌尖蔓延。", "那时还不懂得什么叫品味，也不知道苦涩之后是否真的会有回甘。他只知道这杯微苦的咖啡，能够驱散眼前的困意，好让他重新埋进那些看不完的公式、单词与题目里，继续走过一个又一个漫长的午后。", "后来才发现，青春里有些东西并不是因为喜欢才留下的。只是陪伴得太久，久到多年以后，连那一点苦味，也成了记忆里再也无法复制的温度。"]}, {"id": "act2-2", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "下午", "epIndex": 2, "scene": "summer-breeze", "paras": ["哨声响起，操场很快热闹起来。有人追逐，有人打球，有人趁着难得的空闲，在树荫下说着与考试毫无关系的话。风从操场另一端吹过来，带着夏天特有的燥热，吹动跑道边的树叶，也吹散了教室里积攒了一整周的沉闷。", "他却常常留在楼上。", "教室里只剩下零星几个人。阳光斜斜地落在桌角，静静地陪伴着少年。偶尔能听见楼下传来的笑声，遥远得像另一个世界。他大部分时间都会伏在桌上补觉，但也有时会翻出习题册，继续做那些似乎永远也做不完的题。", "一页又一页。", "写到某个地方，笔尖停顿片刻，窗外的风恰好吹过，卷起桌上的一角草稿纸。少年抬头望了一眼。小镇的屋檐安静地排列在远处，天空很蓝，云走得很慢。", "那时候，他还不知道自己将来会去哪里，也不知道远方究竟有多远。", "只是隐约觉得，眼前的生活不该就是全部。那些写不完的题、背不熟的单词，以及一个又一个被闹钟叫醒的清晨，或许终有一天，会把他送到一个很远的地方。", "少年并没有为此许下什么宏大的愿望。他只是继续低下了头，重新握起了笔。"]}, {"id": "act2-3", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "傍晚", "epIndex": 3, "scene": "summer-dusk", "paras": ["傍晚的铃声响起，晚读声渐渐低了下去，教室又恢复了一如既往的沉寂。远处的天边褪去了最后一点蓝，窗玻璃映着灯光，挽留着白日的最后一点余晖。", "不久，前门便会被轻轻推开。", "老师抱着一摞厚厚的试卷走上讲台，纸页在手中一张张翻动，发出细碎的沙沙声。那声音总是那么的刺耳，像某种准时赴约的雨，一滴一滴落下来，落在桌面，也落在每个人还没来得及松弛的神经上。", "少年似乎已然习惯，自觉地收起了摊开的课本，听着试卷被分发到每一排。窗外的暮色一点点沉下去，教室里的灯一盏接一盏亮起来。那一刻，他偶尔也会想，如果时间能在这里停一会儿就好了。可是，时间永远不会等人，新的试卷永远会如约而至。"]}, {"id": "act2-4", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "深夜", "epIndex": 4, "scene": "summer-night", "paras": ["一天最大的慰藉，莫过于回到温暖的家。", "少年的家里总有那么一盏黄色的灯光，桌上时常摆着刚买的鸡蛋饼，或者一碗热气腾腾的方便面，一旁还摆着洗净切好的水果，安安静静地待在那里。母亲很少问他考了多少分，也不着急催他睡觉，只是平和地坐在一旁，看着他吃上几口。", "那是一天里少有的、不必急着赶往下一件事情的时刻。", "他喜欢戴上耳机，靠在椅背上，暂时放空脑袋，把一天的压抑和苦楚藏进旋律。和弦在耳边缓缓流淌，仿佛窗外那些遥远的风声，带着一点说不清的自由。那时候，世界好像终于从试卷和排名里退了出去，只剩下一盏没有熄灭的灯，和一个不必向任何人解释疲惫的夜晚。", "可他也知道，这样的时间总是很短。", "等碗筷收好，他又回到书桌前。台灯在纸页上投下一圈安静的光，笔尖重新落下。窗外的小镇早已睡去，偶尔有一辆晚归的车从街道尽头驶过，车灯一闪，很快又消失在夜色里。", "指针不知不觉已经过了零点。", "那几年，他似乎总在和睡眠做一场漫长的拉锯。", "明明已经疲惫得睁不开眼，熄灯以后，脑海却依然清醒。白天没有解出的题，尚未揭晓的排名，还有那些被推迟到明天的事情，轮番浮现在黑暗里。夜色最浓的时候，反而有一种奇异的安静，仿佛整个小镇都在期待着一件即将发生、却又无人能够说清的事情。", "他翻过身，又翻回来。", "好不容易等到意识渐渐沉下去，清晨的闹钟却已经响了。", "每次从浅眠中醒来，他都会有一瞬间的恍惚。天还没有完全亮，窗外是薄薄的灰蓝色，昨夜的疲惫仍然留在身体里。他总会想，昨晚要是能再早一点睡着就好了。", "可这样的念头，第二天还是会出现。", "于是少年洗了把脸，又是熟悉的黑咖啡，又是数不清的试卷，日子就像一张张反反复复的草稿纸，写满了，就匆忙翻到下一页。"]}, {"id": "act2-5", "actIndex": 1, "actNum": "第二幕", "actTitle": "旧夏", "subTitle": "剧终", "epIndex": 5, "scene": "summer-end", "paras": ["日子就这样被翻了一页又一页，少年也不清楚过了多久，只记得过了很久，很久。", "那天似乎没有天气。没有风，也没有什么特别的光景，一切都平静得像无数个寻常的日子。", "少年答完最后一道题，轻轻合上笔盖。离交卷还有几分钟，他忽然不想再看试卷了，于是抬起头，望向教室的窗外。", "那是他最后一次，隔着这扇熟悉的窗户，望向这个生活了许多年的小镇。", "他原以为自己会很开心的。或许会如释重负，或许会有一种终于逃离漫长岁月的畅快。可真正到了这一刻，心里却意外地平静，甚至有些空落落的。", "窗外的日光一点一点地落下来，落在熟悉的街道，落在远处的屋檐，也落在那些再也不会重来的寻常日子里。", "他望了很久，忽然意识到，原来夜晚真的会结束。", "那些曾经以为望不到头的清晨，那些在困倦中熬过的午后，那些一遍遍写下又擦去的答案，那些咬着牙告诉自己再坚持一天的日子，竟然真的有了尽头。", "多年以后，再回想起那个小镇，很多细节都已经模糊了。", "原来青春并不总是盛大的。", "它也可以是小镇上一个寻常的夏天，是一段漫长到近乎重复的日子，是一个总觉得自己还不够好、却依然认真努力着的少年。", "那时的他并不知道，自己正在经历一生中再也不会有第二次的时光。", "他只知道明天还有课，桌上还有没写完的题，杯子里还剩一点没有喝完的咖啡。他想赶紧到达终点。", "于是他继续低下头，继续向前走。", "而多年以后，当他终于走过那些漫长的路，再偶然想起那个少年，才恍然明白：", "原来那杯没有加糖的黑咖啡，喝下去的从来不只是苦涩。", "还有一个小镇的夏天，一整个不知疲倦的少年时代，和那个曾经以为远方永远不会到来的自己。"]}, {"id": "act3", "actIndex": 2, "actNum": "第三幕", "actTitle": "远风", "subTitle": null, "scene": "wind", "paras": ["大学校园的树比小镇的高，风也似乎自由得多。", "那些曾经被围墙和课桌圈住的日子，终于在一张录取通知书之后，缓缓向远处铺展开来。道路变宽了，天空也变得开阔，陌生的城市里有许多从未见过的街道、灯火和人群。少年终于开始有了自己的时间。", "也是在刚离开家的那一年里，他认真地喜欢上了一个人。", "那是他第一次不再只盯着试卷与远方，而是试着把一颗毫无保留的心，轻轻地交到另外一个人手里。只是少年后来才明白，有些相遇并不是为了抵达圆满。那时的他们都曾认真，只是年少的真诚里，终究掺着太多不成熟。", "他开始期待假期，期待见面，期待那些能够真正触碰到彼此的日子。", "只是两个人的城市隔得太远。", "一年里大多数时候，他们见不到彼此，只能数着日历等寒假，再等暑假。那些被拉长的日子，全被装进一块发亮的手机屏幕里。隔着屏幕，他们分享各自的三餐、天气、琐碎的心情，也分享那些只有彼此才懂的小事。", "后来，许多争吵也从那方寸大小的微光里生了出来。", "隔着几千公里，文字渐渐变得不可靠。没有语气的句子，常常被读出另一种意思；一个迟迟没有到来的回复，也足以让人胡思乱想很久。明明只是极小的一件事，也容易被攒在心底，变成下一次争吵时解不开的结。", "有些夜晚，聊天会在两个人都筋疲力尽时结束。", "屏幕暗下去，房间重新归于寂静。他握着手机，听见窗外偶尔驶过的车辆声，心里像是忽然空出了一小块地方。明明几个小时前还在认真地说着喜欢，到了最后，却连一句好好告别的话都说不完整。", "其实他们谁都没有错。", "没有背叛，也没有刻意的伤害。有的只是两个同样认真、却还不懂得如何跨越距离的年轻人。他想证明自己在意，她也只是在等一份触手可及的安稳。或许命运就是这样，刻意让两条线相交，又让他们终归平行。", "他们曾经以为，足够真诚与喜欢就能让距离变得很近。", "后来才知道，距离并不只存在于地图上。它也藏在没有及时说出口的话里，藏在无法拥抱的时刻里，藏在一个人需要安慰时，另一个人恰好不在身边的那些夜晚。", "那些说不清的矛盾，像一场下不完的细雨，起初只是偶尔打湿衣角，后来却渐渐漫过了整段原本澄澈的喜欢。", "他们也曾努力修补。", "有过争吵后的道歉，有过重新开始的约定，也有过某个瞬间，明明已经很疲惫，却还是舍不得挂断电话。每一次和好，都像是重新把散落的东西拾起来，小心翼翼地放回原处。他们以为只要再耐心一点，再多坚持一会儿，就能重新回到最初的样子。", "可是有些东西，一旦在漫长的等待里积攒了太多失落，便很难再像从前那样轻易地被抚平。", "后来，这段路还是走到了尽头。", "没有歇斯底里的告别，也没有谁真正说清楚了所有的遗憾。只是某一个寻常的夜晚，两个人都疲惫地明白，原来当初认真许下的那些誓言，大概这一生都不会兑现了。", "那天之后，手机依然会亮起，校园里的风也依然照常吹过。食堂的人声、傍晚的树影、宿舍楼下的灯光，都没有因为一段感情的结束而改变。只是他偶尔经过某个熟悉的地方，还是会有一瞬间的恍惚，仿佛下一秒，那个曾经熟悉的名字就会重新出现在屏幕上。", "少年花了好久，才慢慢习惯那些不再需要分享的日子。", "多年后再想起那段时光，他并不觉得当时的自己有多么笨拙，也从未后悔过那样认真地喜欢一个人。", "那时候的他，不过是刚走出试卷的阴影，太过于年轻。", "年轻到以为只要足够真诚，就可以抵过漫长的距离，只要两个人都不放手，所有的问题便总能找到答案；却还没有学会，怎样在爱一个人的同时，也理解她的沉默、她的不安，以及那些与自己不同的期待。", "后来，他终于明白，喜欢一个人和好好爱一个人，原来是两件需要慢慢学会的事。", "只是那时的他不知道。", "他只知道，曾经有一个人，真实地走进过自己的青春。她陪他度过了一段很长的远距离，也让那个习惯独自赶路的少年，第一次认真地期待过另一个人的明天。", "青春大概就是这样吧。", "它让一个人第一次满怀欢喜地走向另一个人，也让他第一次明白，有些相遇并不一定会抵达永远。", "但那些曾经交付出去的真心，并不会因为故事有了结尾，就变得不再珍贵。", "就像大学校园里每年都会落下的叶子，风吹过以后，树仍会重新长出新绿。只是有些季节，终究只能留在记忆里了。", "而那个曾经在小镇里盼望远方的少年，也终于在远方，学会了另一种成长。"]}, {"id": "act4", "actIndex": 3, "actNum": "第四幕", "actTitle": "回甘", "subTitle": null, "scene": "evening", "isFinal": true, "paras": ["掌心里忽然轻轻动了一下。", "他回过神来，窗外的天色已经比方才暖了些，斜阳把木桌染成柔和的浅金色。身旁的她把手机往他这边偏了偏，笑着说前面只剩三桌了，再坐一会儿就可以过去。", "他点点头，反手将她的手指轻轻握紧。", "他突然觉得好幸福。", "在这座城市里，他们还没有属于自己的小屋。平日里能待在一起的地方，不过是安静的图书馆、街角的咖啡馆、飘着热气的餐厅，或是灯光暗下来的电影院。没有什么轰轰烈烈的仪式，只是每天都能见到彼此，不必数着日历等假期，也不必隔着屏幕猜测一句话背后的情绪。", "原来，喜欢一个人，也可以是这样平常的事情。", "听她讲起今天遇到的趣事，在人群里牵着手，或者只是安静地坐在一起。那些曾经觉得遥不可及的安稳，如今竟成了日子里最寻常的部分。", "他低下头，把杯底最后一口咖啡喝完。", "咖啡已经微凉，入口仍有淡淡的苦涩，只是咽下去以后，唇齿间多了一点温和的回甘。", "他忽然觉得，自己是真的走了很远。", "远到终于有一天，可以停下来，回头看看那个曾经埋头赶路的少年。看看小镇的夏天，看看那些写不完的试卷、失眠的夜晚，还有那个隔着遥远距离，年轻却认真爱过一场的自己。", "那个不成熟的少年终于找到了方向，也找到了想要相伴一生的人。", "“走吧？”她站起身，顺手拿起搭在椅背上的外套。", "“嗯，走吧。”", "推开咖啡馆的门，傍晚的风迎面吹来。街边的路灯次第亮起，远处的晚餐香气混在人群的喧闹里。", "他牵起她的手，和她并肩走进渐渐亮起的灯火中。影子越拉越长，两个人的手也越拉越紧。", "这一次，他不必再一个人赶路了。"]}], "acts": [{"index": 0, "num": "第一幕", "title": "咖啡", "firstPage": 0}, {"index": 1, "num": "第二幕", "title": "旧夏", "firstPage": 1}, {"index": 2, "num": "第三幕", "title": "远风", "firstPage": 7}, {"index": 3, "num": "第四幕", "title": "回甘", "firstPage": 8}], "episodes": [{"index": 0, "label": "序", "pageIndex": 1}, {"index": 1, "label": "午后", "pageIndex": 2}, {"index": 2, "label": "下午", "pageIndex": 3}, {"index": 3, "label": "傍晚", "pageIndex": 4}, {"index": 4, "label": "深夜", "pageIndex": 5}, {"index": 5, "label": "剧终", "pageIndex": 6}]}, {"id": "essay-2", "num": "序二", "tag": "待续", "pillTitle": "序二 · 正在路上", "cardTitle": "下一段故事，正在路上", "cardExcerpt": "留给某个起风的傍晚，慢慢写下。", "tone": "wind", "ready": false, "bgm": null}, {"id": "essay-3", "num": "序三", "tag": "待续", "pillTitle": "序三 · 未完页码", "cardTitle": "留给往后的安静页码", "cardExcerpt": "时光还长，以后的随笔会一篇篇停在这里。", "tone": "evening", "ready": false, "bgm": null}]};
     const ESSAYS = DATA.essays;
 
     const SIZES = ["sm", "md", "lg"];
@@ -1609,7 +1633,6 @@
       actNav: document.getElementById("actNav"),
       musicBtn: document.getElementById("musicBtn"),
       coverMusicBtn: document.getElementById("coverMusicBtn"),
-      galleryMusicBtn: document.getElementById("galleryMusicBtn"),
       bgmAudio: document.getElementById("bgmAudio"),
       sizeBtn: document.getElementById("sizeBtn"),
       themeBtn: document.getElementById("themeBtn"),
@@ -1654,18 +1677,30 @@
     }
 
     /* ========================================
-       BGM PLAYER (卡农 · 自动播放 + 暂停/继续)
+       PER-BOOK BGM PLAYER (主页静音 · 每本书独立配乐)
        ======================================== */
     const TARGET_VOL = 0.42;
     let bgmPlaying = false;
     let bgmUserPaused = false;
+    let currentBgmSrc = "";
     let fadeFrame = null;
+    let bookUnlockCleanup = null;
     els.bgmAudio.volume = 0;
 
+    function clearBookUnlock() {
+      if (bookUnlockCleanup) {
+        bookUnlockCleanup();
+        bookUnlockCleanup = null;
+      }
+    }
+
     function renderMusicButtons() {
+      const essay = currentEssay();
+      const hasBgm = !!(essay && essay.bgm && essay.bgm.src);
       const html = bgmPlaying ? ICON_PAUSE : ICON_PLAY;
       const tip = bgmPlaying ? "暂停音乐" : "继续播放";
-      [els.musicBtn, els.coverMusicBtn, els.galleryMusicBtn].forEach((btn) => {
+      [els.musicBtn, els.coverMusicBtn].forEach((btn) => {
+        btn.classList.toggle("hidden", !hasBgm);
         btn.innerHTML = html;
         btn.title = tip;
         btn.setAttribute("aria-label", tip);
@@ -1691,11 +1726,19 @@
     }
 
     function startBgm() {
+      const essay = currentEssay();
+      if (!essay || !essay.bgm || !essay.bgm.src) return Promise.resolve(false);
+      if (currentBgmSrc !== essay.bgm.src) {
+        currentBgmSrc = essay.bgm.src;
+        els.bgmAudio.src = essay.bgm.src;
+        els.bgmAudio.load();
+      }
       const p = els.bgmAudio.play();
       if (p && typeof p.then === "function") {
         return p.then(() => {
           bgmPlaying = true;
           bgmUserPaused = false;
+          clearBookUnlock();
           renderMusicButtons();
           fadeAudio(TARGET_VOL, 1200);
           return true;
@@ -1704,69 +1747,147 @@
       return Promise.resolve(false);
     }
 
-    function pauseBgm() {
+    function pauseBgm(userInitiated = true) {
       bgmPlaying = false;
-      bgmUserPaused = true;
+      if (userInitiated) bgmUserPaused = true;
       renderMusicButtons();
-      fadeAudio(0, 600, () => {
+      fadeAudio(0, 620, () => {
         if (!bgmPlaying) els.bgmAudio.pause();
       });
     }
 
+    function syncBookBgm(essay, resetUserPause = false) {
+      clearBookUnlock();
+      if (resetUserPause) bgmUserPaused = false;
+      if (!essay || !essay.bgm || !essay.bgm.src) {
+        renderMusicButtons();
+        if (bgmPlaying) pauseBgm(false);
+        return;
+      }
+      if (currentBgmSrc !== essay.bgm.src) {
+        currentBgmSrc = essay.bgm.src;
+        els.bgmAudio.pause();
+        els.bgmAudio.volume = 0;
+        els.bgmAudio.src = essay.bgm.src;
+        els.bgmAudio.currentTime = 0;
+        bgmPlaying = false;
+      }
+      renderMusicButtons();
+      if (!bgmPlaying && !bgmUserPaused) {
+        startBgm().then((ok) => {
+          if (ok || state.view === "gallery" || bgmUserPaused) return;
+          // Direct deep-link fallback: unlock on first interaction ONLY while inside a book
+          const unlock = (e) => {
+            if (state.view === "gallery") {
+              clearBookUnlock();
+              return;
+            }
+            if (e.target && (e.target.closest("#musicBtn") || e.target.closest("#coverMusicBtn") || e.target.closest("#coverBackBtn"))) return;
+            if (!bgmPlaying && !bgmUserPaused) {
+              startBgm().then((started) => { if (started) clearBookUnlock(); });
+            } else {
+              clearBookUnlock();
+            }
+          };
+          const events = ["pointerdown", "touchstart", "keydown", "click"];
+          events.forEach((ev) => document.addEventListener(ev, unlock, { capture: true, passive: true }));
+          bookUnlockCleanup = () => {
+            events.forEach((ev) => document.removeEventListener(ev, unlock, true));
+          };
+        });
+      }
+    }
+
+    function leaveBookBgm() {
+      clearBookUnlock();
+      bgmUserPaused = false;
+      if (bgmPlaying || !els.bgmAudio.paused) {
+        bgmPlaying = false;
+        renderMusicButtons();
+        fadeAudio(0, 680, () => {
+          if (!bgmPlaying && state.view === "gallery") {
+            els.bgmAudio.pause();
+          }
+        });
+      } else {
+        renderMusicButtons();
+      }
+    }
+
     function toggleBgm(e) {
       if (e) e.stopPropagation();
-      if (bgmPlaying) pauseBgm();
+      if (bgmPlaying) pauseBgm(true);
       else startBgm();
     }
 
-    [els.musicBtn, els.coverMusicBtn, els.galleryMusicBtn].forEach((btn) => {
+    [els.musicBtn, els.coverMusicBtn].forEach((btn) => {
       btn.addEventListener("click", toggleBgm);
     });
 
-    function tryAutoplayOnLoad() {
-      startBgm().then((ok) => {
-        if (ok) return;
-        const unlock = (e) => {
-          if (e.target && (e.target.closest("#musicBtn") || e.target.closest("#coverMusicBtn") || e.target.closest("#galleryMusicBtn"))) return;
-          if (!bgmPlaying && !bgmUserPaused) {
-            startBgm().then((started) => { if (started) removeUnlock(); });
-          } else {
-            removeUnlock();
-          }
-        };
-        function removeUnlock() {
-          ["pointerdown", "touchstart", "keydown", "click"].forEach((ev) =>
-            document.removeEventListener(ev, unlock, true)
-          );
-        }
-        ["pointerdown", "touchstart", "keydown", "click"].forEach((ev) =>
-          document.addEventListener(ev, unlock, { capture: true, passive: true })
-        );
-      });
-    }
-
     /* ========================================
-       CURVED HORIZONTAL CURTAIN GALLERY PHYSICS
+       INFINITE-LOOP SILKY CURVED CURTAIN GALLERY
        ======================================== */
-    let galleryPos = 0;       // continuous smoothed float index
-    let galleryTarget = 0;    // target index
-    let gallerySnapped = 0;   // currently centered integer index
+    const ESSAY_COUNT = ESSAYS.length;
+    const RING_COPIES = Math.max(2, Math.ceil(6 / ESSAY_COUNT));
+    const RING_LEN = ESSAY_COUNT * RING_COPIES;
+
+    let galleryPos = 0;           // continuous unwrapped ring position
+    let galleryVel = 0;           // velocity in cards / sec
+    let gallerySnapTarget = 0;    // integer target when spring-settling, or null during free scroll/drag
+    let galleryWheelTarget = 0;   // smooth wheel follower target
+    let wheelActive = false;
+    let wheelAnchorPos = 0;
+    let wheelAccum = 0;
+    let wheelIdleTimer = null;
+    let activeEssayIdx = 0;       // 0 .. ESSAY_COUNT-1
     let isDragging = false;
     let dragStartX = 0;
-    let dragStartTarget = 0;
+    let dragStartPos = 0;
+    let dragLastX = 0;
+    let dragLastTime = 0;
+    let dragVel = 0;
     let dragMoved = false;
-    let wheelSnapTimer = null;
-    let curtainCards = [];
+    let galleryDirty = true;
+    let lastGalleryTime = performance.now();
+    let curtainSlots = [];
     let arcTotalLen = 120;
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function getCardSpacing() {
+      if (window.innerWidth <= 640) return Math.min(window.innerWidth * 0.86, 360);
+      return Math.min(window.innerWidth * 0.60, 620);
+    }
+
+    function getCenteredCardEl(essayIdx) {
+      let best = null;
+      let bestDist = Infinity;
+      curtainSlots.forEach((slot) => {
+        if (slot.essayIdx !== essayIdx) return;
+        let off = mod(slot.ringIdx - galleryPos, RING_LEN);
+        if (off > RING_LEN / 2) off -= RING_LEN;
+        const d = Math.abs(off);
+        if (d < bestDist) {
+          bestDist = d;
+          best = slot.el;
+        }
+      });
+      return best;
+    }
 
     function buildGalleryCurtains() {
       els.curtainStage.innerHTML = "";
-      curtainCards = [];
+      curtainSlots = [];
 
-      ESSAYS.forEach((essay, idx) => {
+      for (let k = 0; k < RING_LEN; k++) {
+        const essayIdx = k % ESSAY_COUNT;
+        const essay = ESSAYS[essayIdx];
         const card = document.createElement("div");
         card.className = "curtain-card" + (essay.ready ? "" : " is-placeholder");
-        card.dataset.index = idx;
+        card.dataset.ringIndex = k;
+        card.dataset.essayIndex = essayIdx;
         card.dataset.tone = essay.tone;
         card.innerHTML = `
           <div class="curtain-wash"></div>
@@ -1776,16 +1897,14 @@
             <div class="curtain-title">${essay.cardTitle}</div>
             <div class="curtain-rule"></div>
             <p class="curtain-excerpt">${essay.cardExcerpt}</p>
-            <div class="curtain-footer-meta">
-              <span>${essay.cardMeta}</span>
-              ${essay.ready ? '<span class="curtain-open-hint">轻点展开 →</span>' : ''}
-            </div>
           </div>
         `;
-        card.addEventListener("click", (e) => {
+        card.addEventListener("click", () => {
           if (dragMoved || state.transitioning) return;
-          if (Math.round(galleryTarget) !== idx) {
-            snapGalleryTo(idx);
+          let off = mod(k - galleryPos, RING_LEN);
+          if (off > RING_LEN / 2) off -= RING_LEN;
+          if (Math.abs(off) > 0.35) {
+            glideGalleryTo(Math.round(galleryPos + off));
             return;
           }
           if (!essay.ready) {
@@ -1795,11 +1914,11 @@
             showToast(`「${essay.num}」尚未落笔，留给往后的时光`);
             return;
           }
-          expandCurtainToCover(idx, card);
+          expandCurtainToCover(essayIdx, card);
         });
         els.curtainStage.appendChild(card);
-        curtainCards.push(card);
-      });
+        curtainSlots.push({ ringIdx: k, essayIdx, el: card });
+      }
 
       // Build drawer index list
       els.drawerIndex.innerHTML = `<div class="drawer-index-title">目录</div>`;
@@ -1809,15 +1928,21 @@
         btn.innerHTML = `<span>${essay.num}　${essay.cardTitle}</span><span style="font-size:0.8rem;color:var(--ink-muted)">${essay.tag}</span>`;
         btn.addEventListener("click", () => {
           closePrefaceDrawer();
+          // Find shortest infinite-ring step to this essay
+          const curMod = mod(Math.round(galleryPos), ESSAY_COUNT);
+          let delta = idx - curMod;
+          if (delta > ESSAY_COUNT / 2) delta -= ESSAY_COUNT;
+          if (delta < -ESSAY_COUNT / 2) delta += ESSAY_COUNT;
+          const targetUnwrapped = Math.round(galleryPos) + delta;
           if (essay.ready) {
-            snapGalleryTo(idx);
+            glideGalleryTo(targetUnwrapped);
             setTimeout(() => {
-              if (state.view === "gallery" && curtainCards[idx]) {
-                expandCurtainToCover(idx, curtainCards[idx]);
+              if (state.view === "gallery") {
+                expandCurtainToCover(idx, getCenteredCardEl(idx));
               }
-            }, 260);
+            }, delta === 0 ? 120 : 340);
           } else {
-            snapGalleryTo(idx);
+            glideGalleryTo(targetUnwrapped);
           }
         });
         els.drawerIndex.appendChild(btn);
@@ -1826,134 +1951,247 @@
       arcTotalLen = els.arcProgress.getTotalLength();
       els.arcProgress.style.strokeDasharray = `${arcTotalLen * 0.34} ${arcTotalLen}`;
       updateGalleryHUD(0, true);
+      galleryDirty = true;
     }
 
-    function clampGallery(val) {
-      return Math.max(0, Math.min(ESSAYS.length - 1, val));
+    function glideGalleryTo(unwrappedTarget, initialVel) {
+      wheelActive = false;
+      clearTimeout(wheelIdleTimer);
+      gallerySnapTarget = Math.round(unwrappedTarget);
+      galleryWheelTarget = gallerySnapTarget;
+      if (typeof initialVel === "number") galleryVel = initialVel;
+      galleryDirty = true;
+      updateGalleryHUD(gallerySnapTarget, false);
     }
 
-    function snapGalleryTo(idx) {
-      galleryTarget = clampGallery(Math.round(idx));
-      updateGalleryHUD(galleryTarget, false);
+    function stepGalleryBy(dir) {
+      const base = gallerySnapTarget !== null ? gallerySnapTarget : Math.round(galleryPos);
+      glideGalleryTo(base + dir);
     }
 
-    function updateGalleryHUD(idx, immediate) {
-      const clamped = Math.max(0, Math.min(ESSAYS.length - 1, Math.round(idx)));
-      const essay = ESSAYS[clamped];
-      els.pillPrevBtn.disabled = clamped <= 0;
-      els.pillNextBtn.disabled = clamped >= ESSAYS.length - 1;
+    function updateGalleryHUD(posVal, immediate) {
+      const nextIdx = mod(Math.round(posVal), ESSAY_COUNT);
+      const essay = ESSAYS[nextIdx];
 
       if (immediate) {
-        gallerySnapped = clamped;
+        activeEssayIdx = nextIdx;
         els.pillTitleText.textContent = essay.pillTitle;
-      } else if (clamped !== gallerySnapped) {
-        const dir = clamped > gallerySnapped ? 1 : -1;
-        gallerySnapped = clamped;
+      } else if (nextIdx !== activeEssayIdx) {
+        const prevIdx = activeEssayIdx;
+        let dir = nextIdx - prevIdx;
+        if (dir > ESSAY_COUNT / 2) dir -= ESSAY_COUNT;
+        if (dir < -ESSAY_COUNT / 2) dir += ESSAY_COUNT;
+        const sign = dir >= 0 ? 1 : -1;
+        activeEssayIdx = nextIdx;
+
         els.pillTitleText.style.opacity = "0";
-        els.pillTitleText.style.transform = `translateY(${dir * -12}px)`;
+        els.pillTitleText.style.transform = `translateY(${sign * -12}px)`;
         setTimeout(() => {
           els.pillTitleText.textContent = essay.pillTitle;
           els.pillTitleText.style.transition = "none";
-          els.pillTitleText.style.transform = `translateY(${dir * 12}px)`;
+          els.pillTitleText.style.transform = `translateY(${sign * 12}px)`;
           void els.pillTitleText.offsetWidth;
           els.pillTitleText.style.transition = "";
           els.pillTitleText.style.opacity = "1";
           els.pillTitleText.style.transform = "translateY(0)";
-        }, 130);
+        }, 125);
       }
 
-      // Sync subtle backdrop mood on gallery hover/selection
+      // Smooth curved arc indicator mapped to active book
+      const ratio = ESSAY_COUNT > 1 ? activeEssayIdx / (ESSAY_COUNT - 1) : 0;
+      const segLen = arcTotalLen * 0.34;
+      els.arcProgress.style.strokeDashoffset = (-(ratio * (arcTotalLen - segLen))).toFixed(2);
+
+      // Gentle CSS orb color tint only — NEVER resets canvas particles mid-swipe
       if (state.view === "gallery") {
-        const toneScene = essay.tone === "wind" ? "wind" : (essay.tone === "evening" ? "evening" : "gallery");
-        setScene(toneScene);
+        document.documentElement.setAttribute("data-gallery-tone", essay.tone || "cafe");
       }
     }
 
     function renderCurtainTransforms() {
-      const maxIdx = Math.max(1, ESSAYS.length - 1);
-      const spacing = Math.min(window.innerWidth * 0.72, 740);
-      const velocity = Math.abs(galleryTarget - galleryPos);
+      const spacing = getCardSpacing();
 
-      curtainCards.forEach((card, i) => {
-        const offset = i - galleryPos;
+      for (let s = 0; s < curtainSlots.length; s++) {
+        const slot = curtainSlots[s];
+        const card = slot.el;
+        let offset = mod(slot.ringIdx - galleryPos, RING_LEN);
+        if (offset > RING_LEN / 2) offset -= RING_LEN;
+
         const absOff = Math.abs(offset);
+        if (absOff > 2.25) {
+          card.style.opacity = "0";
+          card.style.visibility = "hidden";
+          card.style.pointerEvents = "none";
+          card.classList.remove("is-center");
+          continue;
+        }
+
         const tx = offset * spacing;
-        const tz = -absOff * 165;
-        const rotY = Math.max(-28, Math.min(28, -offset * 16));
-        const scale = Math.max(0.82, 1 - absOff * 0.11);
-        const opacity = Math.max(0.28, 1 - absOff * 0.42);
-        const blurPx = Math.min(2.4, velocity * 1.8) + (absOff > 0.35 ? Math.min(1.6, absOff * 0.8) : 0);
+        const tz = -Math.pow(absOff, 1.32) * 150;
+        const rotY = Math.max(-28, Math.min(28, -offset * 15.5));
+        const scale = Math.max(0.83, 1 - absOff * 0.095);
+        const opacity = absOff > 1.35
+          ? Math.max(0, (2.25 - absOff) / 0.9 * 0.44)
+          : Math.max(0.44, 1 - absOff * 0.40);
 
-        card.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.visibility = "visible";
+        card.style.pointerEvents = absOff < 1.6 ? "auto" : "none";
+        card.style.transform = `translate3d(${tx.toFixed(2)}px, 0, ${tz.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
         card.style.opacity = opacity.toFixed(3);
-        card.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : "none";
-        card.style.zIndex = String(20 - Math.round(absOff * 5));
+        card.style.zIndex = String(30 - Math.round(absOff * 8));
         card.classList.toggle("is-center", absOff < 0.35);
-      });
-
-      // Update curved SVG arc highlight smoothly
-      const ratio = galleryPos / maxIdx;
-      const segLen = arcTotalLen * 0.34;
-      const offsetArc = -(ratio * (arcTotalLen - segLen));
-      els.arcProgress.style.strokeDashoffset = offsetArc.toFixed(2);
+      }
     }
 
-    function tickGalleryLoop() {
+    function tickGalleryLoop(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastGalleryTime) / 1000));
+      lastGalleryTime = now;
+
       if (state.view === "gallery") {
-        const easeFactor = isDragging ? 0.22 : 0.10;
-        galleryPos += (galleryTarget - galleryPos) * easeFactor;
-        if (Math.abs(galleryTarget - galleryPos) < 0.0008) {
-          galleryPos = galleryTarget;
+        if (isDragging) {
+          // 1:1 direct tracking while dragging; transforms rendered immediately
+        } else if (wheelActive) {
+          // Velvet exponential follow for mouse wheel & trackpad stream
+          const alpha = 1 - Math.exp(-15 * dt);
+          const prevPos = galleryPos;
+          galleryPos += (galleryWheelTarget - galleryPos) * alpha;
+          galleryVel = (galleryPos - prevPos) / dt;
+          galleryDirty = true;
+          updateGalleryHUD(galleryPos, false);
+        } else if (gallerySnapTarget !== null) {
+          // Analytical critically-damped spring (Apple-style 60Hz/120Hz identical smoothness)
+          const omega = 9.2;
+          const e = Math.exp(-omega * dt);
+          const x0 = galleryPos - gallerySnapTarget;
+          const v0 = galleryVel;
+          const newX = (x0 + (v0 + omega * x0) * dt) * e;
+          const newV = (v0 - omega * (v0 + omega * x0) * dt) * e;
+          galleryPos = gallerySnapTarget + newX;
+          galleryVel = newV;
+          galleryDirty = true;
+          updateGalleryHUD(galleryPos, false);
+
+          if (Math.abs(newX) < 0.0005 && Math.abs(newV) < 0.002) {
+            galleryPos = gallerySnapTarget;
+            galleryVel = 0;
+            // Re-center unwrapped coordinate silently modulo RING_LEN when resting to prevent float drift
+            const wrappedRest = mod(galleryPos, RING_LEN);
+            galleryPos = wrappedRest;
+            gallerySnapTarget = wrappedRest;
+            galleryWheelTarget = wrappedRest;
+            renderCurtainTransforms();
+            galleryDirty = false;
+          }
         }
-        renderCurtainTransforms();
+
+        if (galleryDirty) {
+          renderCurtainTransforms();
+          if (isDragging) galleryDirty = false;
+        }
       }
       requestAnimationFrame(tickGalleryLoop);
     }
 
-    // Pointer drag / swipe on curtain stage
+    // Pointer / Touch drag with real inertial flick velocity
     els.curtainStage.addEventListener("pointerdown", (e) => {
       if (state.view !== "gallery" || state.drawerOpen || state.transitioning) return;
+      if (e.button !== undefined && e.button !== 0) return;
       isDragging = true;
+      wheelActive = false;
+      clearTimeout(wheelIdleTimer);
+      gallerySnapTarget = null;
+      galleryVel = 0;
       dragMoved = false;
       dragStartX = e.clientX;
-      dragStartTarget = galleryTarget;
+      dragStartPos = galleryPos;
+      dragLastX = e.clientX;
+      dragLastTime = performance.now();
+      dragVel = 0;
       els.curtainStage.classList.add("grabbing");
     });
 
     window.addEventListener("pointermove", (e) => {
       if (!isDragging) return;
-      const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 6) dragMoved = true;
-      const stepPx = Math.min(window.innerWidth * 0.62, 540);
-      const raw = dragStartTarget - dx / stepPx;
-      // Soft rubber-band resistance at edges
-      if (raw < 0) galleryTarget = raw * 0.25;
-      else if (raw > ESSAYS.length - 1) galleryTarget = (ESSAYS.length - 1) + (raw - (ESSAYS.length - 1)) * 0.25;
-      else galleryTarget = raw;
-      updateGalleryHUD(galleryTarget, false);
+      const now = performance.now();
+      const dx = e.clientX - dragLastX;
+      const totalDx = e.clientX - dragStartX;
+      if (Math.abs(totalDx) > 5) dragMoved = true;
+
+      const stepPx = getCardSpacing();
+      const dt = Math.max(0.004, (now - dragLastTime) / 1000);
+      galleryPos = dragStartPos - totalDx / stepPx;
+      const instVel = -(dx / stepPx) / dt;
+      dragVel = dragVel * 0.62 + instVel * 0.38;
+
+      dragLastX = e.clientX;
+      dragLastTime = now;
+      galleryDirty = true;
+      updateGalleryHUD(galleryPos, false);
     });
 
-    window.addEventListener("pointerup", () => {
+    function endDrag() {
       if (!isDragging) return;
       isDragging = false;
       els.curtainStage.classList.remove("grabbing");
-      snapGalleryTo(galleryTarget);
-      setTimeout(() => { dragMoved = false; }, 60);
-    });
 
-    // Mouse wheel scrubbing in gallery mode
+      const idleMs = performance.now() - dragLastTime;
+      let releaseVel = idleMs > 85 ? dragVel * 0.2 : dragVel;
+      releaseVel = Math.max(-7.5, Math.min(7.5, releaseVel));
+
+      // Project inertial landing point (capped to ±3 cards per flick for graceful control)
+      const rawDelta = (galleryPos - dragStartPos) + releaseVel * 0.24;
+      const clampedDelta = Math.max(-3, Math.min(3, rawDelta));
+      let target = Math.round(dragStartPos + clampedDelta);
+
+      // Gentle directional assist: a quick short flick still advances cleanly by 1 book
+      if (target === Math.round(dragStartPos) && Math.abs(releaseVel) > 0.72) {
+        target = Math.round(dragStartPos) + Math.sign(releaseVel);
+      }
+
+      glideGalleryTo(target, releaseVel * 0.82);
+      setTimeout(() => { dragMoved = false; }, 55);
+    }
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    // Velvet Mouse Wheel & Trackpad Continuous Scrubbing (Infinite Loop)
     els.curtainStage.addEventListener("wheel", (e) => {
       if (state.view !== "gallery" || state.drawerOpen || state.transitioning) return;
       e.preventDefault();
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      galleryTarget = Math.max(-0.2, Math.min(ESSAYS.length - 0.8, galleryTarget + delta * 0.0022));
-      updateGalleryHUD(galleryTarget, false);
-      clearTimeout(wheelSnapTimer);
-      wheelSnapTimer = setTimeout(() => snapGalleryTo(galleryTarget), 140);
+
+      const scaleUnit = e.deltaMode === 1 ? 34 : (e.deltaMode === 2 ? 420 : 1);
+      const dx = e.deltaX * scaleUnit;
+      const dy = e.deltaY * scaleUnit;
+      const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+      if (Math.abs(delta) < 0.5) return;
+
+      if (!wheelActive) {
+        wheelActive = true;
+        wheelAnchorPos = galleryPos;
+        galleryWheelTarget = galleryPos;
+        wheelAccum = 0;
+        gallerySnapTarget = null;
+      }
+
+      const dCards = (delta / getCardSpacing()) * 0.92;
+      galleryWheelTarget += dCards;
+      wheelAccum += dCards;
+      galleryDirty = true;
+
+      clearTimeout(wheelIdleTimer);
+      wheelIdleTimer = setTimeout(() => {
+        const anchorRound = Math.round(wheelAnchorPos);
+        let target = Math.round(galleryWheelTarget);
+        // Single discrete wheel notch or short flick advances cleanly instead of bouncing back
+        if (target === anchorRound && Math.abs(wheelAccum) >= 0.06) {
+          target = anchorRound + Math.sign(wheelAccum);
+        }
+        glideGalleryTo(target, Math.max(-5, Math.min(5, galleryVel * 0.7)));
+      }, 125);
     }, { passive: false });
 
-    els.pillPrevBtn.addEventListener("click", () => snapGalleryTo(gallerySnapped - 1));
-    els.pillNextBtn.addEventListener("click", () => snapGalleryTo(gallerySnapped + 1));
+    els.pillPrevBtn.addEventListener("click", () => stepGalleryBy(-1));
+    els.pillNextBtn.addEventListener("click", () => stepGalleryBy(1));
 
     /* ========================================
        PREFACE DRAWER (序)
@@ -1987,6 +2225,8 @@
       state.transitioning = true;
       state.essayIndex = essayIdx;
       closePrefaceDrawer();
+      // Start this book's own BGM synchronously inside the user gesture so it swells in smoothly
+      syncBookBgm(ESSAYS[essayIdx], true);
 
       if (reduceMotion || !cardEl) {
         state.transitioning = false;
@@ -2039,12 +2279,6 @@
       }
       state.transitioning = true;
 
-      // Measure target centered card geometry cleanly
-      const targetW = Math.min(window.innerWidth * (window.innerWidth <= 640 ? 0.82 : 0.74), 660);
-      const targetH = Math.max(window.innerWidth <= 640 ? 300 : 330, Math.min(window.innerHeight * (window.innerWidth <= 640 ? 0.52 : 0.56), window.innerWidth <= 640 ? 390 : 450));
-      const targetL = (window.innerWidth - targetW) / 2;
-      const targetT = (window.innerHeight - targetH) / 2;
-
       const veil = els.expandVeil;
       veil.style.transition = "none";
       veil.style.display = "block";
@@ -2056,8 +2290,18 @@
       veil.style.opacity = "0.96";
 
       galleryPos = state.essayIndex;
-      galleryTarget = state.essayIndex;
+      gallerySnapTarget = state.essayIndex;
+      galleryWheelTarget = state.essayIndex;
+      galleryVel = 0;
+      galleryDirty = true;
       showGallery(true);
+
+      const targetCard = getCenteredCardEl(state.essayIndex);
+      const rect = targetCard ? targetCard.getBoundingClientRect() : null;
+      const targetW = rect ? rect.width : Math.min(window.innerWidth * (window.innerWidth <= 640 ? 0.82 : 0.68), 590);
+      const targetH = rect ? rect.height : Math.max(window.innerWidth <= 640 ? 300 : 310, Math.min(window.innerHeight * 0.55, 430));
+      const targetL = rect ? rect.left : (window.innerWidth - targetW) / 2;
+      const targetT = rect ? rect.top : (window.innerHeight - targetH) / 2;
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -2344,6 +2588,7 @@
 
     function showGallery(pushHash = true) {
       state.view = "gallery";
+      leaveBookBgm();
       document.body.classList.add("gallery-lock");
       els.galleryView.classList.remove("hidden", "fading-out");
       els.coverView.classList.add("hidden");
@@ -2351,8 +2596,8 @@
       els.topbar.classList.add("hidden");
       els.progressTrack.classList.remove("visible");
 
-      const essay = ESSAYS[gallerySnapped] || ESSAYS[0];
-      setScene(essay.tone === "wind" ? "wind" : (essay.tone === "evening" ? "evening" : "gallery"));
+      setScene("gallery");
+      updateGalleryHUD(galleryPos, true);
       renderCurtainTransforms();
 
       if (pushHash && location.hash !== "" && location.hash !== "#gallery") {
@@ -2373,6 +2618,7 @@
       els.readerView.classList.add("hidden");
       els.topbar.classList.add("hidden");
       els.progressTrack.classList.remove("visible");
+      syncBookBgm(essay, false);
 
       if (pushHash) {
         const target = `#${essay.id}/cover`;
@@ -2389,6 +2635,7 @@
       state.view = "page";
       state.pageIndex = idx;
       document.body.classList.remove("gallery-lock");
+      syncBookBgm(essay, false);
 
       const pg = essay.pages[idx];
       setScene(pg.scene);
@@ -2539,11 +2786,11 @@
         return;
       }
       if (state.view === "gallery") {
-        if (e.key === "ArrowLeft") snapGalleryTo(gallerySnapped - 1);
-        else if (e.key === "ArrowRight") snapGalleryTo(gallerySnapped + 1);
+        if (e.key === "ArrowLeft") stepGalleryBy(-1);
+        else if (e.key === "ArrowRight") stepGalleryBy(1);
         else if (e.key === "Enter") {
-          const essay = ESSAYS[gallerySnapped];
-          if (essay && essay.ready) expandCurtainToCover(gallerySnapped, curtainCards[gallerySnapped]);
+          const essay = ESSAYS[activeEssayIdx];
+          if (essay && essay.ready) expandCurtainToCover(activeEssayIdx, getCenteredCardEl(activeEssayIdx));
         }
         return;
       }
@@ -2584,7 +2831,8 @@
         if (eIdx >= 0) {
           state.essayIndex = eIdx;
           galleryPos = eIdx;
-          galleryTarget = eIdx;
+          gallerySnapTarget = eIdx;
+          galleryWheelTarget = eIdx;
           if (!pId || pId === "cover") {
             showCover(false);
             return;
@@ -2623,7 +2871,6 @@
     resetParticlesForScene(state.scene);
     requestAnimationFrame(tickParticles);
     requestAnimationFrame(tickGalleryLoop);
-    tryAutoplayOnLoad();
   </script>
 </body>
 </html>
